@@ -751,6 +751,8 @@
             "sizeDesc": "通过 width 设置圆环宽度，border-width 设置边框宽度，单位 px。",
             "dynamicTitle": "动态进度",
             "dynamicDesc": "监听 percent 变化带动画更新进度，可通过按钮增减。",
+            "noAnimationTitle": "关闭动画",
+            "noAnimationDesc": "animation 设为 false 后进度弧直接画到目标值。倒计时、轮询这类高频刷新场景建议关闭，避免低端机逐帧重绘。",
             "customTitle": "自定义样式",
             "customDesc": "通过 active-color / inactive-color 自定义激活色与底色，bg-color 设置背景色，duration 控制动画时长。"
         },

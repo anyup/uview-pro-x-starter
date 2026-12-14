@@ -751,6 +751,8 @@
             "sizeDesc": "Set the ring width via width and border width via border-width, in px.",
             "dynamicTitle": "Dynamic Progress",
             "dynamicDesc": "Percent changes trigger an animated update; use the buttons to increase or decrease.",
+            "noAnimationTitle": "Disable Animation",
+            "noAnimationDesc": "With animation set to false the arc is drawn straight to the target value. Recommended for high-frequency updates such as countdowns or polling, avoiding per-frame redraws on low-end devices.",
             "customTitle": "Custom Style",
             "customDesc": "Customize the active and inactive colors via active-color / inactive-color, the background via bg-color, and the animation duration via duration."
         },

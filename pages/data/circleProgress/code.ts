@@ -209,6 +209,83 @@ function reduce(): void {
 </style>
 `;
 
+/** 关闭动画 */
+const noAnimation = `
+<template>
+    <view class="wrap">
+        <ux-circle-progress :percent="percent" type="warning" :animation="false">
+            <text class="percent">{{ percent + '%' }}</text>
+        </ux-circle-progress>
+    </view>
+    <view class="btn-row">
+        <view class="btn" @click="reduce">
+            <text class="btn-text">-</text>
+        </view>
+        <text class="btn-value">{{ percent + '%' }}</text>
+        <view class="btn" @click="add">
+            <text class="btn-text">+</text>
+        </view>
+    </view>
+</template>
+
+<script setup lang="ts">
+const percent = ref<number>(65);
+
+function add(): void {
+    percent.value = Math.min(percent.value + 10, 100);
+}
+
+function reduce(): void {
+    percent.value = Math.max(percent.value - 10, 0);
+}
+</script>
+
+<style scoped>
+.wrap {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+}
+.percent {
+    font-size: 20px;
+    font-weight: bold;
+    color: #303133;
+}
+.btn-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+}
+.btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 40px;
+    background-color: #ff9900;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.btn-text {
+    font-size: 22px;
+    color: #ffffff;
+    line-height: 22px;
+}
+.btn-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #303133;
+    margin: 0 20px;
+    min-width: 60px;
+    text-align: center;
+}
+</style>
+`;
+
 /** 自定义样式 */
 const custom = `
 <template>
@@ -301,5 +378,6 @@ export const codes = {
     type,
     size,
     dynamic,
+    noAnimation,
     custom
 };

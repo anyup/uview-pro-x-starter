@@ -83,6 +83,24 @@
             </view>
         </demo-block>
 
+        <!-- 关闭动画 -->
+        <demo-block :title="t('circleProgress.noAnimationTitle')" :desc="t('circleProgress.noAnimationDesc')" :code="codes.noAnimation" since="2.1.9">
+            <view class="circle-wrap">
+                <ux-circle-progress :percent="noAnimPercent" type="warning" :animation="false">
+                    <text class="circle-percent">{{ noAnimPercent + '%' }}</text>
+                </ux-circle-progress>
+            </view>
+            <view class="btn-row">
+                <view class="btn" @click="reduceNoAnim">
+                    <text class="btn-text">-</text>
+                </view>
+                <text class="btn-value">{{ noAnimPercent + '%' }}</text>
+                <view class="btn" @click="addNoAnim">
+                    <text class="btn-text">+</text>
+                </view>
+            </view>
+        </demo-block>
+
         <!-- 自定义样式 -->
         <demo-block :title="t('circleProgress.customTitle')" :desc="t('circleProgress.customDesc')" :code="codes.custom">
             <view class="circle-wrap">
@@ -130,6 +148,17 @@ function add(): void {
 
 function reduce(): void {
     percent.value = Math.max(percent.value - 10, 0);
+}
+
+// 关闭动画的对照组：percent 变更后进度弧直接画到目标值，不做逐帧过渡
+const noAnimPercent = ref(65);
+
+function addNoAnim(): void {
+    noAnimPercent.value = Math.min(noAnimPercent.value + 10, 100);
+}
+
+function reduceNoAnim(): void {
+    noAnimPercent.value = Math.max(noAnimPercent.value - 10, 0);
 }
 
 function addCustom(): void {
