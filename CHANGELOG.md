@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.1.9（2026-12-14）
+
+### ✨ Features | 新功能
+
+- **ux-circle-progress:** 新增进度动画开关属性，支持关闭动画提升性能
+- **circleProgress:** 新增关闭动画的示例演示，提供控制进度增减的交互按钮
+- **ux-circle-progress:** 新增圆形进度条组件的easycom配置文件
+
 ## 2.1.8（2026-12-14）
 
 ### ✨ Features | 新功能
