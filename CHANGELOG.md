@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.1.8（2026-12-14）
+
+### ✨ Features | 新功能
+
+- **ux-dropdown:** 新增下拉菜单组件 ux-dropdown 及相关类型定义，实现可配置展开方向、菜单栏样式、面板布局等功能，支持单选列表和自定义内容插槽
+- **ux-dropdown-item:** 新增下拉菜单项组件 ux-dropdown-item，支持自定义样式、选项配置、选中状态展示等功能，配合 ux-dropdown 使用，实现单选列表和自定义插槽的面板内容。
+- **dropdown:** 新增下拉菜单组件的页面配置、多语言文案、演示代码与示例页面
+
 ## 2.1.7（2026-12-11）
 
 ### ✨ Features | 新功能
