@@ -114,7 +114,8 @@ const navigationComponentItems: MenuItem[] = [
     { name: 'Subsection', zhName: '分段器', desc: 'tabbarMenu.subsectionDesc', icon: 'S', path: 'navigation/subsection/index' },
     { name: 'Steps', zhName: '步骤条', desc: 'tabbarMenu.stepsDesc', icon: 'S', path: 'navigation/steps/index' },
     { name: 'Link', zhName: '链接', desc: 'tabbarMenu.linkDesc', icon: 'L', path: 'navigation/link/index' },
-    { name: 'Pagination', zhName: '分页', desc: 'tabbarMenu.paginationDesc', icon: 'P', path: 'navigation/pagination/index' }
+    { name: 'Pagination', zhName: '分页', desc: 'tabbarMenu.paginationDesc', icon: 'P', path: 'navigation/pagination/index' },
+    { name: 'Dropdown', zhName: '下拉菜单', desc: 'tabbarMenu.dropdownDesc', icon: 'D', path: 'navigation/dropdown/index' }
 ];
 
 /** 其他 */

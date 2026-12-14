@@ -635,6 +635,12 @@
           "style": {
             "navigationBarTitleText": "Pagination 分页"
           }
+        },
+        {
+          "path": "dropdown/index",
+          "style": {
+            "navigationBarTitleText": "Dropdown 下拉菜单"
+          }
         }
       ]
     },
