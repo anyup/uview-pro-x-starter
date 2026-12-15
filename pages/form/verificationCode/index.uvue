@@ -1,0 +1,369 @@
+<template>
+    <demo-page :title="t('verificationCode.title')" :subtitle="t('verificationCode.subtitle')">
+
+        <!-- 基础用法：默认文案 + seconds=5，按钮文字随 change 事件切换 -->
+        <demo-block :title="t('verificationCode.basicTitle')" :desc="t('verificationCode.basicDesc')" :code="codes.basic">
+            <ux-verification-code
+                ref="basicRef"
+                :seconds="5"
+                @change="onBasicChange"
+                @start="showStartToast"
+                @end="showEndToast"
+            />
+            <ux-row :gutter="8">
+                <ux-col :span="6">
+                    <ux-button size="small" type="primary" @click="onBasicGet">{{ basicLabel }}</ux-button>
+                </ux-col>
+                <ux-col :span="6">
+                    <ux-button size="small" @click="onBasicReset">{{ t('verificationCode.resetAction') }}</ux-button>
+                </ux-col>
+            </ux-row>
+        </demo-block>
+
+        <!-- 自定义秒数：切换时先 reset()，新秒数从下一轮生效 -->
+        <demo-block :title="t('verificationCode.secondsTitle')" :desc="t('verificationCode.secondsDesc')" :code="codes.seconds">
+            <ux-subsection
+                :list="secondsOptions"
+                :current="secondsIndex"
+                @change="onSecondsSelect"
+            />
+            <ux-gap :height="10" />
+            <ux-verification-code
+                ref="secondsRef"
+                :seconds="secondsValue"
+                @change="onSecondsChange"
+                @start="showStartToast"
+                @end="showEndToast"
+            />
+            <ux-button size="small" type="primary" @click="onSecondsGet">{{ secondsLabel }}</ux-button>
+        </demo-block>
+
+        <!-- 自定义文案：默认 / {s} 占位 / x-X 占位三档切换 -->
+        <demo-block :title="t('verificationCode.customTextTitle')" :desc="t('verificationCode.customTextDesc')" :code="codes.customText">
+            <ux-subsection
+                :list="customTextOptions"
+                :current="customTextIndex"
+                @change="onCustomTextSelect"
+            />
+            <ux-gap :height="10" />
+            <ux-verification-code
+                ref="customTextRef"
+                :seconds="30"
+                :start-text="customStartText"
+                :change-text="customChangeText"
+                :end-text="customEndText"
+                @change="onCustomTextChange"
+                @start="showStartToast"
+                @end="showEndToast"
+            />
+            <ux-button size="small" type="primary" @click="onCustomTextGet">{{ customTextLabel }}</ux-button>
+        </demo-block>
+
+        <!-- 续接倒计时：两个实例各自 keep-running + 不同 unique-key -->
+        <demo-block :title="t('verificationCode.keepRunningTitle')" :desc="t('verificationCode.keepRunningDesc')" :code="codes.keepRunning">
+            <text class="verification-code-caption">{{ t('verificationCode.captionLogin') }}</text>
+            <ux-verification-code
+                ref="loginRef"
+                :seconds="30"
+                :keep-running="true"
+                unique-key="login"
+                @change="onLoginChange"
+                @start="showStartToast"
+                @end="showEndToast"
+            />
+            <ux-button size="small" type="primary" @click="onLoginGet">{{ loginLabel }}</ux-button>
+            <ux-gap :height="10" />
+            <text class="verification-code-caption">{{ t('verificationCode.captionRegister') }}</text>
+            <ux-verification-code
+                ref="registerRef"
+                :seconds="30"
+                :keep-running="true"
+                unique-key="register"
+                @change="onRegisterChange"
+                @start="showStartToast"
+                @end="showEndToast"
+            />
+            <ux-button size="small" type="primary" @click="onRegisterGet">{{ registerLabel }}</ux-button>
+        </demo-block>
+
+        <!-- 中途重置：reset() 清定时器并回到开始前文案，canGetCode 恢复 true -->
+        <demo-block :title="t('verificationCode.resetTitle')" :desc="t('verificationCode.resetDesc')" :code="codes.resetMethod">
+            <ux-verification-code
+                ref="midwayRef"
+                :seconds="60"
+                @change="onMidwayChange"
+                @start="showStartToast"
+                @end="showEndToast"
+            />
+            <ux-row :gutter="8">
+                <ux-col :span="6">
+                    <ux-button size="small" type="primary" @click="onMidwayGet">{{ midwayLabel }}</ux-button>
+                </ux-col>
+                <ux-col :span="6">
+                    <ux-button size="small" @click="onMidwayReset">{{ t('verificationCode.resetAction') }}</ux-button>
+                </ux-col>
+            </ux-row>
+            <text class="verification-code-caption">{{ t('verificationCode.resetTip') }}</text>
+        </demo-block>
+
+    </demo-page>
+</template>
+
+<script setup lang="ts">
+import { useLocale } from '@/uni_modules/uview-pro-x';
+import type { SubsectionListItem } from '@/uni_modules/uview-pro-x';
+import { codes } from './code';
+
+const { t } = useLocale('demo');
+
+/** 基础演示实例 */
+const basicRef = ref<any | null>(null);
+
+/** 基础演示提示语（change 事件回传，空串表示尚未收到） */
+const basicText = ref<string>('');
+
+/** 基础演示按钮文案：未收到 change 前回退语言包 */
+const basicLabel = computed((): string => (basicText.value != '' ? basicText.value : t('verificationCode.getAction')));
+
+/** 秒数演示实例 */
+const secondsRef = ref<any | null>(null);
+
+/** 秒数演示当前下标（0 60 秒 / 1 30 秒 / 2 10 秒） */
+const secondsIndex = ref<number>(0);
+
+/** 秒数演示提示语 */
+const secondsText = ref<string>('');
+
+/** 秒数演示分段选项 */
+const secondsOptions = computed((): SubsectionListItem[] => {
+    return [
+        { name: t('verificationCode.seconds60') },
+        { name: t('verificationCode.seconds30') },
+        { name: t('verificationCode.seconds10') }
+    ];
+});
+
+/** 当前倒计时秒数 */
+const secondsValue = computed((): number => {
+    if (secondsIndex.value === 1) return 30;
+    if (secondsIndex.value === 2) return 10;
+    return 60;
+});
+
+/** 秒数演示按钮文案 */
+const secondsLabel = computed((): string => (secondsText.value != '' ? secondsText.value : t('verificationCode.getAction')));
+
+/** 自定义文案演示实例 */
+const customTextRef = ref<any | null>(null);
+
+/** 自定义文案当前模式（0 默认 / 1 {s} 占位 / 2 x-X 占位） */
+const customTextIndex = ref<number>(0);
+
+/** 自定义文案演示提示语 */
+const customTextTip = ref<string>('');
+
+/** 自定义文案分段选项 */
+const customTextOptions = computed((): SubsectionListItem[] => {
+    return [
+        { name: t('verificationCode.textDefault') },
+        { name: t('verificationCode.textBrace') },
+        { name: t('verificationCode.textLegacy') }
+    ];
+});
+
+/** 开始前提示语：默认模式传空串取语言包 */
+const customStartText = computed((): string => {
+    if (customTextIndex.value === 1) return t('verificationCode.braceStart');
+    if (customTextIndex.value === 2) return t('verificationCode.legacyStart');
+    return '';
+});
+
+/** 倒计时提示语：{s} 替换全部占位，不含 {s} 时回退替换首个 x/X */
+const customChangeText = computed((): string => {
+    if (customTextIndex.value === 1) return t('verificationCode.braceChange');
+    if (customTextIndex.value === 2) return t('verificationCode.legacyChange');
+    return '';
+});
+
+/** 结束提示语：默认模式传空串取语言包 */
+const customEndText = computed((): string => {
+    if (customTextIndex.value === 1) return t('verificationCode.braceEnd');
+    if (customTextIndex.value === 2) return t('verificationCode.legacyEnd');
+    return '';
+});
+
+/** 自定义文案按钮文案：有提示语用提示语，否则回退当前模式的开始前文案 */
+const customTextLabel = computed((): string => {
+    if (customTextTip.value != '') return customTextTip.value;
+    if (customStartText.value != '') return customStartText.value;
+    return t('verificationCode.getAction');
+});
+
+/** 登录场景实例（unique-key=login） */
+const loginRef = ref<any | null>(null);
+
+/** 注册场景实例（unique-key=register） */
+const registerRef = ref<any | null>(null);
+
+/** 登录场景提示语 */
+const loginText = ref<string>('');
+
+/** 注册场景提示语 */
+const registerText = ref<string>('');
+
+/** 登录场景按钮文案 */
+const loginLabel = computed((): string => (loginText.value != '' ? loginText.value : t('verificationCode.getAction')));
+
+/** 注册场景按钮文案 */
+const registerLabel = computed((): string => (registerText.value != '' ? registerText.value : t('verificationCode.getAction')));
+
+/** 中途重置演示实例 */
+const midwayRef = ref<any | null>(null);
+
+/** 中途重置演示提示语 */
+const midwayText = ref<string>('');
+
+/** 中途重置演示按钮文案 */
+const midwayLabel = computed((): string => (midwayText.value != '' ? midwayText.value : t('verificationCode.getAction')));
+
+/** 开始倒计时 Toast：组件不弹任何提示，由业务决定怎么反馈 */
+function showStartToast(): void {
+    uni.showToast({ title: t('verificationCode.startToast'), icon: 'none' });
+}
+
+/** 结束倒计时 Toast */
+function showEndToast(): void {
+    uni.showToast({ title: t('verificationCode.endToast'), icon: 'none' });
+}
+
+/**
+ * 点击获取验证码：实例 canGetCode 为 false 时说明倒计时中，为 true 才调用 start()
+ * @param inst 倒计时组件实例
+ */
+function startIfReady(inst: any | null): void {
+    if (inst == null) return;
+    if (!inst.canGetCode) {
+        uni.showToast({ title: t('verificationCode.busyTip'), icon: 'none' });
+        return;
+    }
+    inst.start();
+}
+
+/**
+ * 基础演示：提示语变化
+ * @param text 当前提示语
+ */
+function onBasicChange(text: string): void {
+    basicText.value = text;
+}
+
+/** 基础演示：点击获取 */
+function onBasicGet(): void {
+    startIfReady(basicRef.value);
+}
+
+/** 基础演示：点击重置 */
+function onBasicReset(): void {
+    basicRef.value?.reset();
+}
+
+/**
+ * 秒数演示：切换秒数，先重置避免进行中的倒计时沿用旧剩余秒数
+ * @param index 分段下标
+ */
+function onSecondsSelect(index: number): void {
+    secondsRef.value?.reset();
+    secondsIndex.value = index;
+    secondsText.value = '';
+}
+
+/**
+ * 秒数演示：提示语变化
+ * @param text 当前提示语
+ */
+function onSecondsChange(text: string): void {
+    secondsText.value = text;
+}
+
+/** 秒数演示：点击获取 */
+function onSecondsGet(): void {
+    startIfReady(secondsRef.value);
+}
+
+/**
+ * 自定义文案：切换文案模式并清掉上一轮提示语
+ * @param index 分段下标
+ */
+function onCustomTextSelect(index: number): void {
+    customTextRef.value?.reset();
+    customTextIndex.value = index;
+    customTextTip.value = '';
+}
+
+/**
+ * 自定义文案：提示语变化
+ * @param text 当前提示语
+ */
+function onCustomTextChange(text: string): void {
+    customTextTip.value = text;
+}
+
+/** 自定义文案：点击获取 */
+function onCustomTextGet(): void {
+    startIfReady(customTextRef.value);
+}
+
+/**
+ * 登录场景：提示语变化
+ * @param text 当前提示语
+ */
+function onLoginChange(text: string): void {
+    loginText.value = text;
+}
+
+/**
+ * 注册场景：提示语变化
+ * @param text 当前提示语
+ */
+function onRegisterChange(text: string): void {
+    registerText.value = text;
+}
+
+/** 登录场景：点击获取 */
+function onLoginGet(): void {
+    startIfReady(loginRef.value);
+}
+
+/** 注册场景：点击获取 */
+function onRegisterGet(): void {
+    startIfReady(registerRef.value);
+}
+
+/**
+ * 中途重置演示：提示语变化
+ * @param text 当前提示语
+ */
+function onMidwayChange(text: string): void {
+    midwayText.value = text;
+}
+
+/** 中途重置演示：点击获取 */
+function onMidwayGet(): void {
+    startIfReady(midwayRef.value);
+}
+
+/** 中途重置演示：点击重置 */
+function onMidwayReset(): void {
+    midwayRef.value?.reset();
+}
+</script>
+
+<style lang="scss">
+.verification-code-caption {
+    display: flex;
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #606266;
+}
+</style>

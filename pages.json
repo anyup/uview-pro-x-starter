@@ -374,6 +374,12 @@
           "style": {
             "navigationBarTitleText": "Upload 上传"
           }
+        },
+        {
+          "path": "verificationCode/index",
+          "style": {
+            "navigationBarTitleText": "VerificationCode 验证码"
+          }
         }
       ]
     },

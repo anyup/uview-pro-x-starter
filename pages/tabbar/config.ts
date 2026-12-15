@@ -62,7 +62,8 @@ const formComponentItems: MenuItem[] = [
     { name: 'Slider', zhName: '滑块', desc: 'tabbarMenu.sliderDesc', icon: 'S', path: 'form/slider/index' },
     { name: 'Signature', zhName: '签名板', desc: 'tabbarMenu.signatureDesc', icon: 'S', path: 'form/signature/index' },
     { name: 'SignatureGrid', zhName: '书写格', desc: 'tabbarMenu.signatureGridDesc', icon: 'G', path: 'form/signatureGrid/index' },
-    { name: 'Upload', zhName: '上传', desc: 'tabbarMenu.uploadDesc', icon: 'U', path: 'form/upload/index' }
+    { name: 'Upload', zhName: '上传', desc: 'tabbarMenu.uploadDesc', icon: 'U', path: 'form/upload/index' },
+    { name: 'VerificationCode', zhName: '验证码', desc: 'tabbarMenu.verificationCodeDesc', icon: 'V', path: 'form/verificationCode/index' }
 ];
 
 /** 数据展示 */

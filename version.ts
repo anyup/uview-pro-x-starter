@@ -37,7 +37,8 @@ export const SINCE_ENTRIES: SinceEntry[] = [
     { path: 'basic/avatarGroup/index', since: '2.1.0' },
     { path: 'data/qrcode/index', since: '2.1.1' },
     { path: 'form/upload/index', since: '2.1.6' },
-    { path: 'navigation/dropdown/index', since: '2.1.8' }
+    { path: 'navigation/dropdown/index', since: '2.1.8' },
+    { path: 'form/verificationCode/index', since: '2.1.12' }
 ];
 
 /** 取页面首次支持版本；未登记返回空串 */
