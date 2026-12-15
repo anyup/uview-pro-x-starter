@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.1.12（2026-12-15）
+
+### ✨ Features | 新功能
+
+- **hook:** 新增 useVerificationCode 验证码倒计时钩子，支持自定义倒计时时长、提示语模板、本地存储续接、事件回调等功能
+- **ux-verification-code:** 新增验证码倒计时组件，提供倒计时逻辑和提示语管理，支持自定义样式、倒计时时长、提示文案，支持页面刷新后继续倒计时，多实例区分存储，提供开始、变化、结束事件，方便用户集成到发送验证码等场景中
+- **form:** 新增验证码输入表单项，包含带发送按钮的输入组件，集成验证码倒计时功能
+- **demo:** 新增验证码倒计时组件完整演示，支持自定义秒数、自定义文案、续接倒计时、中途重置等功能
+
+### ♻️ Code Refactoring | 代码重构
+
+- 移除法语语言文件及导出，减少了代码体积和冗余内容
+
+### 🐛 Bug Fixes | Bug 修复
+
+- **ux-button:** 修复加载状态下仅使用默认插槽时文字消失的问题，修复微信小程序端插槽渲染响应式更新失效问题
+
 ## 2.1.11（2026-12-15）
 
 ### ✨ Features | 新功能
