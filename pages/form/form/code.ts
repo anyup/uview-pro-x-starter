@@ -16,10 +16,24 @@ const basic = `
         <ux-form-item label="手机号" prop="phone">
             <ux-input v-model="model.phone" type="number" placeholder="请输入手机号" border />
         </ux-form-item>
+        <ux-form-item label="验证码" prop="code">
+            <ux-input v-model="model.code" type="number" placeholder="请输入验证码" border>
+                <template #suffix>
+                    <ux-tag :text="codeButtonLabel" type="primary" size="mini" shape="round" @click="onGetCode" />
+                </template>
+            </ux-input>
+        </ux-form-item>
         <ux-form-item label="性别" prop="sex">
             <ux-input v-model="model.sex" type="select" :select-open="pickerShow" placeholder="请选择性别" border @click="pickerShow = true" />
         </ux-form-item>
     </ux-form>
+    <ux-verification-code
+        ref="codeRef"
+        :seconds="60"
+        @change="onCodeChange"
+        @start="onCodeStart"
+        @end="onCodeEnd"
+    />
     <ux-button type="primary" @click="onSubmit">提交</ux-button>
     <ux-button type="default" @click="onReset">重置</ux-button>
     <ux-picker v-model="pickerShow" mode="selector" :columns="columns" @confirm="onConfirm" />
@@ -30,12 +44,14 @@ import type { FormRule } from '@/uni_modules/uview-pro-x';
 import type { PickerOption } from '@/uni_modules/uview-pro-x';
 
 const formRef = ref<any | null>(null);
+const codeRef = ref<any | null>(null);
 const pickerShow = ref<boolean>(false);
 
 const model = ref<Record<string, any>>({});
 model.value['name'] = '';
 model.value['password'] = '';
 model.value['phone'] = '';
+model.value['code'] = '';
 model.value['sex'] = '';
 
 const rules = ref<Map<string, FormRule[]>>(new Map([
@@ -57,8 +73,49 @@ const rules = ref<Map<string, FormRule[]>>(new Map([
             trigger: 'change'
         }
     ]],
+    ['code', [
+        { required: true, message: '请输入验证码', trigger: 'blur' },
+        { min: 4, max: 6, message: '验证码为 4-6 位数字', trigger: 'change' }
+    ]],
     ['sex', [{ required: true, message: '请选择性别', trigger: 'change' }]]
 ]));
+
+// 倒计时按钮文案（change 事件回传）与异步请求中状态
+const codeText = ref<string>('');
+const codeLoading = ref<boolean>(false);
+const codeButtonLabel = computed((): string => {
+    if (codeLoading.value) return '发送中...';
+    if (codeText.value != '') return codeText.value;
+    return '获取验证码';
+});
+
+// 点击发送：先校验实例状态，再模拟异步请求，成功后再启动倒计时
+const onGetCode = (): void => {
+    const inst = codeRef.value;
+    if (inst == null) return;
+    if (!inst.canGetCode) {
+        uni.showToast({ title: '验证码发送中，请稍后再试', icon: 'none' });
+        return;
+    }
+    if (codeLoading.value) return;
+    codeLoading.value = true;
+    setTimeout(() => {
+        codeLoading.value = false;
+        inst.start();
+    }, 800);
+};
+
+const onCodeChange = (text: string): void => {
+    codeText.value = text;
+};
+
+const onCodeStart = (): void => {
+    uni.showToast({ title: '验证码已发送', icon: 'none' });
+};
+
+const onCodeEnd = (): void => {
+    uni.showToast({ title: '倒计时结束', icon: 'none' });
+};
 
 const columns: PickerOption[][] = [
     [

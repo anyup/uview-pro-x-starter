@@ -65,6 +65,14 @@
                     <ux-form-item :label="t('form.phoneLabel')" prop="phone">
                         <ux-input v-model="model.phone" type="number" :placeholder="t('form.phonePlaceholder')" border />
                     </ux-form-item>
+                    <!-- 验证码：后缀插槽内嵌发送按钮，异步请求成功后启动倒计时 -->
+                    <ux-form-item :label="t('form.codeLabel')" prop="code">
+                        <ux-input v-model="model.code" type="number" :placeholder="t('form.codePlaceholder')" border>
+                            <template #suffix>
+                                <ux-tag :text="codeButtonLabel" type="primary" size="mini" shape="round" @click="onCodeGet" />
+                            </template>
+                        </ux-input>
+                    </ux-form-item>
                     <!-- 邮箱：格式校验（非必填） -->
                     <ux-form-item :label="t('form.emailLabel')" prop="email">
                         <ux-input v-model="model.email" :placeholder="t('form.emailPlaceholder')" border />
@@ -127,6 +135,15 @@
                         </template>
                     </ux-form-item>
                 </ux-form>
+
+                <!-- 验证码倒计时（无界面组件，通过 ref 调用 start/reset） -->
+                <ux-verification-code
+                    ref="codeRef"
+                    :seconds="60"
+                    @change="onCodeChange"
+                    @start="onCodeStart"
+                    @end="onCodeEnd"
+                />
 
                 <!-- 协议勾选 -->
                 <view class="agreement">
@@ -213,6 +230,7 @@ import type { JsonObject } from '@/uni_modules/uview-pro-x';
     model.value['rePassword'] = '';
     model.value['sex'] = '';
     model.value['phone'] = '';
+    model.value['code'] = '';
     model.value['email'] = '';
     model.value['fruit'] = [];
     model.value['payType'] = '';
@@ -305,6 +323,10 @@ import type { JsonObject } from '@/uni_modules/uview-pro-x';
                 trigger: 'change'
             }
         ]],
+        ['code', [
+            { required: true, message: '请输入验证码', trigger: 'blur' },
+            { min: 4, max: 6, message: '验证码为 4-6 位数字', trigger: 'change' }
+        ]],
         ['email', [
             {
                 validator: (value: any | null): boolean | string => {
@@ -340,6 +362,52 @@ import type { JsonObject } from '@/uni_modules/uview-pro-x';
     const onReset = () => {
         formRef.value?.resetFields();
         agreement.value = false;
+    };
+
+    // ==================== 验证码倒计时 ====================
+
+    const codeRef = ref<any | null>(null);
+
+    /** 倒计时按钮文案（change 事件回传，空串表示尚未收到） */
+    const codeText = ref<string>('');
+
+    /** 模拟异步发送验证码请求中 */
+    const codeLoading = ref<boolean>(false);
+
+    /** 发送按钮文案：请求中优先显示发送中，其余回退倒计时文案或语言包 */
+    const codeButtonLabel = computed((): string => {
+        if (codeLoading.value) return t('form.codeSending');
+        if (codeText.value != '') return codeText.value;
+        return t('form.codeGet');
+    });
+
+    /** 点击发送验证码：倒计时中提示，否则模拟异步请求，成功后启动倒计时 */
+    const onCodeGet = (): void => {
+        const inst = codeRef.value;
+        if (inst == null) return;
+        if (!inst.canGetCode) {
+            uni.showToast({ title: t('form.codeBusy'), icon: 'none' });
+            return;
+        }
+        if (codeLoading.value) return;
+        codeLoading.value = true;
+        // 模拟异步发送验证码接口，请求成功后再启动倒计时
+        setTimeout(() => {
+            codeLoading.value = false;
+            inst.start();
+        }, 800);
+    };
+
+    const onCodeChange = (text: string): void => {
+        codeText.value = text;
+    };
+
+    const onCodeStart = (): void => {
+        uni.showToast({ title: t('form.codeSent'), icon: 'none' });
+    };
+
+    const onCodeEnd = (): void => {
+        uni.showToast({ title: t('form.codeEnd'), icon: 'none' });
     };
 
     // ==================== 弹层：性别 / 地区 / 商品类型 ====================
