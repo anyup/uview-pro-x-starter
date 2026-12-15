@@ -1265,8 +1265,6 @@
             "enSectionSubTitle": "English uSection.subTitle (after install override): ",
             "enEmptyData": "English uEmpty.data (after install override): ",
             "enModalTitle": "English uModal.title (not overridden, uses built-in): ",
-            "frEmptySearch": "French uEmpty.search (language added by install): ",
-            "frSectionSubTitle": "French uSection.subTitle (language added by install): ",
             "calendarTitle": "uCalendar component translation",
             "weekLabel": "Weekdays: ",
             "yearMonthLabel": "Year/month: ",

@@ -34,6 +34,8 @@ const ONLY = opt('only')
 const ALL = args.includes('--all');
 const DRY = args.includes('--dry-run');
 const CHECK = args.includes('--check');
+/** 人工维护的配置：生成器不覆盖（ux-button 为 easycom 样板，描述与 values 人工润色过） */
+const MANUAL = new Set(['ux-button']);
 
 const GENERIC_DESC = {
     customStyle: '自定义根节点样式，对象形式',
@@ -212,18 +214,24 @@ function readEmits(src) {
     return names;
 }
 
+/** 字面量转 values；空串在类型里表示「不参与」，不作为下拉项（否则 verify 判空值） */
+const toValues = (names) => {
+    const list = names.filter((v) => v !== '');
+    return list.length ? list.map((v) => ({ name: v })) : null;
+};
+
 /** 由别名或字面量联合得到 values */
 function resolveValues(typeText, aliases) {
     const direct = typeText.split('|').map((s) => s.trim());
     if (direct.length && direct.every((p) => /^'[^']*'$/.test(p))) {
-        return direct.map((p) => ({ name: p.slice(1, -1) }));
+        return toValues(direct.map((p) => p.slice(1, -1)));
     }
     const alias = typeText.match(/^(\w+)$/);
-    if (alias && aliases.has(alias[1])) return aliases.get(alias[1]).map((v) => ({ name: v }));
+    if (alias && aliases.has(alias[1])) return toValues(aliases.get(alias[1]));
     const union = typeText.split('|').map((s) => s.trim());
     const lits = union.filter((p) => /^'[^']*'$/.test(p));
     if (lits.length && lits.length === union.filter((p) => !/^(null|undefined)$/.test(p)).length) {
-        return lits.map((p) => ({ name: p.slice(1, -1) }));
+        return toValues(lits.map((p) => p.slice(1, -1)));
     }
     return null;
 }
@@ -301,11 +309,13 @@ export function buildComponent({ name, ctx }) {
 
     let desc = doc.description || '';
     if (doc.slots.length) {
+        // 插槽用无序列表而非表格：提示卡窗口窄，整句说明塞进表格会把首列压成 0 宽、与表头错位
         const rows = doc.slots.map((s) => {
             const m = s.match(/^([A-Za-z][\w-]*)\s+([\s\S]*)$/);
-            return m ? `| ${m[1]} | ${flat(m[2])} |` : `| default | ${flat(s)} |`;
+            const slotName = m ? m[1] : 'default';
+            return `- \`${slotName}\`：${flat(m ? m[2] : s)}`;
         });
-        desc = (desc ? desc + '\n\n' : '') + '**插槽**\n\n| 插槽 | 说明 |\n| --- | --- |\n' + rows.join('\n');
+        desc = (desc ? desc + '\n\n' : '') + '**插槽**\n\n' + rows.join('\n');
     }
 
     const json = {
@@ -333,6 +343,10 @@ function main() {
     for (const name of names) {
         if (!fs.existsSync(path.join(ctx.components, name))) {
             console.log(`跳过 ${name}（目录不存在）`);
+            continue;
+        }
+        if (MANUAL.has(name)) {
+            console.log(`跳过 ${name}（人工维护，不覆盖）`);
             continue;
         }
         const { text, file, warnings: w } = buildComponent({ name, ctx });

@@ -37,8 +37,6 @@ const switchBlock = `
     <ux-button size="small" :type="isActive('zh-CN') ? 'primary' : 'info'" block text="简体中文" @click="switchLocale('zh-CN')" />
     <ux-gap :height="8" />
     <ux-button size="small" :type="isActive('en-US') ? 'primary' : 'info'" block text="English" @click="switchLocale('en-US')" />
-    <ux-gap :height="8" />
-    <ux-button size="small" :type="isActive('fr-FR') ? 'primary' : 'info'" block text="Français" @click="switchLocale('fr-FR')" />
 </template>
 
 <script setup lang="ts">
@@ -224,9 +222,7 @@ type CellRow = {
 const mergeRows: CellRow[] = [
     { title: 'en-US 分区副标题', value: t('uSection.subTitle', null, 'en-US'), last: false },
     { title: 'en-US 空状态', value: t('uEmpty.data', null, 'en-US'), last: false },
-    { title: 'en-US 弹窗标题', value: t('uModal.title', null, 'en-US'), last: false },
-    { title: 'fr-FR 空搜索', value: t('uEmpty.search', null, 'fr-FR'), last: false },
-    { title: 'fr-FR 分区副标题', value: t('uSection.subTitle', null, 'fr-FR'), last: true }
+    { title: 'en-US 弹窗标题', value: t('uModal.title', null, 'en-US'), last: true }
 ];
 </script>
 `;

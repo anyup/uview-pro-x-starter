@@ -1265,8 +1265,6 @@
             "enSectionSubTitle": "英文 uSection.subTitle（install 覆盖后）：",
             "enEmptyData": "英文 uEmpty.data（install 覆盖后）：",
             "enModalTitle": "英文 uModal.title（未覆盖，沿用内置）：",
-            "frEmptySearch": "法语 uEmpty.search（install 新增语言）：",
-            "frSectionSubTitle": "法语 uSection.subTitle（install 新增语言）：",
             "calendarTitle": "uCalendar 组件翻译",
             "weekLabel": "星期：",
             "yearMonthLabel": "年份/月份：",

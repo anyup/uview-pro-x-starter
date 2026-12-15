@@ -25,14 +25,6 @@
                 text="English"
                 @click="switchLocale('en-US')"
             />
-            <ux-gap :height="8" />
-            <ux-button
-                size="small"
-                :type="isActive('fr-FR') ? 'primary' : 'info'"
-                block
-                text="Français"
-                @click="switchLocale('fr-FR')"
-            />
         </demo-block>
 
         <!-- 组件文案翻译 -->
@@ -200,9 +192,7 @@
     const mergeRows: CellRow[] = [
         { title: demo('useLocale.enSectionSubTitle'), value: t('uSection.subTitle', null, 'en-US'), last: false },
         { title: demo('useLocale.enEmptyData'), value: t('uEmpty.data', null, 'en-US'), last: false },
-        { title: demo('useLocale.enModalTitle'), value: t('uModal.title', null, 'en-US'), last: false },
-        { title: demo('useLocale.frEmptySearch'), value: t('uEmpty.search', null, 'fr-FR'), last: false },
-        { title: demo('useLocale.frSectionSubTitle'), value: t('uSection.subTitle', null, 'fr-FR'), last: true }
+        { title: demo('useLocale.enModalTitle'), value: t('uModal.title', null, 'en-US'), last: true }
     ];
 
     const builtinRows: CellRow[] = [
