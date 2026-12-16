@@ -20,8 +20,8 @@
             :title-color="$u.color.whiteColor"
             :back-icon-color="$u.color.whiteColor"
         >
-            <!-- 右侧「外观与语言」入口：主题 / 暗黑模式 / 多语言收在一个居中弹窗里切换 -->
-            <template #right>
+            <!-- 左侧「外观与语言」入口：主题 / 暗黑模式 / 多语言收在一个居中弹窗里切换；放左侧避开小程序右上角胶囊 -->
+            <template #left>
                 <view class="demo-navbar-action" @click="openSettings">
                     <ux-icon name="setting-fill" size="16" :color="$u.color.whiteColor"></ux-icon>
                 </view>
@@ -60,8 +60,8 @@
             :title-color="$u.color.whiteColor"
             :back-icon-color="$u.color.whiteColor"
         >
-            <!-- 右侧「外观与语言」入口：主题 / 暗黑模式 / 多语言收在一个居中弹窗里切换 -->
-            <template #right>
+            <!-- 左侧「外观与语言」入口：主题 / 暗黑模式 / 多语言收在一个居中弹窗里切换；放左侧避开小程序右上角胶囊 -->
+            <template #left>
                 <view class="demo-navbar-action" @click="openSettings">
                     <ux-icon name="setting-fill" size="16" :color="$u.color.whiteColor"></ux-icon>
                 </view>
@@ -275,7 +275,7 @@ import type { JsonObject } from '@/uni_modules/uview-pro-x';
     background-color: $u-bg-color;
 }
 
-/* 导航栏右侧「外观与语言」按钮：半透明白圆底，压在主题渐变上 */
+/* 导航栏左侧「外观与语言」按钮：半透明白圆底，压在主题渐变上 */
 .demo-navbar-action {
     display: flex;
     align-items: center;
