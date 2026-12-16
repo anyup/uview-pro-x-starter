@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.1.14（2026-12-16）
+
+### ✨ Features | 新功能
+
+- **ux-search:** 新增actionTextStyle属性用于自定义右侧按钮文字样式，新增action插槽支持完全自定义右侧按钮内容
+- (search) 新增搜索组件右侧按钮样式（action-style）和自定义按钮插槽（action slot）的演示示例
+
+### 🐛 Bug Fixes | Bug 修复
+
+- **types:** 修复输入框类型定义 InputShape 找不到的问题
+
 ## 2.1.13（2026-12-16）
 
 ### ✨ Features | 新功能
