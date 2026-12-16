@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.1.15（2026-12-16）
+
+### 🐛 Bug Fixes | Bug 修复
+
+- **ux-swiper:** 修复轮播项点击事件不生效的问题，优化过渡动画属性减少不必要的渲染开销
+
+### ✨ Features | 新功能
+
+- **swiper:** 新增轮播图点击提示功能，完善多语言配置与示例代码
+
 ## 2.1.14（2026-12-16）
 
 ### ✨ Features | 新功能
