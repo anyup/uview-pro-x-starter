@@ -59,6 +59,16 @@
             </view>
         </demo-block>
 
+        <!-- 形状 -->
+        <demo-block :title="t('input.shapeTitle')" :desc="t('input.shapeDesc')" :code="codes.shape" since="2.1.13">
+            <view class="input-demo">
+                <ux-input v-model="shapeValue" :shape="shape" :placeholder="t('input.shapePlaceholder')" border />
+            </view>
+            <view class="demo-subsection">
+                <ux-subsection :list="shapeList" :current="shapeIndex" @change="setShape" />
+            </view>
+        </demo-block>
+
         <!-- 密码类型 -->
         <demo-block :title="t('input.passwordTitle')" :desc="t('input.passwordDesc')" :code="codes.password">
             <view class="input-demo">
@@ -185,7 +195,7 @@
 </template>
 
 <script setup lang="ts">
-    import { useLocale, type SizeType } from '@/uni_modules/uview-pro-x';
+    import { useLocale, type InputShape, type SizeType } from '@/uni_modules/uview-pro-x';
     import { codes } from './code';
 
     const { t } = useLocale('demo');
@@ -220,6 +230,11 @@
         name: string;
     };
 
+    type ShapeItem = {
+        value: InputShape;
+        name: string;
+    };
+
     /** 基础用法值 */
     const basicValue = ref('');
     /** 类型演示值 */
@@ -232,6 +247,8 @@
     const fontSizeValue = ref('');
     /** 边框颜色演示值 */
     const borderValue = ref('');
+    /** 形状演示值 */
+    const shapeValue = ref('');
     /** 密码演示值 */
     const passwordValue = ref('');
     /** 清空演示值 */
@@ -269,6 +286,8 @@
     const size = ref<SizeType>('default');
     /** 边框颜色 */
     const borderColor = ref('');
+    /** 输入框形状，默认 square（小圆角 4px，与组件默认值一致） */
+    const shape = ref<InputShape>('square');
     /** 是否显示密码图标 */
     const passwordIcon = ref(true);
     /** 是否可清空 */
@@ -328,6 +347,11 @@
         { value: 20, name: '20' }
     ];
 
+    const shapeList: ShapeItem[] = [
+        { value: 'square', name: 'square' },
+        { value: 'round', name: 'round' }
+    ];
+
     /** 当前选中项索引（ux-subsection 受控） */
     const typeIndex = computed((): number => typeList.findIndex((item) => item.value === type.value));
     const alignIndex = computed((): number => alignList.findIndex((item) => item.value === align.value));
@@ -335,6 +359,7 @@
     const borderColorIndex = computed((): number => borderColorList.findIndex((item) => item.value === borderColor.value));
     const heightIndex = computed((): number => heightList.findIndex((item) => item.value === height.value));
     const fontSizeIndex = computed((): number => fontSizeList.findIndex((item) => item.value === fontSize.value));
+    const shapeIndex = computed((): number => shapeList.findIndex((item) => item.value === shape.value));
 
     /** 设置输入框类型 */
     const setType = (index: number) => {
@@ -381,9 +406,14 @@
         height.value = heightList[index].value;
     };
 
-    /** 设置自定义字号 */
+    /** 设置字体大小 */
     const setFontSize = (index: number) => {
         fontSize.value = fontSizeList[index].value;
+    };
+
+    /** 设置形状 */
+    const setShape = (index: number) => {
+        shape.value = shapeList[index].value;
     };
 
     /** 切换自动聚焦 */

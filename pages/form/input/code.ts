@@ -68,6 +68,17 @@ const value = ref<string>('');
 </script>
 `;
 
+/** 形状 */
+const shape = `
+<template>
+    <ux-input v-model="value" shape="round" placeholder="胶囊输入框" border />
+</template>
+
+<script setup lang="ts">
+const value = ref<string>('');
+</script>
+`;
+
 /** 自定义字号 */
 const fontSize = `
 <template>
@@ -238,6 +249,7 @@ export const codes = {
     size,
     fontSize,
     border,
+    shape,
     password,
     clear,
     count,
