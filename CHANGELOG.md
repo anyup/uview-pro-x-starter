@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.1.13（2026-12-16）
+
+### ✨ Features | 新功能
+
+- **ux-input:** 新增 ux-input 输入框组件 shape 属性，支持 square（小圆角4px）和 round（胶囊）两种形状，默认值为 square
+- **input:** 新增输入框代码示例、演示区域和切换逻辑
+
+### 🐛 Bug Fixes | Bug 修复
+
+- **ux-search:** 修复搜索组件右侧控件的样式自定义会冲突问题
+- **demo-page:** 调整外观语言入口到左侧避开小程序胶囊
+
 ## 2.1.12（2026-12-15）
 
 ### ✨ Features | 新功能
