@@ -45,6 +45,9 @@ const GENERIC_DESC = {
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const norm = (s) => s.replace(/-/g, '').toLowerCase();
 const flat = (s) => s.replace(/\s+/g, ' ').trim();
+
+/** 去掉说明尾部的 @since 标记：版本列由源码 JSDoc 单独驱动，easycom 提示卡不展示版本 */
+const stripSince = (s) => s.replace(/\s*@since\s+v?[0-9][0-9A-Za-z.+-]*\s*$/, '').trim();
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** 仓库统一 CRLF，解析前先归一 */
 const readText = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
@@ -101,10 +104,10 @@ function readDoc(src) {
             else if (current === 'slot') tags.slots.push(m[2]);
             else if (current === 'property') {
                 const pm = m[2].match(/^\{([^}]+)\}\s+(\S+)\s*([\s\S]*)$/);
-                if (pm) tags.props.push({ type: pm[1], name: pm[2], desc: flat(pm[3]) });
+                if (pm) tags.props.push({ type: pm[1], name: pm[2], desc: stripSince(flat(pm[3])) });
             } else if (current === 'event') {
                 const em = m[2].match(/^\{([^}]+)\}\s+(\S+)\s*([\s\S]*)$/);
-                if (em) tags.events.push({ name: em[2], desc: flat(em[3]) });
+                if (em) tags.events.push({ name: em[2], desc: stripSince(flat(em[3])) });
             }
         } else if (current === 'description' || current === 'example') {
             if (line.trim()) tags[current].push(line.trim());
@@ -313,7 +316,7 @@ export function buildComponent({ name, ctx }) {
         const rows = doc.slots.map((s) => {
             const m = s.match(/^([A-Za-z][\w-]*)\s+([\s\S]*)$/);
             const slotName = m ? m[1] : 'default';
-            return `- \`${slotName}\`：${flat(m ? m[2] : s)}`;
+            return `- \`${slotName}\`：${stripSince(flat(m ? m[2] : s))}`;
         });
         desc = (desc ? desc + '\n\n' : '') + '**插槽**\n\n' + rows.join('\n');
     }

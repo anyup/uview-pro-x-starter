@@ -65,6 +65,41 @@
             </view>
         </demo-block>
 
+        <!-- 右侧按钮样式 -->
+        <demo-block :title="t('search.actionStyleTitle')" :desc="t('search.actionStyleDesc')" :code="codes.actionStyle" since="2.1.14">
+            <view class="search-demo">
+                <ux-search
+                    v-model="actionStyleValue"
+                    :action-style="actionStyle"
+                    :action-text-style="actionTextStyle"
+                    :show-action="showAction"
+                    @custom="onCustom"
+                />
+            </view>
+            <text class="search-tip">{{ t('search.currentValue') }}: {{ actionStyleValue }}</text>
+        </demo-block>
+
+        <!-- 自定义右侧按钮插槽 -->
+        <demo-block :title="t('search.actionSlotTitle')" :desc="t('search.actionSlotDesc')" :code="codes.actionSlot" since="2.1.14">
+            <view class="search-demo">
+                <ux-search v-model="actionSlotValue" :action-style="actionSlotStyle" :show-action="showAction" @custom="onCustom">
+                    <template #action>
+                        <ux-badge
+                            :count="filterCount"
+                            :offset="slotBadgeOffset"
+                            :custom-style="slotBadgeStyle"
+                        >
+                            <view class="search-slot-btn" @click.stop="toggleFilter">
+                                <ux-icon name="list" size="14" :color="slotColor" />
+                                <text class="search-slot-text" :style="'color:' + slotColor">筛选</text>
+                            </view>
+                        </ux-badge>
+                    </template>
+                </ux-search>
+            </view>
+            <text class="search-tip">{{ t('search.currentValue') }}: {{ actionSlotValue }}</text>
+        </demo-block>
+
         <!-- 动画展开 -->
         <demo-block :title="t('search.animationTitle')" :desc="t('search.animationDesc')" :code="codes.animation">
             <view class="search-demo">
@@ -94,7 +129,7 @@
 </template>
 
 <script setup lang="ts">
-    import { useLocale, type SearchShape, type InputAlign } from '@/uni_modules/uview-pro-x';
+    import { $u, useLocale, type JsonObject, type SearchShape, type InputAlign } from '@/uni_modules/uview-pro-x';
     import { codes } from './code';
 
     const { t } = useLocale('demo');
@@ -117,6 +152,10 @@
     const clearableValue = ref('可清除内容');
     /** 右侧控件演示值 */
     const actionValue = ref('');
+    /** 按钮样式演示值 */
+    const actionStyleValue = ref('');
+    /** 按钮插槽演示值 */
+    const actionSlotValue = ref('');
     /** 动画展开演示值 */
     const animationValue = ref('');
     /** 对齐方式演示值 */
@@ -130,6 +169,42 @@
     const showAction = ref(true);
     /** 输入框对齐方式 */
     const inputAlign = ref<InputAlign>('left');
+    /** 右侧按钮盒样式：跟随主题主色的实心小圆角按钮，width 同时作为展开动画目标宽度 */
+    const actionStyle = computed((): JsonObject => {
+        const style: JsonObject = {
+            width: '72px',
+            height: '32px',
+            padding: '0 12px',
+            background: $u.color.primary ?? '',
+            borderRadius: '50px'
+        };
+        return style;
+    });
+    /** 右侧按钮文字样式：白字 14px */
+    const actionTextStyle: JsonObject = {
+        color: '#ffffff',
+        fontSize: '14px'
+    };
+    /** 插槽演示：筛选条件数量（点击插槽内按钮切换，角标随状态显示） */
+    const filterCount = ref(0);
+    /** 插槽演示：图标/文字跟随主题主色 */
+    const slotColor = computed((): string => $u.color.primary ?? '');
+    /** 插槽演示：按钮盒样式（宽度 + 浅主色胶囊底），盒内布局由插槽自排 */
+    const actionSlotStyle = computed((): JsonObject => {
+        const style: JsonObject = {
+            width: '84px',
+            height: '32px',
+            background: $u.color.primaryLight ?? '',
+            borderRadius: '16px'
+        };
+        return style;
+    });
+    /** 插槽演示：ux-badge 角标位置 [top, right]，缩在按钮盒内不被裁剪 */
+    const slotBadgeOffset: number[] = [2, 4];
+    /** 插槽演示：ux-badge 包裹层撑满按钮盒宽度，角标贴右上角 */
+    const slotBadgeStyle: JsonObject = {
+        width: '100%'
+    };
 
     const shapeList: ShapeItem[] = [
         { value: 'square', label: t('search.square') },
@@ -155,6 +230,11 @@
     /** 切换右侧控件 */
     const toggleShowAction = () => {
         showAction.value = !showAction.value;
+    };
+
+    /** 切换筛选条件：插槽内部响应，@click.stop 阻止冒泡到组件 @custom */
+    const toggleFilter = () => {
+        filterCount.value = filterCount.value > 0 ? 0 : 3;
     };
 
     /** 设置对齐方式 */
@@ -206,5 +286,20 @@
     .btn-item {
         margin-right: 12px;
         margin-bottom: 12px;
+    }
+
+    .search-slot-btn {
+        width: 100%;
+        height: 32px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .search-slot-text {
+        font-size: 12px;
+        margin-left: 4px;
     }
 </style>
