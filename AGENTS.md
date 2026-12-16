@@ -35,6 +35,7 @@
 | 目录 / 文件 | `components/ux-{name}/`，内含 `ux-{name}.uvue`（同级 `types.ts`） |
 | 注册 | easycom 自动解析（[pages.json](pages.json)）：`"^ux-(.*)": "@/uni_modules/uview-pro-x/components/ux-$1/ux-$1.uvue"`；组件内嵌兄弟组件须**显式 import**，不走 easycom（同级组件目录互不导入，组件组合 import 属合法耦合） |
 | defineOptions | `name: 'ux-{name}'`；`styleIsolation: 'isolated'` + `virtualHost: true`（`virtualHost` 需 `#ifndef MP-TOUTIAO` 包裹） |
+| v-model | 双向绑定一律 `defineModel`（如 `const show = defineModel<boolean>(false)` 或 `defineModel({ default: ... })`），组件内直接读写；**禁止**在 `defineProps` / 组件 `types.ts` 的 Props 类型中声明 `modelValue`，**禁止**手写 `update:modelValue` emit。存量组件后续逐一整改 |
 | 取色 | SCSS：`@import '@/uni_modules/uview-pro-x/theme.scss'` 后用 `$u-*` 变量（`$u-` 令牌前缀是库的公共主题 API，不随组件改名）；脚本：`$u.color.*`（`libs/config/color.ts` 的 reactive）。**禁硬编码色值、禁用 CSS 变量** |
 | 全局工具类自包含 | `isolated` 下组件不能引用全局 class：用到的全局工具类需在组件自身 `<style>` 内 `@import '../../libs/styles/global.scss'`；mixin 按需引叶子文件（如 `mixins/hairline.scss`），勿同时 import 统一入口（重复定义）；类型工具类在组件本地定义 |
 | 写法权威 | `.agents/skills/component-writer/references/`（spec / recipes / samples）为唯一权威；改后跑 `scripts/verify-script-order.mjs` 门禁（段序 / 命名 / 模板 ref），须 0 不合规 |

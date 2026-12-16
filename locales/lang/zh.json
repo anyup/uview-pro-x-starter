@@ -2072,7 +2072,8 @@
             "titleDesc": "title=true 配合 list 数据中的 title 字段，在底部叠加显示标题。",
             "titleOne": "第一张",
             "titleTwo": "第二张",
-            "titleThree": "第三张"
+            "titleThree": "第三张",
+            "clickToast": "点击了第 {index} 张轮播图"
         },
         "tabs": {
             "title": "Tabs 标签",

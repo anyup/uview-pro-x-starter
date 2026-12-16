@@ -3,12 +3,12 @@
 
         <!-- 基础用法 -->
         <demo-block :title="t('swiper.basicTitle')" :desc="t('swiper.basicDesc')" :code="codes.basic">
-            <ux-swiper :list="basicList" />
+            <ux-swiper :list="basicList" @click="onClick" />
         </demo-block>
 
         <!-- 指示器模式 -->
         <demo-block :title="t('swiper.modeTitle')" :desc="t('swiper.modeDesc')" :code="codes.mode">
-            <ux-swiper :list="basicList" :mode="mode" />
+            <ux-swiper :list="basicList" :mode="mode" @click="onClick" />
             <view class="btn-wrap">
                 <ux-button
                     v-for="(item, index) in modeList"
@@ -24,12 +24,12 @@
 
         <!-- 3D效果 -->
         <demo-block :title="t('swiper.effect3dTitle')" :desc="t('swiper.effect3dDesc')" :code="codes.effect3d">
-            <ux-swiper :list="basicList" :effect3d="true" />
+            <ux-swiper :list="basicList" :effect3d="true" @click="onClick" />
         </demo-block>
 
         <!-- 标题显示 -->
         <demo-block :title="t('swiper.titleTitle')" :desc="t('swiper.titleDesc')" :code="codes.title">
-            <ux-swiper :list="titleList" :title="true" height="100" />
+            <ux-swiper :list="titleList" :title="true" height="100" @click="onClick" />
         </demo-block>
 
     </demo-page>
@@ -76,6 +76,11 @@
     /** 设置指示器模式 */
     const setMode = (val: SwiperMode) => {
         mode.value = val;
+    };
+
+    /** 点击轮播项 */
+    const onClick = (index: number) => {
+        uni.showToast({ title: t('swiper.clickToast', { index: index + 1 }), icon: 'none' });
     };
 </script>
 

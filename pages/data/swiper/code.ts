@@ -6,7 +6,7 @@
 /** 基础用法 */
 const basic = `
 <template>
-    <ux-swiper :list="list" />
+    <ux-swiper :list="list" @click="onClick" />
 </template>
 
 <script setup lang="ts">
@@ -20,13 +20,17 @@ const list: SwiperItem[] = [
     { image: 'https://ik.imagekit.io/anyup/uview-pro/swiper/swiper2.png' },
     { image: 'https://ik.imagekit.io/anyup/uview-pro/swiper/swiper3.png' }
 ];
+
+const onClick = (index: number) => {
+    uni.showToast({ title: '点击了第 ' + (index + 1) + ' 张轮播图', icon: 'none' });
+};
 </script>
 `;
 
 /** 指示器模式 */
 const mode = `
 <template>
-    <ux-swiper :list="list" :mode="mode" />
+    <ux-swiper :list="list" :mode="mode" @click="onClick" />
     <view class="btn-wrap">
         <ux-button v-for="(item, index) in modeList" :key="index" :type="mode === item.value ? 'primary' : 'default'" custom-class="btn-item" size="small" @click="mode = item.value">{{ item.label }}</ux-button>
     </view>
@@ -59,6 +63,10 @@ const modeList: ModeItem[] = [
     { value: 'round', label: '圆条' },
     { value: 'number', label: '数字' }
 ];
+
+const onClick = (index: number) => {
+    uni.showToast({ title: '点击了第 ' + (index + 1) + ' 张轮播图', icon: 'none' });
+};
 </script>
 
 <style scoped>
@@ -79,7 +87,7 @@ const modeList: ModeItem[] = [
 /** 3D效果 */
 const effect3d = `
 <template>
-    <ux-swiper :list="list" :effect3d="true" />
+    <ux-swiper :list="list" :effect3d="true" @click="onClick" />
 </template>
 
 <script setup lang="ts">
@@ -93,13 +101,17 @@ const list: SwiperItem[] = [
     { image: 'https://ik.imagekit.io/anyup/uview-pro/swiper/swiper2.png' },
     { image: 'https://ik.imagekit.io/anyup/uview-pro/swiper/swiper3.png' }
 ];
+
+const onClick = (index: number) => {
+    uni.showToast({ title: '点击了第 ' + (index + 1) + ' 张轮播图', icon: 'none' });
+};
 </script>
 `;
 
 /** 标题显示 */
 const title = `
 <template>
-    <ux-swiper :list="list" :title="true" height="100" />
+    <ux-swiper :list="list" :title="true" height="100" @click="onClick" />
 </template>
 
 <script setup lang="ts">
@@ -113,6 +125,10 @@ const list: SwiperItem[] = [
     { image: 'https://ik.imagekit.io/anyup/uview-pro/swiper/swiper2.png', title: '风景二' },
     { image: 'https://ik.imagekit.io/anyup/uview-pro/swiper/swiper3.png', title: '风景三' }
 ];
+
+const onClick = (index: number) => {
+    uni.showToast({ title: '点击了第 ' + (index + 1) + ' 张轮播图', icon: 'none' });
+};
 </script>
 `;
 

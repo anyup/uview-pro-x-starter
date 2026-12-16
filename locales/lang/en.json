@@ -2072,7 +2072,8 @@
             "titleDesc": "When title=true, the title field in the list data is overlaid at the bottom.",
             "titleOne": "First",
             "titleTwo": "Second",
-            "titleThree": "Third"
+            "titleThree": "Third",
+            "clickToast": "Clicked slide {index}"
         },
         "tabs": {
             "title": "Tabs",
