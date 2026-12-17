@@ -32,10 +32,11 @@ node_modules
 *.sw?
 .npmrc
 
-.agents/
 .trae/
 .github/
 .vscode/
 harmony-configs/
 sync-split.mjs
 sync-split.config.json
+update-repos.mjs
+package.json
