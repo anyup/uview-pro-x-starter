@@ -1,0 +1,85 @@
+<template>
+	<app-page :title="t('tabbar.home')" tabbar>
+		<!-- 品牌区：不放图片，静态资源删光了也不会白屏 -->
+		<view class="brand">
+			<text class="brand-title">{{ t('app.name') }}</text>
+			<text class="brand-tagline">{{ t('app.tagline') }}</text>
+			<text class="brand-version">{{ t('app.versionLabel') }} {{ appVersion }}</text>
+		</view>
+
+		<!-- 竖向轮播（mode=vertical）：horizontal 会渲染两份文案做无缝滚动，短文案在宽屏下看起来重复 -->
+		<ux-notice-bar :list="noticeList" mode="vertical" type="primary" :volume-icon="false" :border-radius="8" />
+
+		<text class="section-title">{{ t('home.entriesTitle') }}</text>
+		<view class="cell-card">
+			<ux-cell-group :border="false">
+				<ux-cell-item
+					v-for="item in entryList"
+					:key="item.path"
+					:title="t(item.titleKey)"
+					:label="t(item.descKey)"
+					@click="onEntryTap(item.path)"
+				/>
+			</ux-cell-group>
+		</view>
+	</app-page>
+</template>
+
+<script setup lang="ts">
+import { useLocale } from '@/uni_modules/uview-pro-x';
+import { entries, type EntryItem } from '@/config/entries';
+import { APP_VERSION } from '@/config/app';
+
+const { t } = useLocale('demo');
+
+const appVersion = APP_VERSION;
+// 入口只有一个数据源：config/entries.ts
+const entryList: EntryItem[] = entries;
+const noticeList = computed((): string[] => [t('home.notice'), t('home.noticeExtra')]);
+
+function onEntryTap(path: string): void {
+	uni.navigateTo({ url: '/' + path });
+}
+</script>
+
+<style lang="scss">
+.brand {
+	display: flex;
+	flex-direction: column;
+	padding: 20px 16px;
+	margin-bottom: 12px;
+	border-radius: 12px;
+	background-color: $u-bg-white;
+}
+
+.brand-title {
+	font-size: 20px;
+	font-weight: bold;
+	color: $u-main-color;
+}
+
+.brand-tagline {
+	margin-top: 6px;
+	font-size: 13px;
+	color: $u-content-color;
+}
+
+.brand-version {
+	margin-top: 4px;
+	font-size: 12px;
+	color: $u-tips-color;
+}
+
+.section-title {
+	margin: 16px 4px 8px;
+	font-size: 13px;
+	color: $u-tips-color;
+}
+
+/* 与品牌卡同用 12px 圆角；overflow hidden 让单元格底色按圆角裁切 */
+.cell-card {
+	border-radius: 12px;
+	overflow: hidden;
+	background-color: $u-bg-white;
+}
+</style>

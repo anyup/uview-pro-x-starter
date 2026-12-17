@@ -1,0 +1,146 @@
+<template>
+	<!-- App：最外层用 scroll-view，滚动交给容器本身（与页面原生滚动手感一致） -->
+	<!-- #ifdef APP -->
+	<scroll-view
+		class="app-page"
+		direction="vertical"
+		:show-scrollbar="false"
+		:style="pageStyle"
+	>
+		<ux-navbar
+			v-if="props.navbar"
+			:title="props.title"
+			:is-back="props.back"
+			:background="navBackground"
+			:border-bottom="false"
+			:title-color="$u.color.whiteColor"
+			:back-icon-color="$u.color.whiteColor"
+		/>
+		<view :class="bodyClass">
+			<slot />
+		</view>
+		<ux-tabbar
+			v-if="props.tabbar"
+			:list="tabbarList"
+			:active-color="$u.color.primary"
+		/>
+	</scroll-view>
+	<!-- #endif -->
+
+	<!-- 非 App：页面原生滚动，普通 view 即可 -->
+	<!-- #ifndef APP -->
+	<view class="app-page" :style="pageStyle">
+		<ux-navbar
+			v-if="props.navbar"
+			:title="props.title"
+			:is-back="props.back"
+			:background="navBackground"
+			:border-bottom="false"
+			:title-color="$u.color.whiteColor"
+			:back-icon-color="$u.color.whiteColor"
+		/>
+		<view :class="bodyClass">
+			<slot />
+		</view>
+		<ux-tabbar
+			v-if="props.tabbar"
+			:list="tabbarList"
+			:active-color="$u.color.primary"
+		/>
+	</view>
+	<!-- #endif -->
+</template>
+
+<script setup lang="ts">
+import type { JsonObject, TabbarItem } from '@/uni_modules/uview-pro-x';
+import { $u, useLocale, useTheme } from '@/uni_modules/uview-pro-x';
+
+defineOptions({
+	name: 'app-page',
+	styleIsolation: 'app'
+});
+
+const props = withDefaults(defineProps<{
+	/** 导航栏标题，传当前语言的文案 */
+	title: string;
+	/** 是否显示返回箭头：tab 页传 false，二级页传 true */
+	back?: boolean;
+	/** 是否显示导航栏：登录页等不需要导航的场景传 false（title 传空即可） */
+	navbar?: boolean;
+	/** 是否显示底部自定义 tabBar */
+	tabbar?: boolean;
+	/** 内容区是否加 16px 内边距，通栏页面传 false */
+	padded?: boolean;
+}>(), {
+	back: false,
+	navbar: true,
+	tabbar: false,
+	padded: true
+});
+
+const { t } = useLocale('demo');
+const { cssVars } = useTheme();
+
+// 根节点注入主题 CSS 变量：页面的 $u-* 变量与内置组件一起随换肤 / 暗黑联动
+const pageStyle = computed((): string => $u.toStyle(cssVars.value));
+
+const bodyClass = computed((): string => {
+	return props.padded ? 'app-page__body app-page__body--padded' : 'app-page__body';
+});
+
+// 导航栏背景：主题主色到主色加深 50% 的横向渐变，白字保证对比度
+const navBackground = computed((): JsonObject => {
+	const style: JsonObject = {};
+	const end = $u.mixColor($u.color.primary, '#000000', 0.5);
+	style['background-image'] = 'linear-gradient(90deg, ' + $u.color.primary + ' 0%, ' + end + ' 100%)';
+	return style;
+});
+
+// tabBar 图标取自组件库内置图标库：线性态 / 填充态成对使用
+const tabbarList = computed((): TabbarItem[] => [
+	{
+		text: t('tabbar.home'),
+		iconPath: 'home',
+		selectedIconPath: 'home-fill',
+		pagePath: '/pages/home/index'
+	},
+	{
+		text: t('tabbar.mine'),
+		iconPath: 'account',
+		selectedIconPath: 'account-fill',
+		pagePath: '/pages/mine/index'
+	}
+]);
+
+// H5 iOS 17+ 首屏 fixed 浮层（导航栏 / tabBar）锚点偏移兜底：首屏做一次 1px 的滚动往返，
+// 把「滑一下才自愈」提前到用户操作前；间隔 32ms 保证跨帧，避免两次滚动被合并
+// #ifdef H5
+onMounted(() => {
+	setTimeout(() => {
+		uni.pageScrollTo({ scrollTop: 1, duration: 0 });
+		setTimeout(() => {
+			uni.pageScrollTo({ scrollTop: 0, duration: 0 });
+		}, 32);
+	}, 120);
+});
+// #endif
+</script>
+
+<style lang="scss">
+.app-page {
+	/* 内容不满一屏时也铺满视口，避免露出页面原生背景（App 端系统背景已跟随主题） */
+	/* #ifndef APP */
+	min-height: 100vh;
+	/* #endif */
+	background-color: $u-bg-color;
+}
+
+.app-page__body {
+	display: flex;
+	flex-direction: column;
+}
+
+.app-page__body--padded {
+	padding: 16px;
+}
+</style>

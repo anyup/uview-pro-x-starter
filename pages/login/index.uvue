@@ -1,0 +1,160 @@
+<template>
+	<app-page :title="t('login.title')" :navbar="false" :padded="false">
+		<!-- 无导航栏时自己撑起系统状态栏高度 -->
+		<ux-status-bar />
+
+		<view class="hero">
+			<text class="hero-title">{{ t('login.title') }}</text>
+			<text class="hero-subtitle">{{ t('login.subtitle') }}</text>
+		</view>
+
+		<view class="form">
+			<!-- 401 兜底跳转时（api/request.ts）写入过期标记，这里消费一次 -->
+			<text v-if="expiredTip" class="expired-text">{{ t('login.expired') }}</text>
+
+			<text class="field-label">{{ t('login.usernameLabel') }}</text>
+			<ux-input v-model="username" :placeholder="t('login.usernamePlaceholder')" border />
+
+			<text class="field-label">{{ t('login.passwordLabel') }}</text>
+			<ux-input
+				v-model="password"
+				type="password"
+				:placeholder="t('login.passwordPlaceholder')"
+				border
+			/>
+
+			<text v-if="errorText.length > 0" class="error-text">{{ errorText }}</text>
+
+			<view class="actions">
+				<ux-button
+					:text="t('login.submit')"
+					type="primary"
+					block
+					:loading="loading"
+					@click="onSubmit"
+				/>
+			</view>
+		</view>
+
+		<text class="hint">{{ t('login.hint') }}</text>
+	</app-page>
+</template>
+
+<script setup lang="ts">
+import { useLocale } from '@/uni_modules/uview-pro-x';
+import { login } from '@/api/auth';
+import type { LoginResult } from '@/api/auth';
+import { useUserStore } from '@/store/user';
+import { LOGIN_EXPIRED_KEY } from '@/config/storage';
+
+const { t } = useLocale('demo');
+const user = useUserStore();
+
+const username = ref<string>('');
+const password = ref<string>('');
+const loading = ref<boolean>(false);
+const errorText = ref<string>('');
+const expiredTip = ref<boolean>(false);
+
+// 用本地标记而不是路由参数：跨端行为一致，reLaunch 后也不会丢
+onMounted(() => {
+	const flag = uni.getStorageSync(LOGIN_EXPIRED_KEY);
+	if (flag != null && typeof flag == 'string' && (flag as string).length > 0) {
+		expiredTip.value = true;
+		uni.removeStorageSync(LOGIN_EXPIRED_KEY);
+	}
+});
+
+function onSubmit(): void {
+	// 防重复提交：loading 期间按钮已禁用态，这里再挡一次
+	if (loading.value) return;
+	if (username.value.length == 0 || password.value.length == 0) {
+		errorText.value = t('login.emptyError');
+		return;
+	}
+	errorText.value = '';
+	loading.value = true;
+
+	login({ username: username.value, password: password.value })
+		.then((result: LoginResult) => {
+			loading.value = false;
+			// 登录态与资料一起落盘，返回上一页即可看到已登录状态
+			user.setLogin(result.token, result.nickname, result.avatar);
+			uni.showToast({ title: t('login.success'), icon: 'success' });
+			// 从「我的」进入：返回上一页；冷启动直达（栈底）：切回「我的」
+			uni.navigateBack({
+				fail: () => {
+					uni.switchTab({ url: '/pages/mine/index' });
+				}
+			});
+		})
+		.catch(() => {
+			loading.value = false;
+			errorText.value = t('login.fail');
+		});
+}
+</script>
+
+<style lang="scss">
+.hero {
+	display: flex;
+	flex-direction: column;
+	padding: 48px 24px 24px;
+}
+
+.hero-title {
+	font-size: 26px;
+	font-weight: bold;
+	color: $u-main-color;
+}
+
+.hero-subtitle {
+	margin-top: 8px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: $u-tips-color;
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+	margin: 0 16px;
+	padding: 20px 16px;
+	border-radius: 12px;
+	background-color: $u-bg-white;
+}
+
+.field-label {
+	margin-top: 12px;
+	margin-bottom: 8px;
+	font-size: 13px;
+	color: $u-content-color;
+}
+
+.expired-text {
+	margin-bottom: 4px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: $u-type-warning;
+}
+
+.error-text {
+	margin-top: 12px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: $u-type-error;
+}
+
+.actions {
+	display: flex;
+	flex-direction: column;
+	margin-top: 20px;
+}
+
+.hint {
+	margin: 16px 16px 0;
+	font-size: 12px;
+	line-height: 1.4;
+	color: $u-tips-color;
+}
+</style>

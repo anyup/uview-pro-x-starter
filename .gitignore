@@ -34,11 +34,8 @@ node_modules
 
 .agents/
 .trae/
-uview-pro-x-doc/
+.github/
+.vscode/
 harmony-configs/
-AGENTS.md
-CLAUDE.md
 sync-split.mjs
 sync-split.config.json
-articles/
-assets/

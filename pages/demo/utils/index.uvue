@@ -1,0 +1,139 @@
+<template>
+	<app-page :title="t('utils.title')" back>
+		<text class="page-subtitle">{{ t('utils.subtitle') }}</text>
+
+		<view class="group">
+			<ux-cell-group :border="false">
+				<ux-cell-item :title="t('utils.colorLabel')" :value="primaryColor" :arrow="false" />
+				<ux-cell-item :title="t('utils.unitLabel')" :value="unitText" :arrow="false" />
+				<ux-cell-item :title="t('utils.styleLabel')" :value="styleText" :arrow="false" />
+				<ux-cell-item :title="t('utils.cloneLabel')" :value="cloneText" :arrow="false" />
+				<ux-cell-item
+					:title="t('utils.debounceLabel')"
+					:value="debounceText"
+					:arrow="false"
+					@click="onDebounceTap"
+				/>
+				<ux-cell-item :title="t('utils.testLabel')" :value="testText" :arrow="false" />
+			</ux-cell-group>
+		</view>
+
+		<view class="card">
+			<text class="card-title">{{ t('utils.counterTitle') }}</text>
+			<text class="card-value">{{ countText }}</text>
+			<view class="row">
+				<view class="row-item">
+					<ux-button :text="t('utils.increment')" type="primary" size="small" @click="onIncrement" />
+				</view>
+				<view class="row-item">
+					<ux-button :text="t('utils.decrement')" size="small" @click="onDecrement" />
+				</view>
+				<view class="row-item">
+					<ux-button :text="t('utils.reset')" size="small" @click="onReset" />
+				</view>
+			</view>
+		</view>
+	</app-page>
+</template>
+
+<script setup lang="ts">
+import { $u, useLocale } from '@/uni_modules/uview-pro-x';
+import type { JsonObject } from '@/uni_modules/uview-pro-x';
+import { useCounterStore } from '@/store/counter';
+
+const { t } = useLocale('demo');
+const counter = useCounterStore();
+
+// $u.color 与主题同源，换肤 / 暗黑切换后自动变化
+const primaryColor = computed((): string => $u.color.primary);
+
+// 带单位与样式对象转字符串
+const unitText: string = $u.addUnit(20, 'px');
+const styleText: string = $u.toStyle({ 'color': '#2979ff', 'font-size': '14px' });
+
+// 深拷贝：改副本不影响原文
+const cloneSource: JsonObject = { 'name': 'uview-pro-x', 'tags': [1, 2] };
+const cloneCopy = $u.deepClone(cloneSource) as JsonObject;
+cloneCopy['name'] = 'starter';
+const cloneText: string =
+	'source=' + (cloneSource['name'] as string) + ' / copy=' + (cloneCopy['name'] as string);
+
+// 防抖：500ms 内的连续点击只算一次（点上面那行演示）
+const debounceCount = ref<number>(0);
+const debouncedRun: () => void = $u.debounce((): void => {
+	debounceCount.value++;
+}, 500);
+const debounceText = computed((): string => debounceCount.value.toString());
+
+// 正则工具
+const testText: string = $u.test.mobile('13800138000').toString();
+
+const countText = computed((): string => t('utils.countText', { count: counter.count }));
+
+function onDebounceTap(): void {
+	debouncedRun();
+}
+
+function onIncrement(): void {
+	counter.increment();
+}
+
+function onDecrement(): void {
+	counter.decrement();
+}
+
+function onReset(): void {
+	counter.reset();
+}
+</script>
+
+<style lang="scss">
+.page-subtitle {
+	margin-top: 4px;
+	font-size: 12px;
+	color: $u-tips-color;
+}
+
+/* 单元格组：与其他卡片统一的 12px 圆角，overflow hidden 让单元格底色按圆角裁切 */
+.group {
+	margin-top: 12px;
+	border-radius: 12px;
+	overflow: hidden;
+	background-color: $u-bg-white;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
+	margin-top: 12px;
+	border-radius: 12px;
+	background-color: $u-bg-white;
+}
+
+.card-title {
+	font-size: 14px;
+	font-weight: bold;
+	color: $u-main-color;
+}
+
+.card-value {
+	margin-top: 6px;
+	font-size: 13px;
+	color: $u-content-color;
+}
+
+.row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	/* 子项自带 8px 上外边距，这里只补剩余 4px，视觉上仍是 12px */
+	margin-top: 4px;
+}
+
+/* 横向间距：App 端不支持 flex 的 gap，用包裹节点 + margin-right 实现，三端一致 */
+.row-item {
+	margin-top: 8px;
+	margin-right: 8px;
+}
+</style>

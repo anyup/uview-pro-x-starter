@@ -1,7 +1,7 @@
 {
-    "name": "hello-uview-pro-x",
-    "version": "2.1.15",
-    "description": "uView Pro X 演示工程（uni-app x）",
+    "name": "uview-pro-x-starter",
+    "version": "1.0.0",
+    "description": "uView Pro X 快速启动工程",
     "scripts": {
         "sync": "node scripts/sync-split.mjs",
         "sync:demo": "node scripts/sync-split.mjs --part demo",

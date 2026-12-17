@@ -1,6 +1,5 @@
 <script setup lang="ts">
-	import { $u } from '@/uni_modules/uview-pro-x'
-	import { customIconFont } from './iconfont'
+	import { ENV } from '@/config/env'
 
 	// #ifdef APP-ANDROID || APP-HARMONY
 	let firstBackTime = 0
@@ -8,8 +7,6 @@
 
 	onLaunch(() => {
 		console.log('App Launch')
-		// 自定义字体图标：登记「前缀 → 码点表」，与下方 @font-face 的 font-family 同名（ux-icon 按 custom-prefix 检索）
-		$u.registerIconFont('custom-icon', customIconFont)
 	})
 
 	onAppShow(() => {
@@ -20,9 +17,28 @@
 		console.log('App Hide')
 	})
 
+	// 全局错误兜底：应用级脚本错误 / API 调用报错统一收到这里，接监控上报就在这一处加
+	// App 端不回调 onUnhandledRejection（异步 Promise 拒绝请在调用处 catch），H5 / 小程序可另加该钩子
+	let lastErrorAt = 0
+
+	onError((err: any) => {
+		// err 可能是 null，兜底成字符串再打印，避免 onError 自己再抛
+		const message = err == null ? 'unknown error' : err.toString()
+		console.error('[app] ' + message)
+		// 非生产环境提示一次，避免开发期白屏无感知；3 秒内只提示一次防刷屏
+		if (ENV == 'prod') return
+		const now = Date.now()
+		if (now - lastErrorAt < 3000) return
+		lastErrorAt = now
+		uni.showToast({
+			title: '应用出现异常',
+			icon: 'none',
+			position: 'bottom',
+		})
+	})
+
 	// #ifdef APP-ANDROID || APP-HARMONY
 	onLastPageBackPress(() => {
-		console.log('App LastPageBackPress')
 		if (firstBackTime == 0) {
 			uni.showToast({
 				title: '再按一次退出应用',
@@ -45,19 +61,10 @@
 </script>
 
 <style lang="scss">
-	/* 每个页面公共css */
-	/* 引入演示页面公共样式 */
-	@import '@/style/demo.scss';
+	/* 每个页面公共 css */
 	@import '@/style/reset.scss';
 
-	/* 演示用自定义图标字体：字体文件必须放在 static 目录，否则打包时不会被带进去 */
-	/* 该字体族名需与 $u.registerIconFont 的前缀、以及码点表的类名前缀三者一致 */
-	/* uni-app x 的 @font-face 只支持 font-family 与 src，写 font-weight/font-style/font-display 会编译报错 */
-	@font-face {
-		font-family: 'custom-icon';
-		src: url('/static/iconfont.ttf');
-	}
-
+	/* 常用方向类：App 端横向布局是默认值，纵向必须显式声明 */
 	.uni-row {
 		flex-direction: row;
 	}

@@ -1,0 +1,122 @@
+<template>
+	<app-page :title="t('list.title')" back>
+		<text class="page-subtitle">{{ t('list.subtitle') }}</text>
+
+		<!-- 已加载的数据：翻页只追加，不清空 -->
+		<view class="list-card">
+			<ux-cell-group :border="false">
+				<ux-cell-item
+					v-for="item in items"
+					:key="item.id"
+					:title="t('list.itemTitle', { index: item.id })"
+					:label="t('list.itemLabel', { index: item.id })"
+					:arrow="false"
+				/>
+			</ux-cell-group>
+		</view>
+
+		<text v-if="errorText.length > 0" class="error-text">{{ errorText }}</text>
+
+		<!-- 滚到底会自动加载；内容不满一屏、或加载失败时，点这里也能继续 / 重试 -->
+		<ux-gap />
+		<ux-loadmore :status="loadStatus" :load-text="loadText" @loadmore="loadNext" />
+
+		<text class="hint">{{ t('list.hint') }}</text>
+	</app-page>
+</template>
+
+<script setup lang="ts">
+import { useLocale } from '@/uni_modules/uview-pro-x';
+import type { LoadmoreText } from '@/uni_modules/uview-pro-x';
+import { fetchListPage } from '@/api/list';
+import type { ListItem, ListPage } from '@/api/list';
+
+const { t } = useLocale('demo');
+
+/** 每页条数：mock 总量 32 条，最后一页不满也照常追加 */
+const PAGE_SIZE = 10;
+
+const items = ref<ListItem[]>([]);
+const page = ref<number>(0);
+const hasMore = ref<boolean>(true);
+const loading = ref<boolean>(false);
+const errorText = ref<string>('');
+
+// loading 优先，其次看还有没有下一页
+const loadStatus = computed((): string => {
+	if (loading.value) return 'loading';
+	return hasMore.value ? 'loadmore' : 'nomore';
+});
+
+const loadText = computed((): LoadmoreText => {
+	return {
+		loadmore: t('list.loadMore'),
+		loading: t('list.loading'),
+		nomore: t('list.noMore')
+	};
+});
+
+function loadNext(): void {
+	// 请求中不重复发；翻完不再发（失败时 hasMore 不变，点一下就是重试）
+	if (loading.value) return;
+	if (page.value > 0 && !hasMore.value) return;
+	loading.value = true;
+	errorText.value = '';
+
+	fetchListPage(page.value + 1, PAGE_SIZE)
+		.then((res: ListPage) => {
+			loading.value = false;
+			page.value = page.value + 1;
+			// 追加而不是覆盖：已加载的条目保持不动
+			items.value = items.value.concat(res.items);
+			hasMore.value = res.hasMore;
+		})
+		.catch(() => {
+			loading.value = false;
+			errorText.value = t('list.loadFail');
+		});
+}
+
+// 进页面先拉第一页
+onMounted(() => {
+	loadNext();
+});
+
+// 滚到底自动加载：用页面级 onReachBottom（三端都支持，触发距离在 pages.json 的 onReachBottomDistance）
+// App 端 app-page 的 scroll-view 不设固定高度，默认高度等于子元素高度之和，所以它是“随内容长高、自己不滚”，
+// 真正滚动的是页面 → 页面事件能收到；不用给它绑 @scrolltolower
+// 内容不满一屏时不会触发；滑进触发距离后只触发一次，想连续加载要再滑动 → 底部 ux-loadmore 点击是兜底
+onReachBottom(() => {
+	loadNext();
+});
+</script>
+
+<style lang="scss">
+.page-subtitle {
+	margin-top: 4px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: $u-tips-color;
+}
+
+.list-card {
+	margin-top: 12px;
+	border-radius: 12px;
+	overflow: hidden;
+	background-color: $u-bg-white;
+}
+
+.error-text {
+	margin-top: 8px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: $u-type-error;
+}
+
+.hint {
+	margin: 16px 4px 0;
+	font-size: 12px;
+	line-height: 1.4;
+	color: $u-tips-color;
+}
+</style>

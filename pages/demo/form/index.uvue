@@ -1,0 +1,133 @@
+<template>
+	<app-page :title="t('form.title')" back>
+		<text class="page-subtitle">{{ t('form.subtitle') }}</text>
+
+		<view class="card">
+			<ux-form ref="formRef" :model="model" :rules="rules" :label-width="70">
+				<ux-form-item :label="t('form.nameLabel')" prop="name" required>
+					<ux-input v-model="model.name" :placeholder="t('form.namePlaceholder')" border />
+				</ux-form-item>
+				<ux-form-item :label="t('form.phoneLabel')" prop="phone" required>
+					<ux-input
+						v-model="model.phone"
+						type="number"
+						:placeholder="t('form.phonePlaceholder')"
+						border
+					/>
+				</ux-form-item>
+				<ux-form-item :label="t('form.cityLabel')" prop="city" required>
+					<ux-input
+						v-model="model.city"
+						type="select"
+						:select-open="cityPickerShow"
+						:placeholder="t('form.cityPlaceholder')"
+						border
+						@click="openCityPicker"
+					/>
+				</ux-form-item>
+			</ux-form>
+
+			<view class="actions">
+				<ux-button :text="t('form.submit')" type="primary" block @click="onSubmit" />
+			</view>
+			<view class="actions">
+				<ux-button :text="t('form.reset')" block @click="onReset" />
+			</view>
+		</view>
+
+		<!-- 选择器由 v-model 控制显隐，confirm 回填到 model.city -->
+		<ux-picker
+			v-model="cityPickerShow"
+			mode="selector"
+			:columns="cityColumns"
+			:title="t('form.pickerTitle')"
+			@confirm="onCityConfirm"
+		/>
+	</app-page>
+</template>
+
+<script setup lang="ts">
+import { useLocale } from '@/uni_modules/uview-pro-x';
+import type { JsonObject, FormRule, PickerOption } from '@/uni_modules/uview-pro-x';
+
+const { t } = useLocale('demo');
+
+// 表单字段集合：prop 与这里的键一一对应
+const model = ref<JsonObject>({});
+model.value['name'] = '';
+model.value['phone'] = '';
+model.value['city'] = '';
+
+// 校验规则：Map<字段名, 规则数组>，message 取当前语言（切换语言后重新进入页面生效）
+const rules: Map<string, FormRule[]> = new Map([
+	['name', [{ required: true, message: t('form.ruleName'), trigger: 'blur' }]],
+	[
+		'phone',
+		[
+			{ required: true, message: t('form.rulePhone'), trigger: 'blur' },
+			{ pattern: /^1[3-9]\d{9}$/, message: t('form.rulePhoneFormat'), trigger: 'change' }
+		]
+	],
+	['city', [{ required: true, message: t('form.ruleCity'), trigger: 'change' }]]
+]);
+
+// 城市选项：columns 必须是二维数组（selector 模式只有一列）
+const cityOptions = computed((): PickerOption[] => [
+	{ text: t('form.cityA'), value: 'a' },
+	{ text: t('form.cityB'), value: 'b' },
+	{ text: t('form.cityC'), value: 'c' }
+]);
+const cityColumns = computed((): PickerOption[][] => [cityOptions.value]);
+
+const formRef = ref<any | null>(null);
+const cityPickerShow = ref<boolean>(false);
+
+function openCityPicker(): void {
+	cityPickerShow.value = true;
+}
+
+function onCityConfirm(event: JsonObject): void {
+	const options = event['selectedOptions'] as PickerOption[];
+	if (options != null && options.length > 0) {
+		model.value['city'] = options[0].text;
+	}
+	cityPickerShow.value = false;
+}
+
+function onSubmit(): void {
+	formRef.value?.validate().then((valid: boolean) => {
+		if (valid) {
+			uni.showToast({ title: t('form.success'), icon: 'success' });
+		} else {
+			uni.showToast({ title: t('form.fail'), icon: 'none' });
+		}
+	});
+}
+
+function onReset(): void {
+	formRef.value?.resetFields();
+}
+</script>
+
+<style lang="scss">
+.page-subtitle {
+	margin-top: 4px;
+	font-size: 12px;
+	color: $u-tips-color;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
+	margin-top: 12px;
+	border-radius: 12px;
+	background-color: $u-bg-white;
+}
+
+.actions {
+	display: flex;
+	flex-direction: column;
+	margin-top: 12px;
+}
+</style>

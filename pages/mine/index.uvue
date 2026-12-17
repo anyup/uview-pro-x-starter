@@ -1,0 +1,375 @@
+<template>
+	<app-page :title="t('tabbar.mine')" tabbar>
+		<!-- 用户信息：主题主色渐变资料卡，未登录显示登录入口，已登录显示昵称，头像用首字 -->
+		<view class="profile" :style="$u.toStyle(profileStyle)" @click="onProfileTap">
+			<view class="profile-avatar">
+				<text class="profile-avatar-text">{{ avatarText }}</text>
+			</view>
+			<view class="profile-info">
+				<text class="profile-name">{{ displayName }}</text>
+				<text class="profile-subtitle">{{ profileSubtitle }}</text>
+			</view>
+		</view>
+
+		<!-- 外观与语言：主题色点 / 暗黑三态分段 / 语言分段，改动即时生效 -->
+		<view class="card">
+			<view class="group">
+				<text class="group-label">{{ t('mine.themeLabel') }}</text>
+				<view class="themes">
+					<view class="theme" v-for="th in themes" :key="th.name" @click="setTheme(th.name)">
+						<view class="theme-dot" :class="th.name === currentThemeName ? 'theme-dot-active' : ''">
+							<view class="theme-fill" :style="'background-color:' + themeDotColor(th)">
+								<text class="theme-check" v-if="th.name === currentThemeName">✓</text>
+							</view>
+						</view>
+						<text
+							class="theme-name"
+							:class="th.name === currentThemeName ? 'theme-name-active' : ''"
+						>{{ themeDisplayName(th) }}</text>
+					</view>
+				</view>
+			</view>
+
+			<view class="divider" />
+
+			<view class="group">
+				<text class="group-label">{{ t('mine.darkLabel') }}</text>
+				<view class="segment">
+					<view
+						class="segment-item"
+						:class="dm.value === darkMode ? 'segment-item-active' : ''"
+						v-for="dm in darkModes"
+						:key="dm.value"
+						@click="setDarkMode(dm.value)"
+					>
+						<text
+							class="segment-text"
+							:class="dm.value === darkMode ? 'segment-text-active' : ''"
+						>{{ dm.label }}</text>
+					</view>
+				</view>
+			</view>
+
+			<view class="divider" />
+
+			<view class="group">
+				<text class="group-label">{{ t('mine.localeLabel') }}</text>
+				<view class="segment">
+					<view
+						class="segment-item"
+						:class="lg.name === currentLocaleName ? 'segment-item-active' : ''"
+						v-for="lg in locales"
+						:key="lg.name"
+						@click="setLocale(lg.name)"
+					>
+						<text
+							class="segment-text"
+							:class="lg.name === currentLocaleName ? 'segment-text-active' : ''"
+						>{{ lg.label }}</text>
+					</view>
+				</view>
+			</view>
+
+			<view class="divider" />
+
+			<view class="version-row">
+				<text class="version-label">{{ t('mine.versionLabel') }}</text>
+				<text class="version-value">{{ appVersion }}</text>
+			</view>
+		</view>
+
+		<!-- 主操作：登录 / 退出登录占满一行 -->
+		<view class="actions">
+			<ux-button :text="primaryActionText" type="primary" block shape="round" @click="onPrimaryAction" />
+		</view>
+	</app-page>
+</template>
+
+<script setup lang="ts">
+import { $u, BASE_THEME_NAME, useLocale, useTheme } from '@/uni_modules/uview-pro-x';
+import type { DarkMode, JsonObject, Theme } from '@/uni_modules/uview-pro-x';
+import { useUserStore } from '@/store/user';
+import { APP_VERSION } from '@/config/app';
+import { LOGIN_PAGE } from '@/utils/auth';
+
+const { t, locales, currentLocale, setLocale } = useLocale('demo');
+const { themes, currentTheme, darkMode, setTheme, setDarkMode, isInDarkMode } = useTheme();
+const user = useUserStore();
+
+const appVersion = APP_VERSION;
+
+const displayName = computed((): string => {
+	if (!user.isLogin) return t('mine.loginPrompt');
+	const name = user.nickname;
+	return name.length > 0 ? name : t('mine.nickname');
+});
+
+const avatarText = computed((): string => displayName.value.substring(0, 1));
+
+const profileSubtitle = computed((): string => {
+	return user.isLogin ? t('mine.subtitle') : t('mine.loginSubtitle');
+});
+
+const primaryActionText = computed((): string => {
+	return user.isLogin ? t('mine.logout') : t('mine.login');
+});
+
+// 顶部资料卡：主题主色渐变；暗黑模式下整体压暗，保证白字与头像对比度
+const profileStyle = computed((): JsonObject => {
+	const dark = isInDarkMode();
+	const base = $u.strOr($u.color.primary, '#2979ff');
+	const start = $u.mixColor(base, '#000000', dark ? 0.5 : 0);
+	const end = $u.mixColor(base, '#000000', dark ? 0.72 : 0.4);
+	const style: JsonObject = {};
+	style['background-image'] = 'linear-gradient(135deg, ' + start + ' 0%, ' + end + ' 100%)';
+	return style;
+});
+
+// 主题切换：列表来自 theme.ts 注册项，色点取主题主色（基线主题未声明时回退当前主色）
+const currentThemeName = computed((): string => {
+	const item = currentTheme.value;
+	return item == null ? '' : item.name;
+});
+
+function themeDotColor(item: Theme): string {
+	return $u.strOr(item.color.primary, $u.color.primary);
+}
+
+function themeDisplayName(item: Theme): string {
+	if (item.name === BASE_THEME_NAME) return t('mine.themeDefault');
+	if (item.name === 'green') return t('mine.themeGreen');
+	const label = item.label;
+	return label == null || label.length == 0 ? item.name : label;
+}
+
+// 暗黑模式三态：直接读写 useTheme 的 darkMode（auto / light / dark），内部会持久化
+const darkModes = computed<{ value: DarkMode; label: string }[]>(() => [
+	{ value: 'auto', label: t('mine.darkAuto') },
+	{ value: 'light', label: t('mine.darkLight') },
+	{ value: 'dark', label: t('mine.darkDark') }
+]);
+
+// 语言切换：列表来自 useLocale().locales（main.ts 里注册的 zh-CN / en-US），选项用各语言自称
+const currentLocaleName = computed((): string => {
+	const item = currentLocale.value;
+	return item == null ? '' : item.name;
+});
+
+function onProfileTap(): void {
+	if (!user.isLogin) uni.navigateTo({ url: LOGIN_PAGE });
+}
+
+function onPrimaryAction(): void {
+	if (!user.isLogin) {
+		uni.navigateTo({ url: LOGIN_PAGE });
+		return;
+	}
+	uni.showModal({
+		title: t('mine.logoutTitle'),
+		content: t('mine.logoutConfirm'),
+		success: (res) => {
+			if (!res.confirm) return;
+			user.logout();
+			uni.showToast({ title: t('mine.logoutDone'), icon: 'none' });
+		}
+	});
+}
+</script>
+
+<style lang="scss">
+.profile {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	padding: 20px 18px;
+	margin-bottom: 12px;
+	border-radius: 12px;
+}
+
+/* 头像：底色走主题变量（亮色白 / 暗黑黑），首字取主题主色（暗黑自动变亮色） */
+.profile-avatar {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	width: 60px;
+	height: 60px;
+	border-radius: 30px;
+	background-color: $u-bg-white;
+	border-width: 2px;
+	border-style: solid;
+	border-color: rgba(255, 255, 255, 0.35);
+}
+
+.profile-avatar-text {
+	font-size: 24px;
+	font-weight: bold;
+	color: $u-type-primary;
+	line-height: 1.4;
+}
+
+.profile-info {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	margin-left: 14px;
+}
+
+.profile-name {
+	font-size: 18px;
+	font-weight: bold;
+	color: $u-white-color;
+	line-height: 1.4;
+}
+
+.profile-subtitle {
+	margin-top: 4px;
+	font-size: 12px;
+	color: $u-white-color;
+	opacity: 0.85;
+	line-height: 1.4;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
+	border-radius: 12px;
+	background-color: $u-bg-white;
+}
+
+.group {
+	display: flex;
+	flex-direction: column;
+}
+
+.group-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: $u-main-color;
+	line-height: 1.4;
+}
+
+/* 主题色点：选中态主色描边 + 白色勾，与分段控件同一视觉语言 */
+.themes {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	margin-top: 14px;
+}
+
+.theme {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 25%;
+	margin-bottom: 4px;
+}
+
+.theme-dot {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 19px;
+	border-width: 2px;
+	border-style: solid;
+	border-color: rgba(0, 0, 0, 0);
+}
+
+.theme-dot-active {
+	border-color: $u-type-primary;
+}
+
+.theme-fill {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 13px;
+}
+
+.theme-check {
+	font-size: 13px;
+	color: $u-white-color;
+	line-height: 1.2;
+}
+
+.theme-name {
+	margin-top: 4px;
+	font-size: 12px;
+	color: $u-content-color;
+	line-height: 1.4;
+}
+
+.theme-name-active {
+	font-weight: 600;
+	color: $u-type-primary;
+}
+
+.divider {
+	height: 1px;
+	margin: 14px 0;
+	background-color: $u-divider-color;
+}
+
+/* 暗黑 / 语言：浅底分段控件，选中项反白并转主色加粗 */
+.segment {
+	display: flex;
+	flex-direction: row;
+	margin-top: 10px;
+	padding: 3px;
+	border-radius: 10px;
+	background-color: $u-bg-gray-light;
+}
+
+.segment-item {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: center;
+	height: 34px;
+	border-radius: 8px;
+}
+
+.segment-item-active {
+	background-color: $u-bg-white;
+}
+
+.segment-text {
+	font-size: 13px;
+	color: $u-content-color;
+	line-height: 1.4;
+}
+
+.segment-text-active {
+	font-weight: 600;
+	color: $u-type-primary;
+}
+
+.version-row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.version-label {
+	font-size: 13px;
+	color: $u-content-color;
+	line-height: 1.4;
+}
+
+.version-value {
+	font-size: 13px;
+	color: $u-tips-color;
+	line-height: 1.4;
+}
+
+/* 主操作区：整行圆角按钮 */
+.actions {
+	margin-top: 16px;
+}
+</style>

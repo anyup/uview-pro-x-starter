@@ -1,0 +1,138 @@
+<template>
+	<app-page :title="t('request.title')" back>
+		<text class="page-subtitle">{{ t('request.subtitle') }}</text>
+
+		<view class="card">
+			<view class="row">
+				<text class="row-label">{{ t('request.mockFail') }}</text>
+				<ux-switch v-model="mockFail" size="small" />
+			</view>
+			<view class="actions">
+				<ux-button
+					:text="t('request.retry')"
+					type="primary"
+					size="small"
+					:loading="loading"
+					@click="onReload"
+				/>
+			</view>
+		</view>
+
+		<!-- 三态：loading / error + 重试 / data -->
+		<view class="card">
+			<text v-if="loading" class="state-text">{{ t('request.loading') }}</text>
+			<view v-else-if="hasError" class="state-error">
+				<text class="state-text">{{ t('request.errorTitle') }}</text>
+				<ux-button :text="t('request.retry')" size="small" @click="onReload" />
+			</view>
+			<view v-else class="state-data">
+				<text class="state-text">{{ countText }}</text>
+				<ux-cell-group :border="false">
+					<ux-cell-item
+						v-for="item in rows"
+						:key="item.id"
+						:title="itemName(item.id)"
+						:arrow="false"
+					/>
+				</ux-cell-group>
+			</view>
+		</view>
+
+		<text class="hint">{{ t('request.hint') }}</text>
+	</app-page>
+</template>
+
+<script setup lang="ts">
+import { useLocale, useRequest } from '@/uni_modules/uview-pro-x';
+import { fetchDemoList } from '@/api/demo';
+import type { DemoItem } from '@/api/demo';
+
+const { t } = useLocale('demo');
+
+// 模拟开关：打开后请求走错误分支，用来观察 error 态与重试
+const mockFail = ref<boolean>(false);
+
+/**
+ * useRequest 负责 loading / data / error 三态与取消：
+ * - fetcher 必须把 ctx.signal 传给请求，否则取消能力失效
+ * - immediate: true 表示挂载即发起
+ * 接真实接口时把下一行换成：fetchDemoListFromServer(ctx.signal)
+ */
+const { loading, data, error, run } = useRequest<DemoItem[]>((ctx) => {
+	return fetchDemoList(mockFail.value, ctx.signal);
+}, { immediate: true });
+
+const rows = computed((): DemoItem[] => {
+	const value = data.value;
+	return value == null ? [] : value;
+});
+
+const hasError = computed((): boolean => error.value != null);
+
+const countText = computed((): string => t('request.countText', { count: rows.value.length }));
+
+function itemName(id: number): string {
+	return t('request.itemName', { index: id });
+}
+
+function onReload(): void {
+	run();
+}
+</script>
+
+<style lang="scss">
+.page-subtitle {
+	margin-top: 4px;
+	font-size: 12px;
+	color: $u-tips-color;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
+	margin-top: 12px;
+	border-radius: 12px;
+	background-color: $u-bg-white;
+}
+
+.row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.row-label {
+	font-size: 14px;
+	color: $u-main-color;
+}
+
+.actions {
+	display: flex;
+	flex-direction: column;
+	margin-top: 12px;
+}
+
+.state-text {
+	font-size: 14px;
+	color: $u-content-color;
+}
+
+.state-error {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.state-data {
+	display: flex;
+	flex-direction: column;
+}
+
+.hint {
+	margin: 16px 4px 0;
+	font-size: 12px;
+	color: $u-tips-color;
+}
+</style>

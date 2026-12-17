@@ -1,0 +1,168 @@
+<template>
+	<app-page :title="t('components.title')" back>
+		<text class="page-subtitle">{{ t('components.subtitle') }}</text>
+
+		<!-- 按钮 -->
+		<view class="card">
+			<text class="card-title">{{ t('components.buttonGroup') }}</text>
+			<text class="card-desc">{{ t('components.buttonGroupDesc') }}</text>
+			<view class="row">
+				<view class="row-item">
+					<ux-button :text="t('components.buttonPrimary')" type="primary" size="small" @click="onTap" />
+				</view>
+				<view class="row-item">
+					<ux-button :text="t('components.buttonSuccess')" type="success" size="small" />
+				</view>
+				<view class="row-item">
+					<ux-button :text="t('components.buttonPlain')" type="primary" size="small" plain />
+				</view>
+			</view>
+			<view class="row-block">
+				<ux-button :text="t('components.buttonBlock')" type="primary" block />
+			</view>
+		</view>
+
+		<!-- 标签与徽标 -->
+		<view class="card">
+			<text class="card-title">{{ t('components.tagGroup') }}</text>
+			<text class="card-desc">{{ t('components.tagGroupDesc') }}</text>
+			<view class="row">
+				<view class="row-item">
+					<ux-tag :text="t('components.tagPrimary')" type="primary" size="mini" />
+				</view>
+				<view class="row-item">
+					<ux-tag :text="t('components.tagSuccess')" type="success" size="mini" />
+				</view>
+				<view class="row-item">
+					<ux-tag :text="t('components.tagWarning')" type="warning" size="mini" />
+				</view>
+				<view class="row-item">
+					<ux-tag :text="t('components.tagInfo')" type="info" size="mini" />
+				</view>
+				<view class="row-item">
+					<ux-badge :count="5" :absolute="false" />
+				</view>
+			</view>
+		</view>
+
+		<!-- 头像 -->
+		<view class="card">
+			<text class="card-title">{{ t('components.avatarGroup') }}</text>
+			<text class="card-desc">{{ t('components.avatarGroupDesc') }}</text>
+			<view class="row">
+				<view class="row-item">
+					<ux-avatar text="U" size="large" bg-color="var(--u-type-primary, #2979ff)" />
+				</view>
+				<view class="row-item">
+					<ux-avatar text="X" shape="square" bg-color="var(--u-type-success, #19be6b)" />
+				</view>
+				<view class="row-item">
+					<ux-avatar text="S" size="small" bg-color="var(--u-type-error, #fa3534)" />
+				</view>
+			</view>
+		</view>
+
+		<!-- 开关 -->
+		<view class="card">
+			<text class="card-title">{{ t('components.switchGroup') }}</text>
+			<text class="card-desc">{{ t('components.switchGroupDesc') }}</text>
+			<view class="row">
+				<view class="row-item">
+					<ux-switch v-model="switchOn" @change="onSwitchChange" />
+				</view>
+				<view class="row-item">
+					<ux-switch v-model="switchOn2" size="small" />
+				</view>
+			</view>
+		</view>
+
+		<!-- 空状态 -->
+		<view class="card">
+			<text class="card-title">{{ t('components.emptyGroup') }}</text>
+			<text class="card-desc">{{ t('components.emptyGroupDesc') }}</text>
+			<ux-empty mode="list" :text="t('components.emptyText')" />
+		</view>
+
+		<!-- 步骤条 -->
+		<view class="card">
+			<text class="card-title">{{ t('components.stepsGroup') }}</text>
+			<text class="card-desc">{{ t('components.stepsGroupDesc') }}</text>
+			<ux-steps :list="stepList" :current="1" mode="number" />
+		</view>
+	</app-page>
+</template>
+
+<script setup lang="ts">
+import { useLocale } from '@/uni_modules/uview-pro-x';
+import type { StepsListItem } from '@/uni_modules/uview-pro-x';
+
+const { t } = useLocale('demo');
+
+const switchOn = ref<boolean>(true);
+const switchOn2 = ref<boolean>(false);
+
+// 步骤数据提前落到数据层，模板里只读 item 自身
+const stepList = computed((): StepsListItem[] => [
+	{ name: t('components.stepSubmit'), desc: '' },
+	{ name: t('components.stepReview'), desc: '' },
+	{ name: t('components.stepDone'), desc: '' }
+]);
+
+function onTap(): void {
+	uni.showToast({ title: t('components.buttonPrimary'), icon: 'none' });
+}
+
+function onSwitchChange(value: boolean | number | string): void {
+	console.log('switch change: ' + value.toString());
+}
+</script>
+
+<style lang="scss">
+.page-subtitle {
+	margin-top: 4px;
+	font-size: 12px;
+	color: $u-tips-color;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
+	margin-top: 12px;
+	border-radius: 12px;
+	background-color: $u-bg-white;
+}
+
+.card-title {
+	font-size: 14px;
+	font-weight: bold;
+	color: $u-main-color;
+}
+
+.card-desc {
+	margin-top: 5px;
+	margin-bottom: 10px;
+	font-size: 12px;
+	color: $u-tips-color;
+}
+
+.row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	/* 子项自带 8px 上外边距，这里只补剩余 4px，视觉上仍是 12px */
+	margin-top: 4px;
+}
+
+/* 横向间距：App 端不支持 flex 的 gap，用包裹节点 + margin-right 实现，三端一致 */
+.row-item {
+	margin-top: 8px;
+	margin-right: 8px;
+}
+
+.row-block {
+	display: flex;
+	flex-direction: column;
+	margin-top: 12px;
+}
+</style>
