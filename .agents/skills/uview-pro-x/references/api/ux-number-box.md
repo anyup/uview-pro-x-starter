@@ -2,8 +2,8 @@
 
 # ux-number-box API
 
-> 来源：`components/ux-number-box`（uview-pro-x v2.1.19）
-> API 指纹：`sha256:f5e4017cabb308c3913210ead2235a3ce25f44fbc90a1bf4073a371b69058aa1`
+> 来源：`components/ux-number-box`（uview-pro-x v2.1.32）
+> API 指纹：`sha256:583d0a88e731ccd7fe62ab228bb4b3da5d1a46c78abeccfa359997bba273137f`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only number-box`
 
 该组件一般用于商城购物选择物品数量的场景。
@@ -14,7 +14,6 @@
 | --- | --- | --- | --- |
 | `custom-style` / `customStyle` | 自定义根节点样式 | `string \| JsonObject` | - |
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
-| `model-value` / `modelValue` | 输入框初始值（默认1） | `number` | `1` |
 | `bg-color` / `bgColor` | 输入框和按钮的背景颜色 | `string` | `''` |
 | `min` | 用户可输入的最小值（默认0） | `number` | `0` |
 | `max` | 用户可输入的最大值（默认50000） | `number` | `99999` |
@@ -44,7 +43,7 @@
 
 | 写法 | 通道 | 说明 |
 | --- | --- | --- |
-| `v-model` | prop + emit（`update:modelValue`） | `modelValue` 属性，默认 `1` |
+| `v-model` | defineModel（组件内可直接改写） | `modelValue` 属性，默认 - |
 
 ## 事件
 
@@ -70,4 +69,4 @@
 
 | 方法 | 说明 |
 | --- | --- |
-| `inputVal` | - |
+| `modelValue` | - |

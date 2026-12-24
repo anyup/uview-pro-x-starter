@@ -82,6 +82,8 @@ flex: 1;
 | 23 | 默认插槽承载 | `<text><slot /></text>` 直接用 `<text>` 包裹 `<slot />`（微信小程序渲染层不支持，插槽内容失去响应） | 小程序端用 `#ifdef MP` 的 `<view>` 承载 `<slot />`，纯文字兜底另起 `<text v-else>`；非小程序可保留 `<text>` 包裹以继承字号/颜色 |
 | 24 | 具名作用域插槽浮层 | 插槽内依赖 `width: 100%` / `flex: 1`，父级浮层 `flex-direction: row` + `align-items: center` | 小程序会给具名作用域插槽外包一层按内容定宽的 `uni__inherit_flex_box_style`，插槽内只剩绝对定位元素时宽度塌成 0；`#ifdef MP` 浮层改 `flex-direction: column; align-items: stretch`，App/H5 保持横排居中，插槽高度用固定值 |
 | 25 | 越界装饰 | 子元素 `position: absolute` + `left/right: 100%` 或负偏移，父级靠默认 `overflow` | 三端 `view` 默认 `overflow: hidden`（H5 演示工程 `reset.scss` 全局放开会掩盖问题）；在定位基准节点与 `flex: 1` 列节点都显式 `overflow: visible`，组件不依赖使用方 reset |
+| 26 | 百分比高度链 | 子级写 `height: 100%` 依赖父级定高（常见于插槽内容、按钮区想做等高铺满） | App 端父级高度未显式给出时 `100%` 退化为内容高度，出现灰底塌陷/不居中（H5 正常）；改为固定高度（如 `68px`）并 `align-items: center` 居中 |
+| 27 | 图标与配色 token | 按语义自造图标名（如 `message`）；自定义样式里写死色值或直接取 `$u.color.*` 喂给字符串形参 / `return` 到 `string` | 图标名以 `ux-icon.ts` 的 `fontData` 为准（聊天类为 `chat` / `chat-fill`），颜色传主题名或 `$u.strOr($u.color.xxx)`（返回 `string` 与形参均需包）；样式里的语义色用 `$u-bg-*` / `$u-main-color` 等 `$u-*` 变量，暗黑自动联动 |
 
 ## 症状 → 修法速查
 
@@ -96,6 +98,7 @@ flex: 1;
 | 小程序端滚动距离恒为 0 | 把 `onPageScroll` 注册写进了 `.ts` / hook / 组件，小程序编译期没在页面文件里看到这次调用 | 注册行写到页面 `<script setup>` 里，回调里调 `setScrollTop(e.scrollTop)` |
 | 编译报错：条件表达式不是布尔 | 真值判断 | 改显式比较（`!= null` / `== true`） |
 | 编译告警 possibly null | 可空类型未收窄 | 判空分支或非空断言 `!` |
+| 编译告警 `Type 'string \| null \| undefined' is not assignable to type 'string'.`（如 `computed((): string => $u.color.tipsColor)`、`if (…) return $u.color.error;`） | `$u.color.*` 声明为可空（`string \| null \| undefined`），而返回值 / 三元落点是 `string` | 返回值也包 `$u.strOr($u.color.xxx)` 单参收窄（`return $u.strOr($u.color.error);`），每个分支单独包；不用 `as string` / `!`；见 component-writer `spec/03-theme-color.md` |
 | 编译告警 `Argument of type 'string \| null \| undefined' is not assignable to parameter of type 'string'`（常见于 `$u.hexToRgba($u.color.bgWhite, 0.95)`） | `$u.color.*` 声明为可空（`string \| null`），`hexToRgba` 等形参是 `string` | 取色先过 `$u.strOr($u.color.bgWhite, '#ffffff')`（双参：令牌 + 兜底色，单参等于没兜底）；要交付 CSS 字符串时用 `createStyle()` 逐键赋值再 `$u.toStyle(style)`，不裸手拼样式串（见 component-writer `recipe-dynamic-style`） |
 | 编译报错：类型不匹配 | string/number 混用 | `$u.toNumber` / `toString()` / `as` 断言 |
 | 运行崩溃（偶发、原生层） | v-for 子项动态绑定读源数组 | 派生字段落数据层 |
@@ -108,12 +111,17 @@ flex: 1;
 | 主题/暗黑切换后页面自定义颜色不联动 | 页面根节点未绑定 `cssVars` | 根节点 `:style="cssVarsStyle"` |
 | 全项目 `$u-xxx` SCSS 变量编译报错 | `uni.scss` 未接入主题变量 | 加密版把 `theme.scss` 的 `$u-*` 变量块复制进 `uni.scss`；源码版追加 `@import '@/uni_modules/uview-pro-x/theme.scss';`（见 `spec/01`） |
 | H5 底部出现两条导航栏 | 原生 tabBar 与自绘 `ux-tabbar` 同时显示 | 检查 pages.json 的 tabBar 配置，二者只保留一种方案 |
-| 图标不显示 | `name` 传了不存在的图标名 | 使用内置图标名 |
+| 图标不显示（无报错） | `name` 传了不存在的图标名 | 查 `ux-icon.ts` 的 `fontData` 取真实名（聊天类为 `chat` / `chat-fill`），不要按语义自造 |
+| App 端插槽/操作区背景塌成一条、内容不居中（H5 正常） | 子级 `height: 100%` 依赖父级定高，App 端退化为内容高度 | 定为固定高度并与同排项对齐（如统一 `68px` + 居中），见红线 26 |
+| 暗黑模式下演示/插槽区域发白、颜色不跟随主题 | 写死 `#ffffff` 等色值，或 `$u.color.*` 未按用途二选一 | 样式用 `$u-bg-gray-light` 等 `$u-*` 变量，脚本取色走 `$u.strOr($u.color.xxx)` 并显式导入 `$u`，见红线 27 |
 | 支付宝小程序点一次选择弹两次面板 / 点了完全没反应 | 互补宏在支付宝端同时成立；无能力分支静默 `return` | 平台分支置顶 `return` + 防重入锁 + `choose-fail` 文案（见红线 21–22） |
 | 上传中再选文件没反应、新项卡在待传 | 用批次锁判定忙碌，单文件重试与父层替换 v-model 时失真 | 按数据事实判定：列表里存在 `status === 'uploading'` 即忙 |
 | 微信小程序端组件插槽内容失去响应（插槽内点击不触发、父层 setData 后文案不刷新） | 组件模板把 `<slot />` 直接嵌在 `<text>` 内，微信小程序渲染层不支持，插槽节点失联 | 小程序端改用 `<view>` 承载 `<slot />`（`#ifdef MP`），纯文字兜底放独立 `<text>` 分支；非小程序保留 `<text>` 包裹 |
 | 小程序端具名插槽内容整体不可见（App / H5 正常） | 小程序给具名作用域插槽包一层按内容定宽的 flex 节点，插槽内只剩绝对定位元素时宽度塌成 0 | 浮层 `#ifdef MP` 改 `flex-direction: column; align-items: stretch`；关键高度用固定值，不依赖百分比链 |
 | 绝对定位在父盒外的单位/角标除 H5 外都不显示 | `view` 默认 `overflow: hidden` 裁掉越界部分；H5 演示工程 `reset.scss` 全局 `overflow: visible` 掩盖了问题 | 定位基准与 `flex: 1` 列节点都显式 `overflow: visible`，组件不依赖使用方 reset |
+| 多选项切换各格文字相互重叠/遮挡、窄屏更严重 | `ux-subsection` 等分整行且项不折行，单格宽 = 容器宽/项数 | 选项多或标签长改用 `ux-radio-group`（自动折行）+ `ux-radio size="small"`，或 `ux-tabs` 横向滚动；`ux-subsection` 只用于 2–4 个短标签 |
+| Canvas 条形码条间出现白缝、窄条被吞 | 模块边界用浮点逻辑 px，抗锯齿把 0.5px 边界渲染成灰白 | 模块边界按物理像素取整后再除回倍率（offset/unit 用物理 px），同一模块起止共用同一舍入边界；位图倍率封顶 2 |
+| 支付宝小程序 canvas 高度被撑成 dpr 倍、绘制表面被重置 | 设过位图尺寸后背衬尺寸参与布局，容器高度用百分比或 auto | 容器高度下发像素值（如 `height: 96px`），不要用百分比 |
 
 ## 平台差异提醒
 

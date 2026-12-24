@@ -1,6 +1,6 @@
 {
-  "libVersion": "2.1.19",
-  "libHash": "sha256:033d5ab4e2adb7277f08c9674b8c50d13c010248ea74e60ad21fc1b754e1e420",
+  "libVersion": "2.1.32",
+  "libHash": "sha256:35a587d00da072e3502445e4b4d81bd1eb022fec60a7ecb0028a830bda33fc19",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -1379,6 +1379,258 @@
         "ThemeType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'"
       },
       "apiHash": "sha256:9fbff6995871ecf5b58fc6e265191bbd4ac84c9239e96cef92e8b5c0cfbe0455"
+    },
+    "ux-barcode": {
+      "name": "ux-barcode",
+      "dir": "components/ux-barcode",
+      "description": "基于 canvas 2D 的条形码，支持 code128 | code39 | ean13 | ean8 | upca | itf | itf14 七种码制；颜色固定走 prop 默认黑白（不跟随主题与暗黑，反色会显著降低可扫性），导出为 png 的 base64 dataURL；内容无效或宽度不足时展示错误覆盖层并触发 error",
+      "props": [
+        {
+          "name": "text",
+          "kebab": "text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "要编码的内容",
+          "descFrom": "types"
+        },
+        {
+          "name": "format",
+          "kebab": "format",
+          "type": "BarcodeFormat",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "code128",
+              "code39",
+              "ean13",
+              "ean8",
+              "upca",
+              "itf",
+              "itf14"
+            ]
+          },
+          "default": "'code128'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "码制",
+          "descFrom": "types"
+        },
+        {
+          "name": "width",
+          "kebab": "width",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'100%'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "组件宽度，支持 px / 百分比",
+          "descFrom": "types"
+        },
+        {
+          "name": "height",
+          "kebab": "height",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "96",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "条码区高度（px，含文字区）",
+          "descFrom": "types"
+        },
+        {
+          "name": "color",
+          "kebab": "color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'#000000'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "条与文字颜色",
+          "descFrom": "types"
+        },
+        {
+          "name": "bgColor",
+          "kebab": "bg-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'#ffffff'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "背景色",
+          "descFrom": "types"
+        },
+        {
+          "name": "showText",
+          "kebab": "show-text",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否绘制下方文本",
+          "descFrom": "types"
+        },
+        {
+          "name": "fontSize",
+          "kebab": "font-size",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "14",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "文本字号（px）",
+          "descFrom": "types"
+        },
+        {
+          "name": "margin",
+          "kebab": "margin",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "左右额外留白（px），叠加在编码自带静区外",
+          "descFrom": "types"
+        },
+        {
+          "name": "barWidth",
+          "kebab": "bar-width",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "单模块宽度（px），0 表示铺满可用宽度",
+          "descFrom": "types"
+        },
+        {
+          "name": "pixelRatio",
+          "kebab": "pixel-ratio",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "位图倍率，0 表示跟随设备 dpr",
+          "descFrom": "types"
+        },
+        {
+          "name": "showError",
+          "kebab": "show-error",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "内容无效 / 宽度不足时是否显示错误覆盖层",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "根节点自定义类",
+          "descFrom": "types"
+        },
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "根节点自定义样式",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "ready",
+          "payload": "value: string",
+          "desc": "每次成功绘制后触发，回传最终编码值（含自动补全的校验位）"
+        },
+        {
+          "name": "complete",
+          "payload": "image: string",
+          "desc": "首次绘制成功后触发一次，回传 png 的 base64 dataURL"
+        },
+        {
+          "name": "error",
+          "payload": "errMsg: string",
+          "desc": "内容为空、码制不支持、内容不符合码制规则、宽度不足或画布不可用时触发，回传错误文案"
+        }
+      ],
+      "models": [],
+      "slots": [
+        {
+          "name": "error",
+          "desc": "错误覆盖层内容，替换默认文案"
+        }
+      ],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "toDataURL"
+        },
+        {
+          "name": "refresh"
+        }
+      ],
+      "warnings": [],
+      "typeDefs": {
+        "BarcodeFormat": "'code128' | 'code39' | 'ean13' | 'ean8' | 'upca' | 'itf' | 'itf14'",
+        "JsonObject": "Record<string, any>"
+      },
+      "apiHash": "sha256:4d9384082c5b0ce68d7685878ea3a6a5a7a79501514087175bbd6b697394daf2"
     },
     "ux-button": {
       "name": "ux-button",
@@ -4953,89 +5205,11 @@
       ],
       "warnings": [],
       "typeDefs": {
-        "AlignType": "'top' | 'center' | 'bottom'",
-        "BackTopShape": "'square' | 'circle'",
-        "BadgeSize": "'default' | 'mini'",
-        "BeforeChangeInterceptor": "() => Promise<boolean> | boolean",
-        "BorderType": "'surround' | 'none' | 'bottom'",
-        "ButtonFormType": "'' | 'submit' | 'reset'",
-        "ButtonOpenType": "| 'feedback' | 'share' | 'getUserInfo' | 'contact' | 'getPhoneNumber' | 'launchApp' | 'openSetting' | 'chooseAvatar' | 'getAuthorize' | 'lifestyle' | 'contactShare' | 'openGroupProfile' | 'openGuildProfile' | 'openPublicProfile' | 'shareMessageToFriend' | 'addFriend' | 'addColorSign' | 'addGroupApp' | 'addToFavorites' | 'chooseAddress' | 'chooseInvoiceTitle' | 'login' | 'subscribe' | 'favorite' | 'watchLater' | 'openProfile' | 'agreePrivacyAuthorization'",
-        "ButtonScope": "'phoneNumber' | 'userInfo'",
-        "ButtonShape": "'square' | 'round' | 'circle'",
-        "ButtonSize": "SizeType",
-        "ButtonType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'",
-        "CalendarMode": "'date' | 'range'",
-        "CellItemArrowDirection": "'right' | 'up' | 'down'",
-        "ColorType": "| 'primary' | 'primaryDark' | 'primaryDisabled' | 'primaryLight' | 'bgColor' | 'bgWhite' | 'bgGrayLight' | 'bgGrayDark' | 'bgBlack' | 'info' | 'infoDark' | 'infoDisabled' | 'infoLight' | 'warning' | 'warningDark' | 'warningDisabled' | 'warningLight' | 'error' | 'errorDark' | 'errorDisabled' | 'errorLight' | 'success' | 'successDark' | 'successDisabled' | 'successLight' | 'mainColor' | 'contentColor' | 'tipsColor' | 'lightColor' | 'borderColor' | 'whiteColor' | 'blackColor' | 'dividerColor' | 'maskColor' | 'shadowColor'",
-        "DarkMode": "'auto' | 'light' | 'dark'",
         "DateTimePickerMode": "'date' | 'time' | 'datetime'",
-        "DateTimePickerResult": "{ value: string; timestamp: number; year: number; month: number; day: number; hour: number; minute: number; second: number; }; export const ThemeType: ThemeType = 'primary'; export const SizeType: SizeType = 'default'; export const ImgMode: ImgMode = 'aspectFit'; export const Direction: Direction = 'horizontal'; export const DropdownDirection: DropdownDirection = 'down'; export const Sex: Sex = 'man'; export const Shape: Shape = 'square'; export const ButtonShape: ButtonShape = 'square'; export const ImageShape: ImageShape = 'square'; export const BackTopShape: BackTopShape = 'square'; export const Effect: Effect = 'linear'; export const TextAlign: TextAlign = 'left'; export const JustifyType: JustifyType = 'start'; export const AlignType: AlignType = 'top'; export const ScrollDirection: ScrollDirection = 'row'; export const PlayState: PlayState = 'play'; export const BadgeSize: BadgeSize = 'default'; export const ButtonType: ButtonType = 'primary'; export const ButtonSize: ButtonSize = 'default'; export const ButtonFormType: ButtonFormType = ''; export const ButtonScope: ButtonScope = 'phoneNumber'; export const ButtonOpenType: ButtonOpenType = 'feedback'; export const CalendarMode: CalendarMode = 'date'; export const CellItemArrowDirection: CellItemArrowDirection = 'right'; export const FormLabelPosition: FormLabelPosition = 'left'; export const FormRules: FormRules = new Map<string, FormRule[]>(); export const InputType: InputType = 'text'; export const InputAlign: InputAlign = 'left'; export const InputConfirmType: InputConfirmType = 'send'; export const InputLabelPosition: InputLabelPosition = 'left'; export const BorderType: BorderType = 'surround'; export const InputShape: InputShape = 'square'; export const FormErrorType: FormErrorType = 'message'; export const IconLabelPosition: IconLabelPosition = 'left'; export const LineDirection: LineDirection = 'row'; export const LineBorderStyle: LineBorderStyle = 'solid'; export const LoadmoreStatus: LoadmoreStatus = 'loadmore'; export const LoadmoreIconType: LoadmoreIconType = 'circle'; export const MessageInputMode: MessageInputMode = 'box'; export const NumberKeyboardMode: NumberKeyboardMode = 'number'; export const PickerMode: PickerMode = 'region'; export const PopupMode: PopupMode = 'left'; export const PopupCloseIconPos: PopupCloseIconPos = 'top-left'; export const BeforeChangeInterceptor: BeforeChangeInterceptor = (): boolean => true; export const RowJustify: RowJustify = 'start'; export const RowAlign: RowAlign = 'top'; export const SearchShape: SearchShape = 'square'; export const SelectMode: SelectMode = 'single-column'; export const StepMode: StepMode = 'dot'; export const StepDirection: StepDirection = 'row'; export const SubsectionMode: SubsectionMode = 'button'; export const SwiperMode: SwiperMode = 'round'; export const SwiperIndicatorPosition: SwiperIndicatorPosition = 'topLeft'; export const TabsSwiperAutoCenterMode: TabsSwiperAutoCenterMode = 'window'; export const TagMode: TagMode = 'light'; export const TagShape: TagShape = 'square'; export const TagSize: TagSize = 'default'; export const EmptyMode: EmptyMode = 'cart'; export const ToastPosition: ToastPosition = 'top'; export const UploadSizeType: UploadSizeType = 'original'; export const UploadSourceType: UploadSourceType = 'album'; export const UploadAccept: UploadAccept = 'image'; export const UploadMode: UploadMode = 'grid'; export const UploadFileType: UploadFileType = 'image'; export const UploadStatus: UploadStatus = 'ready'; export const UploadRejectReason: UploadRejectReason = 'size'; export const FabPosition: FabPosition = 'left-top'; export const FabDirection: FabDirection = 'top'; export const TransitionPreset: TransitionPreset = 'fade'; export const JsonObject: JsonObject = {}; export const ColorType: ColorType = 'primary'; export const DarkMode: DarkMode = 'auto'; export const UViewProXThemeOptions: Array<Theme> = new Array<Theme>(); export const PaginationDirection: PaginationDirection = 'prev'; export const DateTimePickerMode: DateTimePickerMode = 'datetime'; export const DateTimePickerValue: DateTimePickerValue = ''",
-        "DateTimePickerValue": "string | number",
-        "Direction": "'horizontal' | 'vertical'",
-        "DropdownDirection": "'down' | 'up'",
-        "Effect": "'linear' | 'ease' | 'ease-in' | 'ease-in-out' | 'ease-out' | 'step-start' | 'step-end'",
-        "EmptyMode": "| 'cart' | 'page' | 'search' | 'address' | 'wifi' | 'order' | 'coupon' | 'favor' | 'permission' | 'history' | 'news' | 'message' | 'list' | 'data'",
-        "FabDirection": "'top' | 'bottom' | 'left' | 'right'",
-        "FabPosition": "| 'left-top' | 'right-top' | 'left-bottom' | 'right-bottom' | 'left-center' | 'right-center' | 'top-center' | 'bottom-center'",
-        "FormErrorType": "'message' | 'border' | 'border-bottom' | 'none' | 'toast'",
-        "FormLabelPosition": "'left' | 'top'",
-        "FormRule": "{ required?: boolean; message?: string; trigger?: string; min?: number; max?: number; pattern?: RegExp; validator?: (value: any | null) => boolean | string; }",
-        "FormRules": "Map<string, FormRule[]>",
-        "IconLabelPosition": "'left' | 'top' | 'right' | 'bottom'",
-        "ImageShape": "'square' | 'circle'",
-        "ImgMode": "'aspectFit' | 'aspectFill' | 'widthFix' | 'top' | 'bottom' | 'center' | 'scaleToFill'",
-        "InputAlign": "'left' | 'center' | 'right'",
-        "InputConfirmType": "'send' | 'search' | 'next' | 'go' | 'done'",
-        "InputLabelPosition": "'left' | 'top'",
-        "InputShape": "'square' | 'round'",
-        "InputType": "| 'text' | 'number' | 'idcard' | 'digit' | 'password' | 'textarea' | 'phone' | 'url' | 'email' | 'safe-password' | 'name' | 'nickname' | 'bank-card' | 'tel' | 'select'",
-        "JsonObject": "Record<string, any>",
-        "JustifyType": "'start' | 'end' | 'center' | 'around' | 'between'",
-        "LineBorderStyle": "'solid' | 'dashed' | 'dotted'",
-        "LineDirection": "'row' | 'column'",
-        "LoadmoreIconType": "'circle' | 'flower'",
-        "LoadmoreStatus": "'loadmore' | 'loading' | 'nomore'",
-        "MessageInputMode": "'box' | 'bottomLine' | 'middleLine'",
-        "NumberKeyboardMode": "'number' | 'card'",
-        "PaginationDirection": "'prev' | 'next'",
-        "PickerMode": "'region' | 'time' | 'selector' | 'multiSelector'",
-        "PlayState": "'play' | 'paused'",
-        "PopupCloseIconPos": "'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
-        "PopupMode": "'left' | 'right' | 'top' | 'bottom' | 'center'",
-        "RowAlign": "'top' | 'center' | 'bottom'",
-        "RowJustify": "| 'start' | 'flex-start' | 'end' | 'flex-end' | 'center' | 'around' | 'space-around' | 'between' | 'space-between'",
-        "ScrollDirection": "'row' | 'column'",
-        "SearchShape": "'square' | 'round'",
-        "SelectMode": "'single-column' | 'mutil-column' | 'mutil-column-auto'",
-        "Sex": "'man' | 'woman'",
-        "Shape": "'square' | 'round' | 'circle'",
-        "SizeType": "'default' | 'small' | 'large'",
-        "StepDirection": "'row' | 'column'",
-        "StepMode": "'dot' | 'number'",
-        "SubsectionMode": "'button' | 'subsection'",
-        "SwiperIndicatorPosition": "| 'topLeft' | 'topCenter' | 'topRight' | 'bottomLeft' | 'bottomCenter' | 'bottomRight'",
-        "SwiperMode": "'round' | 'dot' | 'rect' | 'number' | 'none'",
-        "TabsSwiperAutoCenterMode": "'window'",
-        "TagMode": "'light' | 'dark' | 'plain'",
-        "TagShape": "'square' | 'round' | 'roundLeft' | 'roundRight'",
-        "TagSize": "'default' | 'mini'",
-        "TextAlign": "'left' | 'center' | 'right'",
-        "Theme": "{ name: string; label?: string | null; description?: string | null; color: ThemeColor; darkColor?: ThemeColor | null; css?: JsonObject | null; darkCss?: JsonObject | null; }",
-        "ThemeColor": "{ primary?: string | null; primaryDark?: string | null; primaryDisabled?: string | null; primaryLight?: string | null; success?: string | null; successDark?: string | null; successDisabled?: string | null; successLight?: string | null; warning?: string | null; warningDark?: string | null; warningDisabled?: string | null; warningLight?: string | null; error?: string | null; errorDark?: string | null; errorDisabled?: string | null; errorLight?: string | null; info?: string | null; infoDark?: string | null; infoDisabled?: string | null; infoLight?: string | null; whiteColor?: string | null; blackColor?: string | null; mainColor?: string | null; contentColor?: string | null; tipsColor?: string | null; lightColor?: string | null; borderColor?: string | null; dividerColor?: string | null; maskColor?: string | null; shadowColor?: string | null; bgColor?: string | null; bgWhite?: string | null; bgGrayLight?: string | null; bgGrayDark?: string | null; bgBlack?: string | null; }",
-        "ThemeType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'",
-        "Themes": "{ themes: Theme[]; defaultTheme?: string; defaultDarkMode?: DarkMode; isForce?: boolean; }",
-        "ToastPosition": "'top' | 'center' | 'bottom'",
-        "TransitionPreset": "| 'fade' | 'slide-up' | 'slide-down' | 'slide-left' | 'slide-right' | 'zoom-in' | 'zoom-out'",
-        "UViewProXThemeOptions": "ThemeColor | Theme[] | Themes",
-        "UploadAccept": "'image' | 'video' | 'media' | 'file' | 'all'",
-        "UploadFileType": "'image' | 'video' | 'file'",
-        "UploadMode": "'grid' | 'list' | 'none'",
-        "UploadRejectReason": "'size' | 'type' | 'count'",
-        "UploadSizeType": "'original' | 'compressed'",
-        "UploadSourceType": "'album' | 'camera'",
-        "UploadStatus": "'ready' | 'uploading' | 'success' | 'failed'"
+        "DateTimePickerResult": "{ value: string; timestamp: number; year: number; month: number; day: number; hour: number; minute: number; second: number; }",
+        "JsonObject": "Record<string, any>"
       },
-      "apiHash": "sha256:6ec80a01ea3251c13b8f15dcca38fe3d2965db523abe742dcda5eec5a5348832"
+      "apiHash": "sha256:07bd2f2d1096bb3e20161fa83e9474e577c8a719530821995c1c9df7c8baf8a2"
     },
     "ux-divider": {
       "name": "ux-divider",
@@ -6961,6 +7135,354 @@
         "JsonObject": "Record<string, any>"
       },
       "apiHash": "sha256:9e0701baa24d2f99ad531b96640ea2e8d05a6d2d68a3a8b045e19119feef03b2"
+    },
+    "ux-guide-page": {
+      "name": "ux-guide-page",
+      "dir": "components/ux-guide-page",
+      "description": "全屏分步引导，每页由若干卡片按方位组合展示；支持手势翻页、卡片延迟入场、已读本地记忆与全插槽替换。显示状态由 v-model:show 控制；卡片定位与尺寸取自数据里的 position / size，center 定位时忽略尺寸；单页配置 image 时按整屏设计图渲染并跳过默认卡片，hotspots 以百分比定位点击热区并按声明顺序叠放，全部页配置 image 时图片与热区随 swiper 页滑动，翻页动画由原生 swiper 横滑承载，不重载图片、无闪屏；跨页统一走同一入口刷新入场动画，索引真正变化时才派发 change，末页的 next 不隐式完成。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "storageKey",
+          "kebab": "storage-key",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "本地已读键：非空即启用「已读不展示 / 完成或跳过写已读」，原样作为存储键不追加版本（默认空串不启用）",
+          "descFrom": "types"
+        },
+        {
+          "name": "slides",
+          "kebab": "slides",
+          "type": "GuidePageSlide[]",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): GuidePageSlide[] => []",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "引导页数据，为空时组件不渲染（默认空数组）",
+          "descFrom": "types"
+        },
+        {
+          "name": "enableSwipe",
+          "kebab": "enable-swipe",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否允许手势滑动切换（默认 true）",
+          "descFrom": "types"
+        },
+        {
+          "name": "showDots",
+          "kebab": "show-dots",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示指示点区域，含 dots 插槽（默认 true）",
+          "descFrom": "types"
+        },
+        {
+          "name": "showSkip",
+          "kebab": "show-skip",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示跳过按钮区域，含 skip 插槽（默认 true）",
+          "descFrom": "types"
+        },
+        {
+          "name": "showHeader",
+          "kebab": "show-header",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示头部区域，含 header 插槽（默认 true）",
+          "descFrom": "types"
+        },
+        {
+          "name": "showActions",
+          "kebab": "show-actions",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示底部操作按钮区域，含 actions 插槽（默认 true）",
+          "descFrom": "types"
+        },
+        {
+          "name": "title",
+          "kebab": "title",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "头部主标题（默认空串）",
+          "descFrom": "types"
+        },
+        {
+          "name": "subTitle",
+          "kebab": "sub-title",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "头部副标题（默认空串）",
+          "descFrom": "types"
+        },
+        {
+          "name": "desc",
+          "kebab": "desc",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "头部描述（默认空串）",
+          "descFrom": "types"
+        },
+        {
+          "name": "skipText",
+          "kebab": "skip-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "跳过按钮文案，为空时回退组件语料",
+          "descFrom": "types"
+        },
+        {
+          "name": "prevText",
+          "kebab": "prev-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "上一步按钮文案，为空时回退组件语料",
+          "descFrom": "types"
+        },
+        {
+          "name": "nextText",
+          "kebab": "next-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "下一步按钮文案，为空时回退组件语料",
+          "descFrom": "types"
+        },
+        {
+          "name": "completeText",
+          "kebab": "complete-text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "完成按钮文案，为空时回退组件语料",
+          "descFrom": "types"
+        },
+        {
+          "name": "zIndex",
+          "kebab": "z-index",
+          "type": "number | string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "层级，0 时回退主题弹层层级（默认 0）",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "payload": "index: number",
+          "desc": "页索引变化时触发，参数 index 从 0 开始"
+        },
+        {
+          "name": "complete",
+          "payload": "",
+          "desc": "点击完成按钮或调用 complete 时触发"
+        },
+        {
+          "name": "skip",
+          "payload": "",
+          "desc": "点击跳过按钮或调用 skip 时触发"
+        },
+        {
+          "name": "card-click",
+          "payload": "card: GuidePageCard, slideIndex: number, cardIndex: number",
+          "desc": "点击卡片时触发，参数 card、slideIndex、cardIndex"
+        },
+        {
+          "name": "hotspot-click",
+          "payload": "hotspot: GuidePageHotspot, slideIndex: number",
+          "desc": "点击整屏热区时触发，参数 hotspot、slideIndex；action 非 none 时再执行对应切换或收尾"
+        }
+      ],
+      "models": [
+        {
+          "name": "show",
+          "channels": [
+            "defineModel"
+          ],
+          "propName": "show",
+          "updateEvent": "update:show",
+          "default": "false"
+        }
+      ],
+      "slots": [
+        {
+          "name": "background",
+          "desc": "自定义背景层"
+        },
+        {
+          "name": "skip",
+          "desc": "自定义跳过按钮（show-skip 为 true 时渲染）"
+        },
+        {
+          "name": "header",
+          "desc": "自定义头部，作用域 { current, total }"
+        },
+        {
+          "name": "slide",
+          "desc": "自定义整页内容，作用域 { slide, slideIndex, isActive }"
+        },
+        {
+          "name": "card-icon",
+          "desc": "自定义卡片图标，作用域 { card, slide, slideIndex, cardIndex, isActive }"
+        },
+        {
+          "name": "card-content",
+          "desc": "自定义卡片文案，作用域 { card, slide, slideIndex, cardIndex, isActive }"
+        },
+        {
+          "name": "dots",
+          "desc": "自定义指示点区域，作用域 { current, total }"
+        },
+        {
+          "name": "actions",
+          "desc": "自定义底部操作区，作用域 { current, total, isFirst, isLast }"
+        }
+      ],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "goToSlide"
+        },
+        {
+          "name": "next"
+        },
+        {
+          "name": "prev"
+        },
+        {
+          "name": "complete"
+        },
+        {
+          "name": "skip"
+        }
+      ],
+      "warnings": [],
+      "typeDefs": {
+        "GuidePageCard": "{ icon?: string; title?: string; desc?: string; position?: GuidePageCardPosition; size?: GuidePageCardSize; delay?: number; features?: string[]; }",
+        "GuidePageCardPosition": "'top-left' | 'top-right' | 'center' | 'bottom-left' | 'bottom-right'",
+        "GuidePageCardSize": "'small' | 'medium' | 'large'",
+        "GuidePageHotspot": "{ left?: number | string; top?: number | string; width?: number | string; height?: number | string; action?: GuidePageHotspotAction; }",
+        "GuidePageHotspotAction": "'none' | 'next' | 'prev' | 'complete' | 'skip'",
+        "GuidePageSlide": "{ cards: GuidePageCard[]; image?: string; hotspots?: GuidePageHotspot[]; }",
+        "JsonObject": "Record<string, any>"
+      },
+      "apiHash": "sha256:6faeadaf6c0288047acc31f3a5ff628d3d211130d15bc7f4c6b196a429f91bfe"
     },
     "ux-icon": {
       "name": "ux-icon",
@@ -10121,6 +10643,20 @@
           "required": false,
           "desc": "没有网络的图片提示",
           "descFrom": "types"
+        },
+        {
+          "name": "forceShow",
+          "kebab": "force-show",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "强制显示无网络提示，无需真实断网（默认 false）",
+          "descFrom": "types"
         }
       ],
       "events": [
@@ -10143,7 +10679,7 @@
       ],
       "warnings": [],
       "typeDefs": {},
-      "apiHash": "sha256:4c012d5c725d030bd9546fa945561b649f921ceb0b3bc3dbf621ff217b76e85d"
+      "apiHash": "sha256:804e913c946afa44149077ec652cd41b2e4b42e4b0e404cec09011196b1f27a1"
     },
     "ux-notice-bar": {
       "name": "ux-notice-bar",
@@ -10554,20 +11090,6 @@
           "descFrom": "types"
         },
         {
-          "name": "modelValue",
-          "kebab": "model-value",
-          "type": "number",
-          "typeResolved": {
-            "kind": "opaque",
-            "values": null
-          },
-          "default": "1",
-          "defaultKind": "literal",
-          "required": false,
-          "desc": "输入框初始值（默认1）",
-          "descFrom": "types"
-        },
-        {
           "name": "bgColor",
           "kebab": "bg-color",
           "type": "string",
@@ -10823,12 +11345,11 @@
         {
           "name": "modelValue",
           "channels": [
-            "prop",
-            "emit"
+            "defineModel"
           ],
           "propName": "modelValue",
           "updateEvent": "update:modelValue",
-          "default": "1"
+          "default": null
         }
       ],
       "slots": [],
@@ -10837,14 +11358,14 @@
       ],
       "methods": [
         {
-          "name": "inputVal"
+          "name": "modelValue"
         }
       ],
       "warnings": [],
       "typeDefs": {
         "JsonObject": "Record<string, any>"
       },
-      "apiHash": "sha256:f5e4017cabb308c3913210ead2235a3ce25f44fbc90a1bf4073a371b69058aa1"
+      "apiHash": "sha256:583d0a88e731ccd7fe62ab228bb4b3da5d1a46c78abeccfa359997bba273137f"
     },
     "ux-pagination": {
       "name": "ux-pagination",
@@ -12973,6 +13494,242 @@
         "JsonObject": "Record<string, any>"
       },
       "apiHash": "sha256:baa2f88dbb3e7e0cd3be598474415c0ea8b3dd19a4af8762c8ebfebeccd122c4"
+    },
+    "ux-rotate-captcha": {
+      "name": "ux-rotate-captcha",
+      "dir": "components/ux-rotate-captcha",
+      "description": "拖动滑块旋转图片，将图片转正即通过验证；默认弹窗形态，传 inline 时为内嵌卡片形态，支持本地容差判定与外部异步校验。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "src",
+          "kebab": "src",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "验证图片地址，建议正方形；留空或加载失败进入「图片不可用」态",
+          "descFrom": "types"
+        },
+        {
+          "name": "angle",
+          "kebab": "angle",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "120",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "图片初始倾斜角度（0–360），通常由服务端随机下发",
+          "descFrom": "types"
+        },
+        {
+          "name": "tolerance",
+          "kebab": "tolerance",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "6",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "本地校验容差（度）",
+          "descFrom": "types"
+        },
+        {
+          "name": "asyncVerify",
+          "kebab": "async-verify",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "异步校验模式：松手只派发 verify，等待外部调用 complete(id, passed) 回执",
+          "descFrom": "types"
+        },
+        {
+          "name": "timeout",
+          "kebab": "timeout",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "10000",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "异步校验等待 complete 回执的超时时间（毫秒），超时按未通过处理；传 0 表示不限制",
+          "descFrom": "types"
+        },
+        {
+          "name": "inline",
+          "kebab": "inline",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否内嵌卡片形态：默认 false 走弹窗（由 v-model:show 控制显隐）；true 时直接渲染在页面里并忽略 show",
+          "descFrom": "types"
+        },
+        {
+          "name": "disabled",
+          "kebab": "disabled",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否禁用交互",
+          "descFrom": "types"
+        },
+        {
+          "name": "activeColor",
+          "kebab": "active-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "滑块进度与成功强调色，留空走主题主色",
+          "descFrom": "types"
+        },
+        {
+          "name": "title",
+          "kebab": "title",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "标题文案，留空走内置文案",
+          "descFrom": "types"
+        },
+        {
+          "name": "tips",
+          "kebab": "tips",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "滑块提示语，留空走内置文案",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "verify",
+          "payload": "attempt: RotateCaptchaAttempt",
+          "desc": "松手提交校验时触发，参数 { id, value }"
+        },
+        {
+          "name": "success",
+          "payload": "attempt: RotateCaptchaAttempt",
+          "desc": "校验通过时触发，参数 { id, value }"
+        },
+        {
+          "name": "fail",
+          "payload": "attempt: RotateCaptchaAttempt",
+          "desc": "校验未通过时触发，参数 { id, value }"
+        },
+        {
+          "name": "reset",
+          "payload": "",
+          "desc": "点击重置或调用 reset() 时触发"
+        },
+        {
+          "name": "close",
+          "payload": "",
+          "desc": "弹窗形态关闭（关闭图标 / 遮罩）时触发"
+        },
+        {
+          "name": "error",
+          "payload": "",
+          "desc": "图片加载失败时触发"
+        }
+      ],
+      "models": [
+        {
+          "name": "show",
+          "channels": [
+            "defineModel"
+          ],
+          "propName": "show",
+          "updateEvent": "update:show",
+          "default": "false"
+        }
+      ],
+      "slots": [],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "reset"
+        },
+        {
+          "name": "complete"
+        }
+      ],
+      "warnings": [],
+      "typeDefs": {
+        "JsonObject": "Record<string, any>",
+        "RotateCaptchaAttempt": "{ id: number; value: number; }"
+      },
+      "apiHash": "sha256:a3d2a699c61fed6cbfc49020e684819eb048df641a3a5453a32f1b5081c696bf"
     },
     "ux-row": {
       "name": "ux-row",
@@ -15852,6 +16609,20 @@
           "descFrom": "jsdoc"
         },
         {
+          "name": "actionWidth",
+          "kebab": "action-width",
+          "type": "number | string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义右侧操作区总宽度，单位px，仅 action 插槽模式下生效",
+          "descFrom": "jsdoc"
+        },
+        {
           "name": "disabled",
           "kebab": "disabled",
           "type": "boolean",
@@ -15932,7 +16703,7 @@
           "default": "(): SwipeActionOption[] => []",
           "defaultKind": "factory",
           "required": false,
-          "desc": "数组形式，可以配置背景颜色和文字",
+          "desc": "数组形式，可配置文字、宽度、间距与按钮样式",
           "descFrom": "jsdoc"
         }
       ],
@@ -15972,6 +16743,10 @@
       ],
       "slots": [
         {
+          "name": "action",
+          "desc": "自定义整个右侧操作区，启用后忽略 options 的按钮渲染与 click 事件，滑开距离由 action-width 指定；点击后需自行调用实例方法 close() 收起"
+        },
+        {
           "name": "default",
           "desc": ""
         }
@@ -15993,9 +16768,9 @@
       "warnings": [],
       "typeDefs": {
         "JsonObject": "Record<string, any>",
-        "SwipeActionOption": "{ text: string; style?: JsonObject; }"
+        "SwipeActionOption": "{ text: string; width?: number | string; gap?: number | string; style?: JsonObject; }"
       },
-      "apiHash": "sha256:648609623e08e7de319543fe4fbdfdab6e08800b9a2514f044f3a0cd02625a1e"
+      "apiHash": "sha256:a646a6cb5fcf82945bd54ffa55fed859e7a8757aa4030042008c859be31b962c"
     },
     "ux-swiper": {
       "name": "ux-swiper",
@@ -19815,6 +20590,18 @@
         "mini"
       ]
     },
+    "BarcodeFormat": {
+      "kind": "literalUnion",
+      "values": [
+        "code128",
+        "code39",
+        "ean13",
+        "ean8",
+        "upca",
+        "itf",
+        "itf14"
+      ]
+    },
     "BeforeChangeInterceptor": {
       "kind": "function"
     },
@@ -20081,6 +20868,43 @@
     },
     "FormRules": {
       "kind": "opaque"
+    },
+    "GuidePageCard": {
+      "kind": "object"
+    },
+    "GuidePageCardPosition": {
+      "kind": "literalUnion",
+      "values": [
+        "top-left",
+        "top-right",
+        "center",
+        "bottom-left",
+        "bottom-right"
+      ]
+    },
+    "GuidePageCardSize": {
+      "kind": "literalUnion",
+      "values": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "GuidePageHotspot": {
+      "kind": "object"
+    },
+    "GuidePageHotspotAction": {
+      "kind": "literalUnion",
+      "values": [
+        "none",
+        "next",
+        "prev",
+        "complete",
+        "skip"
+      ]
+    },
+    "GuidePageSlide": {
+      "kind": "object"
     },
     "IconLabelPosition": {
       "kind": "literalUnion",
@@ -20569,14 +21393,14 @@
   },
   "errors": [],
   "stats": {
-    "components": 79,
-    "props": 1140,
-    "events": 154,
-    "models": 35,
-    "slots": 83,
-    "methods": 81,
+    "components": 82,
+    "props": 1184,
+    "events": 168,
+    "models": 37,
+    "slots": 93,
+    "methods": 90,
     "warnings": 0,
-    "requested": 84
+    "requested": 87
   },
   "unresolvedRefs": []
 }

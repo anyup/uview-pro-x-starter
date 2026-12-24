@@ -2,7 +2,7 @@
 
 # ux-tabbar API
 
-> 来源：`components/ux-tabbar`（uview-pro-x v2.1.19）
+> 来源：`components/ux-tabbar`（uview-pro-x v2.1.32）
 > API 指纹：`sha256:75575b4dd517c1bf57bd90ae285f50e4777ab141e7f8b22a267d04a156e19dc3`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only tabbar`
 

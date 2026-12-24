@@ -2,8 +2,8 @@
 
 # ux-swipe-action API
 
-> 来源：`components/ux-swipe-action`（uview-pro-x v2.1.19）
-> API 指纹：`sha256:648609623e08e7de319543fe4fbdfdab6e08800b9a2514f044f3a0cd02625a1e`
+> 来源：`components/ux-swipe-action`（uview-pro-x v2.1.32）
+> API 指纹：`sha256:a646a6cb5fcf82945bd54ffa55fed859e7a8757aa4030042008c859be31b962c`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only swipe-action`
 
 该组件一般用于左滑唤出操作菜单的场景，用的最多的是左滑删除操作
@@ -16,12 +16,13 @@
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
 | `index` | 标识符，点击时候用于区分点击了哪一个 | `number \| string` | `''` |
 | `btn-width` / `btnWidth` | 按钮宽度，单位px（默认90） | `number \| string` | `90` |
+| `action-width` / `actionWidth` | 自定义右侧操作区总宽度，单位px，仅 action 插槽模式下生效 | `number \| string` | `''` |
 | `disabled` | 是否禁止滑动（默认false） | `boolean` | `false` |
 | `show` | 打开或者关闭组件（默认false） | `boolean` | `false` |
 | `bg-color` / `bgColor` | 整个组件背景颜色 | `string` | `''` |
 | `vibrate-short` / `vibrateShort` | 是否使手机发生短促震动（默认false） | `boolean` | `false` |
 | `auto-close` / `autoClose` | 点击操作按钮后是否自动收起（默认true） | `boolean` | `true` |
-| `options` | 数组形式，可以配置背景颜色和文字 | `SwipeActionOption[]` | - |
+| `options` | 数组形式，可配置文字、宽度、间距与按钮样式 | `SwipeActionOption[]` | - |
 
 ## 类型定义
 
@@ -30,7 +31,7 @@
 | 类型 | 定义 |
 | --- | --- |
 | `JsonObject` | `Record<string, any>`（普通对象，任意键值、可嵌套；全库统一对象类型，含内联样式） |
-| `SwipeActionOption` | `{ text: string; style?: JsonObject; }` |
+| `SwipeActionOption` | `{ text: string; width?: number \| string; gap?: number \| string; style?: JsonObject; }` |
 
 ## 双向绑定（v-model）
 
@@ -51,6 +52,7 @@
 
 | 插槽名 | 说明 |
 | --- | --- |
+| `action` | 自定义整个右侧操作区，启用后忽略 options 的按钮渲染与 click 事件，滑开距离由 action-width 指定；点击后需自行调用实例方法 close() 收起 |
 | `default` | - |
 
 ## 外部样式类

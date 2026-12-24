@@ -2,7 +2,7 @@
 
 # 组件 API 卡片索引
 
-> uview-pro-x v2.1.19 ｜ 全库 API 指纹 `sha256:033d5ab4e2adb7277f08c9674b8c50d13c010248ea74e60ad21fc1b754e1e420` ｜ 79 个组件
+> uview-pro-x v2.1.32 ｜ 全库 API 指纹 `sha256:35a587d00da072e3502445e4b4d81bd1eb022fec60a7ecb0028a830bda33fc19` ｜ 82 个组件
 >
 > 写任何 `<ux-*>` 前先查对应卡片（属性/取值/事件/v-model/插槽/类型定义一页俱全）；卡上没有的写法不要猜。
 > 本索引与 `model.json` 随技能发货，消费侧不依赖项目内组件库源码（源码加密场景同样可用）。
@@ -49,6 +49,7 @@
 
 | 组件 | 说明 | v-model | 事件数 |
 | --- | --- | --- | --- |
+| [ux-barcode](./ux-barcode.md) | 基于 canvas 2D 的条形码，支持 code128 \| code39 \| ean13 \| ean8 \| upca \| itf \| itf14 七种码制 | — | 3 |
 | [ux-circle-progress](./ux-circle-progress.md) | 展示操作或任务的当前进度，是一个圆形的进度条 | — | 0 |
 | [ux-count-down](./ux-count-down.md) | 用于活动截止、秒杀等场景的倒计时展示：按天、时、分、秒分段渲染，也可用格式模板输出整段文本，结束时触发回调 | — | 2 |
 | [ux-count-to](./ux-count-to.md) | 让数字从起始值平滑滚动到目标值，可控制小数位与千位分隔，滚动到目标值时触发回调 | — | 1 |
@@ -123,6 +124,8 @@
 
 | 组件 | 说明 | v-model | 事件数 |
 | --- | --- | --- | --- |
+| [ux-guide-page](./ux-guide-page.md) | 全屏分步引导，每页由若干卡片按方位组合展示 | `v-model:show` | 5 |
+| [ux-rotate-captcha](./ux-rotate-captcha.md) | 拖动滑块旋转图片，将图片转正即通过验证 | `v-model:show` | 6 |
 | [ux-upload](./ux-upload.md) | 支持图片/视频/媒体/文件选择、网格与列表两种展示、自动或手动上传、进度回显、失败重试、删除与预览 | `v-model` | 8 |
 | [ux-verification-code](./ux-verification-code.md) | 考虑到用户实际发送验证码的场景，可能是一个按钮，也可能是一段文字，提示语各有不同，所以本组件不提供界面显示，只提供提示语，由用户将提示语嵌入到具体的场景 | — | 3 |
 

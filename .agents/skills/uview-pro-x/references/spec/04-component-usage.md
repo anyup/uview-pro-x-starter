@@ -57,6 +57,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-signature` | 签名板（canvas 手写/撤销/清空/图片导出，可叠书写格与描红） |
 | `ux-upload` | 上传（`accept` 选图片/视频/媒体/文件，网格与列表两种模式，进度/重试/删除/预览与 before 钩子） |
 | `ux-verification-code` | 验证码倒计时（不提供界面，只回传提示语；props `seconds` / `start-text` / `change-text` / `end-text` / `keep-running` / `unique-key`，事件 `change` / `start` / `end`，方法 `start()` / `reset()` / `canGetCode`） |
+| `ux-rotate-captcha` | 旋转验证码（拖动滑块旋转图片转正；默认弹窗、`inline` 内嵌，本地容差或 `async-verify` + `complete(id, passed)` 异步校验，`timeout` 默认 10000ms） |
 | `ux-keyboard` | 键盘（`mode` 切 number / card / car，内部分派给数字与车牌键盘子件） |
 
 ### 数据展示
@@ -69,6 +70,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-count-down` | 倒计时 |
 | `ux-swiper` | 轮播图 |
 | `ux-qrcode` | 二维码（颜色/定位符与数据点形状/中心 logo/纠错等级/静区/状态覆盖层，事件回传 png base64） |
+| `ux-barcode` | 条形码（七种码制/校验位自动补全/宽度自适应/错误覆盖层，事件回传最终值与 png base64） |
 
 ### 反馈
 
@@ -80,7 +82,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-collapse` / `ux-collapse-item` | 折叠面板 / 面板项 |
 | `ux-popup` | 弹窗（`v-model:show`） |
 | `ux-popover` | 气泡弹出菜单（`#menu` 插槽自定义内容，纵向越界自动翻转） |
-| `ux-swipe-action` | 滑动单元格 |
+| `ux-swipe-action` | 滑动单元格（`options[].width/gap` 与 `style` 全量透传；`#action` 插槽 + `action-width` 自定义右侧操作区） |
 | `ux-modal` | 弹窗（确认/取消） |
 | `ux-mask` | 遮罩层 |
 | `ux-loading` | 加载 |
@@ -89,6 +91,7 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-no-network` | 无网络 |
 | `ux-alert-tips` | 警告提示条 |
 | `ux-top-tips` | 顶部提示条 |
+| `ux-guide-page` | 全屏分步引导（`v-model:show` 控制显隐，`slides` 驱动每页与定位卡片，支持手势翻页、已读记忆与 header / dots / skip / actions 插槽替换） |
 
 ### 布局
 

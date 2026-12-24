@@ -2,8 +2,8 @@
 
 # ux-no-network API
 
-> 来源：`components/ux-no-network`（uview-pro-x v2.1.19）
-> API 指纹：`sha256:4c012d5c725d030bd9546fa945561b649f921ceb0b3bc3dbf621ff217b76e85d`
+> 来源：`components/ux-no-network`（uview-pro-x v2.1.32）
+> API 指纹：`sha256:804e913c946afa44149077ec652cd41b2e4b42e4b0e404cec09011196b1f27a1`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only no-network`
 
 监听网络状态自动显隐的无网络提示页，支持自定义图片、提示语与层级；App 端额外提供系统设置入口，重试成功后自动隐藏并以 toast 反馈
@@ -15,6 +15,7 @@
 | `tips` | 页面文字提示 | `string` | `''` |
 | `z-index` / `zIndex` | 一个z-index值，用于设置没有网络这个组件的层次 | `number \| string` | - |
 | `image` | 没有网络的图片提示 | `string` | `''` |
+| `force-show` / `forceShow` | 强制显示无网络提示，无需真实断网（默认 false） | `boolean` | `false` |
 
 ## 双向绑定（v-model）
 

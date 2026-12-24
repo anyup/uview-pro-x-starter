@@ -388,11 +388,32 @@ function scanTypeAliases(src) {
     while ((m = re.exec(clean))) marks.push({ name: m[1], rhsStart: re.lastIndex, declStart: m.index });
     const out = new Map();
     for (let i = 0; i < marks.length; i++) {
-        const end = i + 1 < marks.length ? marks[i + 1].declStart : clean.length;
+        const nextDecl = i + 1 < marks.length ? marks[i + 1].declStart : clean.length;
+        // 下一条 export type 之前可能夹着 export const 运行期常量，语句在顶层分号处即结束
+        const end = Math.min(nextDecl, findStmtEnd(clean, marks[i].rhsStart));
         const rhs = clean.slice(marks[i].rhsStart, end).replace(/[\s;]+$/, '').trim();
         if (rhs !== '') out.set(marks[i].name, rhs);
     }
     return out;
+}
+
+/** 从 start 起找顶层语句结束位置（深度 0 的 `;`，忽略字符串字面量），找不到返回 length */
+function findStmtEnd(s, start) {
+    let depth = 0;
+    let quote = '';
+    for (let i = start; i < s.length; i++) {
+        const ch = s[i];
+        if (quote !== '') {
+            if (ch === '\\') i++;
+            else if (ch === quote) quote = '';
+            continue;
+        }
+        if (ch === "'" || ch === '"' || ch === '`') { quote = ch; continue; }
+        if (ch === '{' || ch === '(' || ch === '[') depth++;
+        else if (ch === '}' || ch === ')' || ch === ']') { if (depth > 0) depth--; }
+        else if (ch === ';' && depth === 0) return i;
+    }
+    return s.length;
 }
 
 /* ================================ JSDoc ================================ */
