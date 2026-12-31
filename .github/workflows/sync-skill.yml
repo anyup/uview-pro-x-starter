@@ -1,0 +1,76 @@
+name: Sync uview-pro-x skill
+
+# 把上游写作技能 .agents/skills/uview-pro-x 镜像到本仓库；有变化时先跑门禁，再直推当前分支。
+# - 定时：每天 20:00 UTC（= 次日 04:00 北京时间）
+# - 手动：Actions 页面 → Sync uview-pro-x skill → Run workflow（推仓后测试用这个）
+# 流程：sync-skill.mjs 浅克隆上游 → 内容哈希比对（一致则不写盘）→ 有变化才 verify-all → 通过才提交推送。
+# 只使用内置 GITHUB_TOKEN（permissions.contents=write），无需配置 Secret；
+# 仓库 Settings → Actions → General → Workflow permissions 需允许 Read and write permissions。
+# 注意：GITHUB_TOKEN 推送不会触发其它 workflow，所以 job 内必须先跑 verify-all 再推。
+
+on:
+  schedule:
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 同一时间只跑一个，避免两次同步互相覆盖
+concurrency:
+  group: sync-uview-pro-x-skill
+  cancel-in-progress: false
+
+env:
+  # 模板所在目录（相对仓库根）。本仓库根 = 模板根时保持 "."；
+  # 若把模板放进单仓（如 monorepo 的 uview-pro-x-starter/ 子目录），改成 "uview-pro-x-starter"。
+  STARTER_DIR: '.'
+
+jobs:
+  sync:
+    name: sync + verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 同步脚本内容一致时不写盘，下一步能检测到无变化
+      - name: Sync skill from upstream
+        working-directory: ${{ env.STARTER_DIR }}
+        run: node scripts/sync-skill.mjs --skill uview-pro-x --ref main
+
+      # 无变化直接跳过后续校验与提交（每天定时任务只做一次哈希比对）
+      - name: Detect changes
+        id: changed
+        working-directory: ${{ env.STARTER_DIR }}
+        run: |
+          if [ -n "$(git status --porcelain -- .agents/skills/uview-pro-x)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "技能内容无变化，跳过校验与提交"
+          fi
+
+      # 同步后必须仍然 0 error，否则整个 job 失败、不提交
+      - name: Verify (must stay green)
+        if: steps.changed.outputs.changed == 'true'
+        working-directory: ${{ env.STARTER_DIR }}
+        run: node scripts/verify-all.mjs
+
+      - name: Commit and push
+        if: steps.changed.outputs.changed == 'true'
+        working-directory: ${{ env.STARTER_DIR }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .agents/skills/uview-pro-x
+          SHORT_SHA=$(node -p "require('./.agents/skills/uview-pro-x/UPSTREAM.json').commit.slice(0, 7)")
+          git commit -m "chore: sync uview-pro-x skill to ${SHORT_SHA}"
+          git push origin "HEAD:${{ github.ref_name }}"

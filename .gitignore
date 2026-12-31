@@ -33,10 +33,10 @@ node_modules
 .npmrc
 
 .trae/
-.github/
 .vscode/
 harmony-configs/
 sync-split.mjs
 sync-split.config.json
 update-repos.mjs
 package.json
+uni_modules/uview-pro-x/
