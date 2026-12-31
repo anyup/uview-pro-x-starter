@@ -2,7 +2,7 @@
 
 # 组件 API 卡片索引
 
-> uview-pro-x v2.1.32 ｜ 全库 API 指纹 `sha256:35a587d00da072e3502445e4b4d81bd1eb022fec60a7ecb0028a830bda33fc19` ｜ 82 个组件
+> uview-pro-x v2.1.46 ｜ 全库 API 指纹 `sha256:9b8571d7aa7b8ab41099c29b8b648e5a82a722977699c3367dc69be9e5d5e7be` ｜ 89 个组件
 >
 > 写任何 `<ux-*>` 前先查对应卡片（属性/取值/事件/v-model/插槽/类型定义一页俱全）；卡上没有的写法不要猜。
 > 本索引与 `model.json` 随技能发货，消费侧不依赖项目内组件库源码（源码加密场景同样可用）。
@@ -26,6 +26,7 @@
 
 | 组件 | 说明 | v-model | 事件数 |
 | --- | --- | --- | --- |
+| [ux-car-keyboard](./ux-car-keyboard.md) | 车牌号键盘：省份简称与字母数字两套按键，点「中 / 英」切换 | — | 2 |
 | [ux-checkbox](./ux-checkbox.md) | 该组件需要搭配checkboxGroup组件使用，以便用户进行操作时，获得当前复选框组的选中情况 | `v-model` | 1 |
 | [ux-checkbox-group](./ux-checkbox-group.md) | 复选框组件一般用于需要多个选择的场景，该组件功能完整，使用方便 | `v-model` | 1 |
 | [ux-datetime-picker](./ux-datetime-picker.md) | 由 ux-popup 从底部弹出的日期时间选择器，内部使用原生 picker-view，支持 date-年月日 / time-时分 / datetime-年月日时分三种模式 | `v-model:show`、`v-model` | 3 |
@@ -34,6 +35,7 @@
 | [ux-input](./ux-input.md) | 此组件为一个输入框，默认没有边框和样式，是专门为配合表单组件ux-form而设计的，利用它可以快速实现表单验证，输入内容，下拉选择等功能 | `v-model` | 7 |
 | [ux-keyboard](./ux-keyboard.md) | 自定义键盘面板，按 mode 内置数字 / 身份证 / 车牌号三种键盘，以底部弹层承载 | `v-model` | 4 |
 | [ux-number-box](./ux-number-box.md) | 该组件一般用于商城购物选择物品数量的场景 | `v-model` | 5 |
+| [ux-number-keyboard](./ux-number-keyboard.md) | 数字 / 身份证键盘面板，支持小数点、按键乱序与长按退格连续删除 | — | 2 |
 | [ux-picker](./ux-picker.md) | 由 ux-popup 从底部弹出的滚动选择器，支持 selector-单列 / multiSelector-多列 / cascade-级联联动三种模式 | `v-model` | 3 |
 | [ux-radio](./ux-radio.md) | 单选框用于有一个选择，用户只能选择其中一个的场景 | — | 1 |
 | [ux-radio-group](./ux-radio-group.md) | 单选框用于有一个选择，用户只能选择其中一个的场景 | `v-model` | 1 |
@@ -42,6 +44,7 @@
 | [ux-select](./ux-select.md) | 由 ux-popup 从底部弹出的列选择器，支持 single-column-单列 / mutil-column-多列 / mutil-column-auto-多列联动三种模式 | `v-model` | 2 |
 | [ux-signature](./ux-signature.md) | 基于 canvas 2D 的手写签名板，支持笔迹书写、撤销、清空与图片导出（base64 dataURL） | — | 4 |
 | [ux-slider](./ux-slider.md) | 滑块选择器 | `v-model` | 3 |
+| [ux-slider-captcha](./ux-slider-captcha.md) | 向右拖动滑块对齐缺口拼块即通过验证 | `v-model:show` | 6 |
 | [ux-switch](./ux-switch.md) | 选择开关一般用于只有两个选择，且只能选其一的场景 | `v-model` | 1 |
 | [ux-textarea](./ux-textarea.md) | 多行文本输入组件，支持字数统计、自动增高、清除按钮，可配合 ux-form 实现表单校验 | `v-model` | 8 |
 
@@ -65,6 +68,7 @@
 | [ux-alert-tips](./ux-alert-tips.md) | 警告提示，展现需要关注的信息 | — | 2 |
 | [ux-collapse](./ux-collapse.md) | 通过折叠面板收纳内容区域 | — | 1 |
 | [ux-collapse-item](./ux-collapse-item.md) | 通过折叠面板收纳内容区域（搭配u-collapse使用） | — | 1 |
+| [ux-column-notice](./ux-column-notice.md) | 垂直滚动的通告栏，用于滚动展示通知、公告等内容，支持水平/垂直两种方向 | — | 4 |
 | [ux-empty](./ux-empty.md) | 该组件用于需要加载内容，但是加载的第一页数据就为空，提示一个"没有内容"的场景，我们精心挑选了十几个场景的图标，方便您使用 | — | 0 |
 | [ux-loading](./ux-loading.md) | 此组件为一个小动画，目前用在 ux-loadmore 加载更多和 ux-switch 开关等组件的正在加载状态场景 | — | 0 |
 | [ux-loadmore](./ux-loadmore.md) | 此组件一般用于标识页面底部加载数据时的状态 | — | 1 |
@@ -74,6 +78,7 @@
 | [ux-notice-bar](./ux-notice-bar.md) | 该组件用于滚动通告场景，有多种模式可供选择 | — | 4 |
 | [ux-popover](./ux-popover.md) | 在触发元素旁弹出菜单面板，菜单内容全部由 `#menu` 插槽自定义（组件不内置 options 渲染） | `v-model:show` | 3 |
 | [ux-popup](./ux-popup.md) | 弹出层容器，用于展示弹窗、信息提示等内容，支持上、下、左、右和中部弹出 | `v-model:show` | 5 |
+| [ux-row-notice](./ux-row-notice.md) | 水平滚动通告栏，支持主题、图标、关闭等 | — | 3 |
 | [ux-swipe-action](./ux-swipe-action.md) | 该组件一般用于左滑唤出操作菜单的场景，用的最多的是左滑删除操作 | `v-model:show` | 4 |
 | [ux-toast](./ux-toast.md) | 此组件表现形式类似 uni.showToast，但用法不同：需先挂载组件实例，再调用实例方法 show(options) 弹出、hide() 隐藏、close() 关闭 | — | 0 |
 | [ux-top-tips](./ux-top-tips.md) | 顶部提示条，通过组件实例的 show() 弹出，支持导航栏高度适配与 z-index 定制，到时自动收起 | — | 0 |
@@ -94,6 +99,7 @@
 | [ux-section](./ux-section.md) | 该组件一般用于分类信息有很多，但是限于篇幅只能列出一部分，让用户通过"查看更多"获得更多信息的场景，实际效果见演示 | — | 1 |
 | [ux-status-bar](./ux-status-bar.md) | 沉浸式状态栏适配：按系统状态栏高度自动撑起占位区，并可设置背景色 | — | 0 |
 | [ux-sticky](./ux-sticky.md) | 内容滚到距顶部 offsetTop 时固定在顶部，回滚时复位 | — | 2 |
+| [ux-waterfall](./ux-waterfall.md) | 数据驱动的多列瀑布流布局，按数据项的比例估算高度分配至最矮列或按顺序轮流排列 | — | 1 |
 
 ## 导航
 
@@ -128,6 +134,7 @@
 | [ux-rotate-captcha](./ux-rotate-captcha.md) | 拖动滑块旋转图片，将图片转正即通过验证 | `v-model:show` | 6 |
 | [ux-upload](./ux-upload.md) | 支持图片/视频/媒体/文件选择、网格与列表两种展示、自动或手动上传、进度回显、失败重试、删除与预览 | `v-model` | 8 |
 | [ux-verification-code](./ux-verification-code.md) | 考虑到用户实际发送验证码的场景，可能是一个按钮，也可能是一段文字，提示语各有不同，所以本组件不提供界面显示，只提供提示语，由用户将提示语嵌入到具体的场景 | — | 3 |
+| [ux-watermark](./ux-watermark.md) | 纯 CSS 平铺水印，按容器或视口尺寸生成网格并渲染旋转的文字或图片单元 | — | 0 |
 
 ## 快照更新与版本升级流程
 

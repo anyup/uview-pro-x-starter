@@ -2,7 +2,7 @@
 
 # ux-button API
 
-> 来源：`components/ux-button`（uview-pro-x v2.1.32）
+> 来源：`components/ux-button`（uview-pro-x v2.1.46）
 > API 指纹：`sha256:73f43ff1f143b8b4596c9cfb7f58b453cafd07d61e8193370c2c56fa051de897`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only button`
 
@@ -17,7 +17,7 @@
 | `text` | 按钮文本：纯文字用 text 传入或写默认插槽均可，组件自动包带色 text 并着色；富内容（图标+文字混排、富样式）用 content 插槽，插槽内文字需自行设 color（App 端样式不继承） | `string` | `''` |
 | `font-size` / `fontSize` | 按钮文字大小，单位px，不传时按 size 档位自动匹配（large 18 / default 15 / small 12）；只改字号，不改按钮高度 | `string \| number` | `''` |
 | `bold` | 按钮文字是否加粗（含 loading 文案，默认 false） | `boolean` | `false` |
-| `color` | 按钮文字颜色，不传时跟随 type/plain 派生；图标与 loading 圆环默认跟随本项；按压时文字回退 type 状态色（自传 hover-class 时按压文字色交给该样式类） | `string` | `''` |
+| `color` | 按钮文字颜色，不传时跟随 type/plain 派生；图标与 loading 圆环默认跟随本项；按压态回退 type 状态色（自传 hover-class 时按压样式交给该样式类） | `string` | `''` |
 | `height` | 按钮高度，单位px，不传时按 size 档位（large 50 / default 40 / small 30）；文字行高同步跟随，shape=circle 且非 block 时宽度同步为同值以保持正圆 | `string \| number` | `''` |
 | `icon` | 图标名称，见 ux-icon 图标集，loading 时自动隐藏 | `string` | `''` |
 | `icon-size` / `iconSize` | 图标大小，单位px，不传时按按钮尺寸自动匹配 | `string \| number` | `''` |
@@ -47,7 +47,7 @@
 | `show-message-card` / `showMessageCard` | 是否显示会话内消息卡片，open-type="contact"时有效 | `boolean` | `false` |
 | `ripple-bg-color` / `rippleBgColor` | 水波纹的背景颜色 | `string` | `''` |
 | `ripple` | 是否开启水波纹效果 | `boolean` | `false` |
-| `hover-class` / `hoverClass` | 按下的类名 | `string` | `''` |
+| `hover-class` / `hoverClass` | 按下时的样式类，传自定义类名可覆盖默认按压样式（建议加 !important；App 端 text 不继承父级 color）；为 "none" 时关闭按压效果，三端统一生效 | `string` | `''` |
 | `data-name` / `dataName` | 额外传参参数，用于小程序的data-xxx属性，通过target.dataset.name获取 | `string` | `''` |
 | `throttle-time` / `throttleTime` | 节流，一定时间内只能触发一次 | `string \| number` | `0` |
 | `hover-start-time` / `hoverStartTime` | 按住后多久出现点击态，单位毫秒 | `string \| number` | `20` |

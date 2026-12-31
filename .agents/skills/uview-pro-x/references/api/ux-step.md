@@ -2,8 +2,8 @@
 
 # ux-step API
 
-> 来源：`components/ux-step`（uview-pro-x v2.1.32）
-> API 指纹：`sha256:a62dc9f4d7be53058a3e655d7c620666e31cd0f2fdc87af0aa0446808b212562`
+> 来源：`components/ux-step`（uview-pro-x v2.1.46）
+> API 指纹：`sha256:b17ca3fce097defa7e2aa72171fff4096e3642025f55ded8f4c86f539d6eb99c`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only step`
 
 步骤条子组件，搭配 ux-steps 使用
@@ -19,6 +19,7 @@
 | `icon` | 自定义图标 | `string` | `''` |
 | `active-color` / `activeColor` | 激活颜色 | `string` | `''` |
 | `inactive-color` / `inactiveColor` | 未激活颜色 | `string` | `''` |
+| `mode` | 模式：dot-圆点 / number-数字；显式设置时覆盖 ux-steps 的 mode，留空继承父级（均未设置默认 dot） | `string` | `''` |
 
 ## 类型定义
 

@@ -58,7 +58,10 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-upload` | 上传（`accept` 选图片/视频/媒体/文件，网格与列表两种模式，进度/重试/删除/预览与 before 钩子） |
 | `ux-verification-code` | 验证码倒计时（不提供界面，只回传提示语；props `seconds` / `start-text` / `change-text` / `end-text` / `keep-running` / `unique-key`，事件 `change` / `start` / `end`，方法 `start()` / `reset()` / `canGetCode`） |
 | `ux-rotate-captcha` | 旋转验证码（拖动滑块旋转图片转正；默认弹窗、`inline` 内嵌，本地容差或 `async-verify` + `complete(id, passed)` 异步校验，`timeout` 默认 10000ms） |
+| `ux-slider-captcha` | 滑块拼图验证码（拖动滑块对齐缺口；默认弹窗、`inline` 内嵌，本地容差或 `async-verify` + `complete(id, passed)` 异步校验，`timeout` 默认 10000ms） |
 | `ux-keyboard` | 键盘（`mode` 切 number / card / car，内部分派给数字与车牌键盘子件） |
+| `ux-number-keyboard` | 数字/身份证键盘子件（`ux-keyboard` 在 `mode=number` 时内部使用，也可单独使用；`dot-enabled` 小数点、`random` 按键乱序） |
+| `ux-car-keyboard` | 车牌键盘子件（`ux-keyboard` 在 `mode=car` 时内部使用，也可单独使用；中/英切换、长按退格连续删除） |
 
 ### 数据展示
 
@@ -79,6 +82,8 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-action-sheet` | 操作菜单 |
 | `ux-toast` | 提示框（`ref` 命令式调用） |
 | `ux-notice-bar` | 通告栏（`mode` 切 horizontal / vertical，内部渲染横向或纵向滚动子件） |
+| `ux-row-notice` | 横向滚动通告栏子件（`ux-notice-bar` 在 `mode=horizontal` 时内部使用，也可单独使用） |
+| `ux-column-notice` | 纵向滚动通告栏子件（`ux-notice-bar` 在 `mode=vertical` 时内部使用，也可单独使用；支持水平/垂直两种方向） |
 | `ux-collapse` / `ux-collapse-item` | 折叠面板 / 面板项 |
 | `ux-popup` | 弹窗（`v-model:show`） |
 | `ux-popover` | 气泡弹出菜单（`#menu` 插槽自定义内容，纵向越界自动翻转） |
@@ -107,6 +112,8 @@ import { $u, useTheme, useLocale, type TabbarItem } from '@/uni_modules/uview-pr
 | `ux-safe-bottom` | 底部安全区占位 |
 | `ux-status-bar` | 状态栏占位 |
 | `ux-sticky` | 吸顶容器（滚到 `offset-top` 后固定） |
+| `ux-waterfall` | 瀑布流（按估算高度自动分列，可自绘 `#item` 卡片） |
+| `ux-watermark` | 纯 CSS 平铺水印（文字/图片、间距交错、旋转角度与透明度，支持 fixed 视口水印） |
 
 ### 导航
 

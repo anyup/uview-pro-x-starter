@@ -1,6 +1,6 @@
 {
-  "libVersion": "2.1.32",
-  "libHash": "sha256:35a587d00da072e3502445e4b4d81bd1eb022fec60a7ecb0028a830bda33fc19",
+  "libVersion": "2.1.46",
+  "libHash": "sha256:9b8571d7aa7b8ab41099c29b8b648e5a82a722977699c3367dc69be9e5d5e7be",
   "components": {
     "ux-action-sheet": {
       "name": "ux-action-sheet",
@@ -1718,7 +1718,7 @@
           "default": "''",
           "defaultKind": "literal",
           "required": false,
-          "desc": "按钮文字颜色，不传时跟随 type/plain 派生；图标与 loading 圆环默认跟随本项；按压时文字回退 type 状态色（自传 hover-class 时按压文字色交给该样式类）",
+          "desc": "按钮文字颜色，不传时跟随 type/plain 派生；图标与 loading 圆环默认跟随本项；按压态回退 type 状态色（自传 hover-class 时按压样式交给该样式类）",
           "descFrom": "types"
         },
         {
@@ -2188,7 +2188,7 @@
           "default": "''",
           "defaultKind": "literal",
           "required": false,
-          "desc": "按下的类名",
+          "desc": "按下时的样式类，传自定义类名可覆盖默认按压样式（建议加 !important；App 端 text 不继承父级 color）；为 \"none\" 时关闭按压效果，三端统一生效",
           "descFrom": "types"
         },
         {
@@ -2322,6 +2322,78 @@
         "SizeType": "'default' | 'small' | 'large'"
       },
       "apiHash": "sha256:73f43ff1f143b8b4596c9cfb7f58b453cafd07d61e8193370c2c56fa051de897"
+    },
+    "ux-car-keyboard": {
+      "name": "ux-car-keyboard",
+      "dir": "components/ux-car-keyboard",
+      "description": "车牌号键盘：省份简称与字母数字两套按键，点「中 / 英」切换；支持长按退格连续删除，也可打乱按键顺序",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "random",
+          "kebab": "random",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否打乱键盘按键的顺序",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "payload": "value: string",
+          "desc": "点击按键时触发，携带按键内容"
+        },
+        {
+          "name": "backspace",
+          "payload": "",
+          "desc": "点击退格键时触发；长按会以 250ms 间隔连续触发"
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [],
+      "warnings": [],
+      "typeDefs": {
+        "JsonObject": "Record<string, any>"
+      },
+      "apiHash": "sha256:a4787530d5fbcb6ebdf3e9ab8cc3f632a2968fbef5191b799447e7bcf198b204"
     },
     "ux-card": {
       "name": "ux-card",
@@ -4253,6 +4325,325 @@
         "JsonObject": "Record<string, any>"
       },
       "apiHash": "sha256:746177746d3d7060857e8f36a333597f6bd5cb918d44fa6d3aba76c3bf9df6f9"
+    },
+    "ux-column-notice": {
+      "name": "ux-column-notice",
+      "dir": "components/ux-column-notice",
+      "description": "垂直滚动的通告栏，用于滚动展示通知、公告等内容，支持水平/垂直两种方向。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "list",
+          "kebab": "list",
+          "type": "string[]",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): string[] => []",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "显示的内容，数组",
+          "descFrom": "types"
+        },
+        {
+          "name": "type",
+          "kebab": "type",
+          "type": "ThemeType | 'none'",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "primary",
+              "info",
+              "error",
+              "warning",
+              "success",
+              "default",
+              "none"
+            ]
+          },
+          "default": "'warning'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "显示的主题，success|error|primary|info|warning|none",
+          "descFrom": "types"
+        },
+        {
+          "name": "volumeIcon",
+          "kebab": "volume-icon",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示左侧的音量图标",
+          "descFrom": "types"
+        },
+        {
+          "name": "moreIcon",
+          "kebab": "more-icon",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示右侧的右箭头图标",
+          "descFrom": "types"
+        },
+        {
+          "name": "closeIcon",
+          "kebab": "close-icon",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示右侧的关闭图标",
+          "descFrom": "types"
+        },
+        {
+          "name": "autoplay",
+          "kebab": "autoplay",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否自动播放",
+          "descFrom": "types"
+        },
+        {
+          "name": "color",
+          "kebab": "color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "文字颜色，各图标也会使用文字颜色",
+          "descFrom": "types"
+        },
+        {
+          "name": "bgColor",
+          "kebab": "bg-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "背景颜色",
+          "descFrom": "types"
+        },
+        {
+          "name": "show",
+          "kebab": "show",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示",
+          "descFrom": "types"
+        },
+        {
+          "name": "fontSize",
+          "kebab": "font-size",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "13",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "字体大小，单位px",
+          "descFrom": "types"
+        },
+        {
+          "name": "duration",
+          "kebab": "duration",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "2000",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "滚动一个周期的时间长，单位ms",
+          "descFrom": "types"
+        },
+        {
+          "name": "volumeSize",
+          "kebab": "volume-size",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "17",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "音量喇叭的大小",
+          "descFrom": "types"
+        },
+        {
+          "name": "mode",
+          "kebab": "mode",
+          "type": "Direction",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "default": "'horizontal'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "滚动方向，horizontal-水平滚动，vertical-垂直滚动",
+          "descFrom": "types"
+        },
+        {
+          "name": "playState",
+          "kebab": "play-state",
+          "type": "PlayState",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "play",
+              "paused"
+            ]
+          },
+          "default": "'play'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "播放状态，play-播放，paused-暂停",
+          "descFrom": "types"
+        },
+        {
+          "name": "disableTouch",
+          "kebab": "disable-touch",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否禁止用手滑动切换",
+          "descFrom": "types"
+        },
+        {
+          "name": "padding",
+          "kebab": "padding",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'9px 12px'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "通知的边距",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "payload": "index: number",
+          "desc": "点击通告文字触发，参数为点击的下标"
+        },
+        {
+          "name": "close",
+          "payload": "",
+          "desc": "点击右侧关闭图标触发"
+        },
+        {
+          "name": "getMore",
+          "payload": "",
+          "desc": "点击右侧向右图标触发"
+        },
+        {
+          "name": "end",
+          "payload": "",
+          "desc": "滚动到最后一个内容时触发"
+        }
+      ],
+      "models": [
+        {
+          "name": "show",
+          "channels": [
+            "prop"
+          ],
+          "propName": "show",
+          "updateEvent": null,
+          "default": "true"
+        }
+      ],
+      "slots": [],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [],
+      "warnings": [],
+      "typeDefs": {
+        "Direction": "'horizontal' | 'vertical'",
+        "JsonObject": "Record<string, any>",
+        "PlayState": "'play' | 'paused'",
+        "ThemeType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'"
+      },
+      "apiHash": "sha256:d295973621994a593f860636c7440efff30ccd8305ff9c5fd217ddb153c95539"
     },
     "ux-config-provider": {
       "name": "ux-config-provider",
@@ -6499,15 +6890,15 @@
         {
           "name": "borderBottom",
           "kebab": "border-bottom",
-          "type": "string | boolean",
+          "type": "boolean",
           "typeResolved": {
-            "kind": "opaque",
+            "kind": "boolean",
             "values": null
           },
-          "default": "''",
+          "default": "undefined",
           "defaultKind": "literal",
           "required": false,
-          "desc": "是否显示表单域的下划线边框",
+          "desc": "是否显示表单域的下划线边框；未设置时继承 ux-form 的同名配置",
           "descFrom": "types"
         },
         {
@@ -6724,7 +7115,7 @@
       "typeDefs": {
         "JsonObject": "Record<string, any>"
       },
-      "apiHash": "sha256:38d2055466b9e557bc354c06916ee25628d73f356acd2b7a2223a15b6017a1c7"
+      "apiHash": "sha256:b9cec6e2750a8b8ad65ee372d92814f9e1eadc92321ac1896b99e8912a9180bb"
     },
     "ux-full-screen": {
       "name": "ux-full-screen",
@@ -10085,7 +10476,7 @@
         {
           "name": "titleStyle",
           "kebab": "title-style",
-          "type": "JsonObject",
+          "type": "string | JsonObject",
           "typeResolved": {
             "kind": "opaque",
             "values": null
@@ -10093,13 +10484,13 @@
           "default": "(): JsonObject => ({})",
           "defaultKind": "factory",
           "required": false,
-          "desc": "标题的样式",
+          "desc": "标题的样式，对象或 CSS 字符串形式",
           "descFrom": "types"
         },
         {
           "name": "contentStyle",
           "kebab": "content-style",
-          "type": "JsonObject",
+          "type": "string | JsonObject",
           "typeResolved": {
             "kind": "opaque",
             "values": null
@@ -10107,13 +10498,13 @@
           "default": "(): JsonObject => ({})",
           "defaultKind": "factory",
           "required": false,
-          "desc": "内容的样式",
+          "desc": "内容的样式，对象或 CSS 字符串形式",
           "descFrom": "types"
         },
         {
           "name": "cancelStyle",
           "kebab": "cancel-style",
-          "type": "JsonObject",
+          "type": "string | JsonObject",
           "typeResolved": {
             "kind": "opaque",
             "values": null
@@ -10121,13 +10512,13 @@
           "default": "(): JsonObject => ({})",
           "defaultKind": "factory",
           "required": false,
-          "desc": "取消按钮的样式",
+          "desc": "取消按钮的样式，对象或 CSS 字符串形式",
           "descFrom": "types"
         },
         {
           "name": "confirmStyle",
           "kebab": "confirm-style",
-          "type": "JsonObject",
+          "type": "string | JsonObject",
           "typeResolved": {
             "kind": "opaque",
             "values": null
@@ -10135,7 +10526,7 @@
           "default": "(): JsonObject => ({})",
           "defaultKind": "factory",
           "required": false,
-          "desc": "确定按钮的样式",
+          "desc": "确定按钮的样式，对象或 CSS 字符串形式（如 \"color: #fff; background-color: #000000\"）",
           "descFrom": "types"
         },
         {
@@ -10227,12 +10618,12 @@
         {
           "name": "confirm",
           "payload": "",
-          "desc": "确认按钮被点击"
+          "desc": "确认按钮被点击时触发（插槽内调用 confirm 同样触发）"
         },
         {
           "name": "cancel",
           "payload": "",
-          "desc": "取消按钮被点击"
+          "desc": "取消按钮被点击时触发"
         }
       ],
       "models": [
@@ -10250,11 +10641,11 @@
       "slots": [
         {
           "name": "default",
-          "desc": ""
+          "desc": "自定义弹窗内容区，存在时替代 content 文案"
         },
         {
           "name": "confirm-button",
-          "desc": ""
+          "desc": "自定义确认按钮内容，存在时替代内置加载图标与文案；作用域参数 { confirm, loading }：confirm 为触发确认的方法（自动关闭、async-close 加载态与 confirm 事件均生效），loading 为当前是否加载中；插槽内使用 ux-button 等阻止点击冒泡的组件时，需绑定 @click=\"confirm\" 才会关闭弹窗"
         }
       ],
       "externalClasses": [
@@ -10269,7 +10660,7 @@
       "typeDefs": {
         "JsonObject": "Record<string, any>"
       },
-      "apiHash": "sha256:bc2562ec2c9f165333f59b5787a94eb1c2122b250c91b18e42da42fe550400d1"
+      "apiHash": "sha256:0abaa407761c5a620578a910d75da0641c06ef0cb6b19a8a5707c12b16024bee"
     },
     "ux-navbar": {
       "name": "ux-navbar",
@@ -11366,6 +11757,74 @@
         "JsonObject": "Record<string, any>"
       },
       "apiHash": "sha256:583d0a88e731ccd7fe62ab228bb4b3da5d1a46c78abeccfa359997bba273137f"
+    },
+    "ux-number-keyboard": {
+      "name": "ux-number-keyboard",
+      "dir": "components/ux-number-keyboard",
+      "description": "数字 / 身份证键盘面板，支持小数点、按键乱序与长按退格连续删除",
+      "props": [
+        {
+          "name": "mode",
+          "kebab": "mode",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'number'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "键盘的类型，number-数字键盘，card-身份证键盘",
+          "descFrom": "types"
+        },
+        {
+          "name": "dotEnabled",
+          "kebab": "dot-enabled",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示键盘的\".\"符号",
+          "descFrom": "types"
+        },
+        {
+          "name": "random",
+          "kebab": "random",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否打乱键盘按键的顺序",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "payload": "value: string | number",
+          "desc": "点击按键时触发，携带按键内容"
+        },
+        {
+          "name": "backspace",
+          "payload": "",
+          "desc": "点击退格键时触发；长按会以 250ms 间隔连续触发"
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "externalClasses": [],
+      "methods": [],
+      "warnings": [],
+      "typeDefs": {},
+      "apiHash": "sha256:325b1d5911dd876a75cb67b9c50b1a86d990b015612f08aa2280c15c30db8fbb"
     },
     "ux-pagination": {
       "name": "ux-pagination",
@@ -13825,6 +14284,288 @@
       },
       "apiHash": "sha256:989d6e5ce0d7be9642376cd0cc7234301decfad35ea2feba631cfd7e412e4f75"
     },
+    "ux-row-notice": {
+      "name": "ux-row-notice",
+      "dir": "components/ux-row-notice",
+      "description": "水平滚动通告栏，支持主题、图标、关闭等",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "list",
+          "kebab": "list",
+          "type": "string[]",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): string[] => []",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "显示的内容，数组",
+          "descFrom": "types"
+        },
+        {
+          "name": "type",
+          "kebab": "type",
+          "type": "ThemeType | 'none'",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "primary",
+              "info",
+              "error",
+              "warning",
+              "success",
+              "default",
+              "none"
+            ]
+          },
+          "default": "'warning'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "显示的主题，success|error|primary|info|warning|none",
+          "descFrom": "types"
+        },
+        {
+          "name": "volumeIcon",
+          "kebab": "volume-icon",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示左侧的音量图标",
+          "descFrom": "types"
+        },
+        {
+          "name": "moreIcon",
+          "kebab": "more-icon",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示右侧的右箭头图标",
+          "descFrom": "types"
+        },
+        {
+          "name": "closeIcon",
+          "kebab": "close-icon",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示右侧的关闭图标",
+          "descFrom": "types"
+        },
+        {
+          "name": "autoplay",
+          "kebab": "autoplay",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否自动播放",
+          "descFrom": "types"
+        },
+        {
+          "name": "color",
+          "kebab": "color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "文字颜色，各图标也会使用文字颜色",
+          "descFrom": "types"
+        },
+        {
+          "name": "bgColor",
+          "kebab": "bg-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "背景颜色",
+          "descFrom": "types"
+        },
+        {
+          "name": "show",
+          "kebab": "show",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示",
+          "descFrom": "types"
+        },
+        {
+          "name": "fontSize",
+          "kebab": "font-size",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "13",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "字体大小，单位px",
+          "descFrom": "types"
+        },
+        {
+          "name": "volumeSize",
+          "kebab": "volume-size",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "17",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "音量喇叭的大小",
+          "descFrom": "types"
+        },
+        {
+          "name": "speed",
+          "kebab": "speed",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "160",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "水平滚动时的滚动速度，即每秒滚动多少px",
+          "descFrom": "types"
+        },
+        {
+          "name": "playState",
+          "kebab": "play-state",
+          "type": "PlayState",
+          "typeResolved": {
+            "kind": "literalUnion",
+            "values": [
+              "play",
+              "paused"
+            ]
+          },
+          "default": "'play'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "播放状态，play-播放，paused-暂停",
+          "descFrom": "types"
+        },
+        {
+          "name": "padding",
+          "kebab": "padding",
+          "type": "string | number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "'9px 12px'",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "通知的边距",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "payload": "",
+          "desc": "点击通告文字触发"
+        },
+        {
+          "name": "close",
+          "payload": "",
+          "desc": "点击右侧关闭图标触发"
+        },
+        {
+          "name": "getMore",
+          "payload": "",
+          "desc": "点击右侧向右图标触发"
+        }
+      ],
+      "models": [
+        {
+          "name": "show",
+          "channels": [
+            "prop"
+          ],
+          "propName": "show",
+          "updateEvent": null,
+          "default": "true"
+        }
+      ],
+      "slots": [],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [],
+      "warnings": [],
+      "typeDefs": {
+        "JsonObject": "Record<string, any>",
+        "PlayState": "'play' | 'paused'",
+        "ThemeType": "'primary' | 'info' | 'error' | 'warning' | 'success' | 'default'"
+      },
+      "apiHash": "sha256:db2c2e09e2e69e1f0d7aa95857f66977071b727031b23c43cf4b1977e6ffd358"
+    },
     "ux-safe-bottom": {
       "name": "ux-safe-bottom",
       "dir": "components/ux-safe-bottom",
@@ -15812,6 +16553,270 @@
       },
       "apiHash": "sha256:62fc60960952de578133894ae90be989c0c6ebac5d457ac75618d2e1a16980ea"
     },
+    "ux-slider-captcha": {
+      "name": "ux-slider-captcha",
+      "dir": "components/ux-slider-captcha",
+      "description": "向右拖动滑块对齐缺口拼块即通过验证；默认弹窗形态，传 inline 时为内嵌卡片形态，支持本地容差判定与外部异步校验。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "src",
+          "kebab": "src",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "底图地址；留空或加载失败进入「图片不可用」态",
+          "descFrom": "types"
+        },
+        {
+          "name": "pieceSrc",
+          "kebab": "piece-src",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "独立拼块图地址；仅异步校验时需要，留空进入不可用态；本地模式留空时从 src 裁切拼块",
+          "descFrom": "types"
+        },
+        {
+          "name": "target",
+          "kebab": "target",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "72",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "缺口横向目标位置（百分比 0–100，夹取）；本地模式参与容差判定并绘制缺口框，异步模式不参与判定",
+          "descFrom": "types"
+        },
+        {
+          "name": "offsetY",
+          "kebab": "offset-y",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "50",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "拼块纵向偏移百分比（0–100，夹取；顶缘 = 板高 × 0.6 × offsetY%）；两模式均用于拼块定位，不参与判定",
+          "descFrom": "types"
+        },
+        {
+          "name": "tolerance",
+          "kebab": "tolerance",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "3",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "本地校验容差（百分点，≥ 0）",
+          "descFrom": "types"
+        },
+        {
+          "name": "asyncVerify",
+          "kebab": "async-verify",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "异步校验模式：松手只派发 verify，等待外部调用 complete(id, passed) 回执",
+          "descFrom": "types"
+        },
+        {
+          "name": "timeout",
+          "kebab": "timeout",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "10000",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "异步校验等待 complete 回执的超时时间（毫秒），超时按未通过处理；传 0 表示不限制",
+          "descFrom": "types"
+        },
+        {
+          "name": "inline",
+          "kebab": "inline",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否内嵌卡片形态：默认 false 走弹窗（由 v-model:show 控制显隐）；true 时直接渲染在页面里并忽略 show",
+          "descFrom": "types"
+        },
+        {
+          "name": "disabled",
+          "kebab": "disabled",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否禁用交互",
+          "descFrom": "types"
+        },
+        {
+          "name": "activeColor",
+          "kebab": "active-color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "滑块进度与成功强调色，留空走主题主色",
+          "descFrom": "types"
+        },
+        {
+          "name": "title",
+          "kebab": "title",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "标题文案，留空走内置文案",
+          "descFrom": "types"
+        },
+        {
+          "name": "tips",
+          "kebab": "tips",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "滑块提示语，留空走内置文案",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "verify",
+          "payload": "attempt: SliderCaptchaAttempt",
+          "desc": "松手提交校验时触发，参数 { id, value }"
+        },
+        {
+          "name": "success",
+          "payload": "attempt: SliderCaptchaAttempt",
+          "desc": "校验通过时触发，参数 { id, value }"
+        },
+        {
+          "name": "fail",
+          "payload": "attempt: SliderCaptchaAttempt",
+          "desc": "校验未通过时触发，参数 { id, value }"
+        },
+        {
+          "name": "reset",
+          "payload": "",
+          "desc": "点击重置或调用 reset() 时触发"
+        },
+        {
+          "name": "close",
+          "payload": "",
+          "desc": "弹窗形态关闭（关闭图标 / 遮罩）时触发"
+        },
+        {
+          "name": "error",
+          "payload": "",
+          "desc": "图片加载失败时触发"
+        }
+      ],
+      "models": [
+        {
+          "name": "show",
+          "channels": [
+            "defineModel"
+          ],
+          "propName": "show",
+          "updateEvent": "update:show",
+          "default": "false"
+        }
+      ],
+      "slots": [],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "reset"
+        },
+        {
+          "name": "complete"
+        }
+      ],
+      "warnings": [],
+      "typeDefs": {
+        "JsonObject": "Record<string, any>",
+        "SliderCaptchaAttempt": "{ id: number; value: number; }"
+      },
+      "apiHash": "sha256:a7326ed39523d2441f5735a097694b43fa5f98d6a61fa0f61c1c5950f3f9a153"
+    },
     "ux-status-bar": {
       "name": "ux-status-bar",
       "dir": "components/ux-status-bar",
@@ -15980,6 +16985,20 @@
           "required": false,
           "desc": "未激活颜色",
           "descFrom": "jsdoc"
+        },
+        {
+          "name": "mode",
+          "kebab": "mode",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "模式：dot-圆点 / number-数字；显式设置时覆盖 ux-steps 的 mode，留空继承父级（均未设置默认 dot）",
+          "descFrom": "types"
         }
       ],
       "events": [],
@@ -15993,7 +17012,7 @@
       "typeDefs": {
         "JsonObject": "Record<string, any>"
       },
-      "apiHash": "sha256:a62dc9f4d7be53058a3e655d7c620666e31cd0f2fdc87af0aa0446808b212562"
+      "apiHash": "sha256:b17ca3fce097defa7e2aa72171fff4096e3642025f55ded8f4c86f539d6eb99c"
     },
     "ux-steps": {
       "name": "ux-steps",
@@ -20556,6 +21575,405 @@
         "JsonObject": "Record<string, any>"
       },
       "apiHash": "sha256:6592603897224ec7e6120ded52907f1d317a4ae257198977fd415ead03434136"
+    },
+    "ux-waterfall": {
+      "name": "ux-waterfall",
+      "dir": "components/ux-waterfall",
+      "description": "数据驱动的多列瀑布流布局，按数据项的比例估算高度分配至最矮列或按顺序轮流排列；内容由数据项提供，默认渲染图片与标题，也可通过 item 插槽自绘卡片，支持加载区与空态区替换。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "list",
+          "kebab": "list",
+          "type": "WaterfallItem[]",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): WaterfallItem[] => []",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "瀑布流数据",
+          "descFrom": "types"
+        },
+        {
+          "name": "col",
+          "kebab": "col",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "2",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "列数（1-6，默认 2）",
+          "descFrom": "types"
+        },
+        {
+          "name": "gap",
+          "kebab": "gap",
+          "type": "number | string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "10",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "列间距与项间距，单位 px（默认 10）",
+          "descFrom": "types"
+        },
+        {
+          "name": "borderRadius",
+          "kebab": "border-radius",
+          "type": "number | string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "10",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "项圆角，单位 px（默认 10；0 为直角）",
+          "descFrom": "types"
+        },
+        {
+          "name": "balanced",
+          "kebab": "balanced",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否优先放入最矮列（默认 true；false 按顺序轮流）",
+          "descFrom": "types"
+        },
+        {
+          "name": "showLoading",
+          "kebab": "show-loading",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示加载区（默认 false；位于列表末尾，list 为空时即首屏加载区；为 true 时保留已有项且不显示空态）",
+          "descFrom": "types"
+        }
+      ],
+      "events": [
+        {
+          "name": "item-click",
+          "payload": "item: WaterfallItem, index: number, columnIndex: number",
+          "desc": "点击某项（含 item 插槽内容冒泡）时触发，参数 item、index、columnIndex"
+        }
+      ],
+      "models": [],
+      "slots": [
+        {
+          "name": "item",
+          "desc": "自定义每项内容，作用域 { item, index, columnIndex }"
+        },
+        {
+          "name": "loading",
+          "desc": "自定义加载区内容（show-loading 为 true 时渲染）"
+        },
+        {
+          "name": "empty",
+          "desc": "自定义空态区内容（未显示加载区且 list 为空时渲染）"
+        }
+      ],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [],
+      "warnings": [],
+      "typeDefs": {
+        "JsonObject": "Record<string, any>",
+        "WaterfallItem": "{ src?: string; title?: string; imageWidth?: number; imageHeight?: number; ratio?: number; [key: string]: any; }"
+      },
+      "apiHash": "sha256:8c8fa340717924574b44e9b644e9980de90f7f37433b656d1194ff3113b5eb9f"
+    },
+    "ux-watermark": {
+      "name": "ux-watermark",
+      "dir": "components/ux-watermark",
+      "description": "纯 CSS 平铺水印，按容器或视口尺寸生成网格并渲染旋转的文字或图片单元；默认叠加在默认插槽内容之上且不拦截点击，支持间距、隔行交错、透明度、字号，以及 fixed 视口水印与自定义层级。",
+      "props": [
+        {
+          "name": "customStyle",
+          "kebab": "custom-style",
+          "type": "string | JsonObject",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "(): JsonObject => ({})",
+          "defaultKind": "factory",
+          "required": false,
+          "desc": "自定义根节点样式",
+          "descFrom": "types"
+        },
+        {
+          "name": "customClass",
+          "kebab": "custom-class",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "自定义根节点样式类",
+          "descFrom": "types"
+        },
+        {
+          "name": "text",
+          "kebab": "text",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "水印文本，多行用 \\n 分隔",
+          "descFrom": "types"
+        },
+        {
+          "name": "src",
+          "kebab": "src",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "图片水印地址，非空时优先于 text",
+          "descFrom": "types"
+        },
+        {
+          "name": "show",
+          "kebab": "show",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "true",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否显示水印层",
+          "descFrom": "types"
+        },
+        {
+          "name": "width",
+          "kebab": "width",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "120",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "单个水印单元宽度（px，下限 32）",
+          "descFrom": "types"
+        },
+        {
+          "name": "height",
+          "kebab": "height",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "80",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "单个水印单元高度（px，下限 24）",
+          "descFrom": "types"
+        },
+        {
+          "name": "gap",
+          "kebab": "gap",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "相邻单元额外间距（px，同时作用于水平与垂直，负数按 0）",
+          "descFrom": "types"
+        },
+        {
+          "name": "staggered",
+          "kebab": "staggered",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "是否隔行交错排列",
+          "descFrom": "types"
+        },
+        {
+          "name": "angle",
+          "kebab": "angle",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "-24",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "旋转角度（deg）",
+          "descFrom": "types"
+        },
+        {
+          "name": "opacity",
+          "kebab": "opacity",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "0.18",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "不透明度（0–1，夹取）",
+          "descFrom": "types"
+        },
+        {
+          "name": "color",
+          "kebab": "color",
+          "type": "string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "文字颜色，空串回退主题主文字色",
+          "descFrom": "types"
+        },
+        {
+          "name": "fontSize",
+          "kebab": "font-size",
+          "type": "number",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "14",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "文字字号（px，行高 = ceil(fontSize × 1.4)）",
+          "descFrom": "types"
+        },
+        {
+          "name": "fixed",
+          "kebab": "fixed",
+          "type": "boolean",
+          "typeResolved": {
+            "kind": "boolean",
+            "values": null
+          },
+          "default": "false",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "水印层是否以 position: fixed 铺满视口（整页 / 全应用水印）",
+          "descFrom": "types"
+        },
+        {
+          "name": "zIndex",
+          "kebab": "z-index",
+          "type": "number | string",
+          "typeResolved": {
+            "kind": "opaque",
+            "values": null
+          },
+          "default": "''",
+          "defaultKind": "literal",
+          "required": false,
+          "desc": "水印层层级；留空时容器内不写 z-index，fixed 回退 $u.zIndex.tabbar + 1（1000）",
+          "descFrom": "types"
+        }
+      ],
+      "events": [],
+      "models": [
+        {
+          "name": "show",
+          "channels": [
+            "prop"
+          ],
+          "propName": "show",
+          "updateEvent": null,
+          "default": "true"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "desc": "被水印覆盖的内容"
+        }
+      ],
+      "externalClasses": [
+        "custom-class"
+      ],
+      "methods": [
+        {
+          "name": "refresh"
+        }
+      ],
+      "warnings": [],
+      "typeDefs": {
+        "JsonObject": "Record<string, any>"
+      },
+      "apiHash": "sha256:5c4c5e54879f7b90dc9897a84fbece9f47189637cac78667f118010fe522ec2a"
     }
   },
   "symbols": {
@@ -21389,18 +22807,21 @@
         "success",
         "failed"
       ]
+    },
+    "WaterfallItem": {
+      "kind": "object"
     }
   },
   "errors": [],
   "stats": {
-    "components": 82,
-    "props": 1184,
-    "events": 168,
-    "models": 37,
-    "slots": 93,
-    "methods": 90,
+    "components": 89,
+    "props": 1262,
+    "events": 186,
+    "models": 41,
+    "slots": 97,
+    "methods": 93,
     "warnings": 0,
-    "requested": 87
+    "requested": 89
   },
   "unresolvedRefs": []
 }

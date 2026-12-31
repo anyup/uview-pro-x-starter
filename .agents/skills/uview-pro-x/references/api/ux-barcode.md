@@ -2,7 +2,7 @@
 
 # ux-barcode API
 
-> 来源：`components/ux-barcode`（uview-pro-x v2.1.32）
+> 来源：`components/ux-barcode`（uview-pro-x v2.1.46）
 > API 指纹：`sha256:4d9384082c5b0ce68d7685878ea3a6a5a7a79501514087175bbd6b697394daf2`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only barcode`
 

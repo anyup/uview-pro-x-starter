@@ -2,7 +2,7 @@
 
 # ux-datetime-picker API
 
-> 来源：`components/ux-datetime-picker`（uview-pro-x v2.1.32）
+> 来源：`components/ux-datetime-picker`（uview-pro-x v2.1.46）
 > API 指纹：`sha256:07bd2f2d1096bb3e20161fa83e9474e577c8a719530821995c1c9df7c8baf8a2`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only datetime-picker`
 

@@ -2,7 +2,7 @@
 
 # ux-number-box API
 
-> 来源：`components/ux-number-box`（uview-pro-x v2.1.32）
+> 来源：`components/ux-number-box`（uview-pro-x v2.1.46）
 > API 指纹：`sha256:583d0a88e731ccd7fe62ab228bb4b3da5d1a46c78abeccfa359997bba273137f`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only number-box`
 

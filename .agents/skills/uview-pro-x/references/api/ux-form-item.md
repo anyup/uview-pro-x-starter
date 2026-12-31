@@ -2,8 +2,8 @@
 
 # ux-form-item API
 
-> 来源：`components/ux-form-item`（uview-pro-x v2.1.32）
-> API 指纹：`sha256:38d2055466b9e557bc354c06916ee25628d73f356acd2b7a2223a15b6017a1c7`
+> 来源：`components/ux-form-item`（uview-pro-x v2.1.46）
+> API 指纹：`sha256:b9cec6e2750a8b8ad65ee372d92814f9e1eadc92321ac1896b99e8912a9180bb`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only form-item`
 
 此组件一般用于表单场景，可以配置Input输入框，Select弹出框，进行表单验证等。
@@ -16,7 +16,7 @@
 | `custom-class` / `customClass` | 自定义根节点样式类 | `string` | `''` |
 | `label` | input 的 label 提示语 | `string` | `''` |
 | `prop` | 表单域 model 对象的属性名，validate、resetFields 依赖该字段 | `string` | `''` |
-| `border-bottom` / `borderBottom` | 是否显示表单域的下划线边框 | `string \| boolean` | `''` |
+| `border-bottom` / `borderBottom` | 是否显示表单域的下划线边框；未设置时继承 ux-form 的同名配置 | `boolean` | `undefined` |
 | `label-position` / `labelPosition` | label 的位置，left-左边，top-上边 | `string` | `''` |
 | `label-width` / `labelWidth` | label 的宽度，单位px | `string \| number` | `''` |
 | `label-style` / `labelStyle` | label 的样式，对象形式 | `JsonObject` | - |

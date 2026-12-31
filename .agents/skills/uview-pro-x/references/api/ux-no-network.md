@@ -2,7 +2,7 @@
 
 # ux-no-network API
 
-> 来源：`components/ux-no-network`（uview-pro-x v2.1.32）
+> 来源：`components/ux-no-network`（uview-pro-x v2.1.46）
 > API 指纹：`sha256:804e913c946afa44149077ec652cd41b2e4b42e4b0e404cec09011196b1f27a1`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only no-network`
 

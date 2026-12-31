@@ -2,7 +2,7 @@
 
 # ux-rotate-captcha API
 
-> 来源：`components/ux-rotate-captcha`（uview-pro-x v2.1.32）
+> 来源：`components/ux-rotate-captcha`（uview-pro-x v2.1.46）
 > API 指纹：`sha256:a3d2a699c61fed6cbfc49020e684819eb048df641a3a5453a32f1b5081c696bf`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only rotate-captcha`
 

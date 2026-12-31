@@ -2,8 +2,8 @@
 
 # ux-modal API
 
-> 来源：`components/ux-modal`（uview-pro-x v2.1.32）
-> API 指纹：`sha256:bc2562ec2c9f165333f59b5787a94eb1c2122b250c91b18e42da42fe550400d1`
+> 来源：`components/ux-modal`（uview-pro-x v2.1.46）
+> API 指纹：`sha256:0abaa407761c5a620578a910d75da0641c06ef0cb6b19a8a5707c12b16024bee`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only modal`
 
 弹出模态框，常用于消息提示、消息确认、在当前页面内完成特定的交互操作
@@ -27,10 +27,10 @@
 | `confirm-color` / `confirmColor` | 确认按钮颜色 | `string` | `''` |
 | `cancel-color` / `cancelColor` | 取消文字颜色 | `string` | `''` |
 | `border-radius` / `borderRadius` | 圆角值 | `string \| number` | `8` |
-| `title-style` / `titleStyle` | 标题的样式 | `JsonObject` | - |
-| `content-style` / `contentStyle` | 内容的样式 | `JsonObject` | - |
-| `cancel-style` / `cancelStyle` | 取消按钮的样式 | `JsonObject` | - |
-| `confirm-style` / `confirmStyle` | 确定按钮的样式 | `JsonObject` | - |
+| `title-style` / `titleStyle` | 标题的样式，对象或 CSS 字符串形式 | `string \| JsonObject` | - |
+| `content-style` / `contentStyle` | 内容的样式，对象或 CSS 字符串形式 | `string \| JsonObject` | - |
+| `cancel-style` / `cancelStyle` | 取消按钮的样式，对象或 CSS 字符串形式 | `string \| JsonObject` | - |
+| `confirm-style` / `confirmStyle` | 确定按钮的样式，对象或 CSS 字符串形式（如 "color: #fff; background-color: #000000"） | `string \| JsonObject` | - |
 | `zoom` | 是否开启缩放效果 | `boolean` | `true` |
 | `async-close` / `asyncClose` | 是否异步关闭，只对确定按钮有效 | `boolean` | `false` |
 | `mask-close-able` / `maskCloseAble` | 是否允许点击遮罩关闭 modal | `boolean` | `false` |
@@ -56,15 +56,15 @@
 
 | 事件 | 回调参数 | 说明 |
 | --- | --- | --- |
-| `@confirm` | - | 确认按钮被点击 |
-| `@cancel` | - | 取消按钮被点击 |
+| `@confirm` | - | 确认按钮被点击时触发（插槽内调用 confirm 同样触发） |
+| `@cancel` | - | 取消按钮被点击时触发 |
 
 ## 插槽
 
 | 插槽名 | 说明 |
 | --- | --- |
-| `default` | - |
-| `confirm-button` | - |
+| `default` | 自定义弹窗内容区，存在时替代 content 文案 |
+| `confirm-button` | 自定义确认按钮内容，存在时替代内置加载图标与文案；作用域参数 { confirm, loading }：confirm 为触发确认的方法（自动关闭、async-close 加载态与 confirm 事件均生效），loading 为当前是否加载中；插槽内使用 ux-button 等阻止点击冒泡的组件时，需绑定 @click="confirm" 才会关闭弹窗 |
 
 ## 外部样式类
 

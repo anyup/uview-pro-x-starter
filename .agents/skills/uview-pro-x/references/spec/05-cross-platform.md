@@ -84,6 +84,15 @@ flex: 1;
 | 25 | 越界装饰 | 子元素 `position: absolute` + `left/right: 100%` 或负偏移，父级靠默认 `overflow` | 三端 `view` 默认 `overflow: hidden`（H5 演示工程 `reset.scss` 全局放开会掩盖问题）；在定位基准节点与 `flex: 1` 列节点都显式 `overflow: visible`，组件不依赖使用方 reset |
 | 26 | 百分比高度链 | 子级写 `height: 100%` 依赖父级定高（常见于插槽内容、按钮区想做等高铺满） | App 端父级高度未显式给出时 `100%` 退化为内容高度，出现灰底塌陷/不居中（H5 正常）；改为固定高度（如 `68px`）并 `align-items: center` 居中 |
 | 27 | 图标与配色 token | 按语义自造图标名（如 `message`）；自定义样式里写死色值或直接取 `$u.color.*` 喂给字符串形参 / `return` 到 `string` | 图标名以 `ux-icon.ts` 的 `fontData` 为准（聊天类为 `chat` / `chat-fill`），颜色传主题名或 `$u.strOr($u.color.xxx)`（返回 `string` 与形参均需包）；样式里的语义色用 `$u-bg-*` / `$u-main-color` 等 `$u-*` 变量，暗黑自动联动 |
+| 28 | 原生输入控件暗黑底色 | H5 暗黑模式下给原生 `<input>` / `<textarea>` 只靠外层 `$u-bg-white` 控底色，宿主节点不声明背景 | H5 内置样式给 `uni-input` / `uni-textarea` 宿主固定白底（仅系统 `prefers-color-scheme: dark` 时变灰，不跟应用 CSS 变量主题）；宿主元素所挂的类显式补 `background-color: transparent;`，由外层根节点用 `$u-*` 变量控底色（`ux-input` / `ux-textarea` / `ux-search` 已内置） |
+| 29 | 同页多实例测量 | 依赖 `v-for` ref 调 `getBoundingClientRectAsync()` 取几何（支付宝端 ref 编译成 `scopeId` + 下标固定 id，同页多实例重复，页面级查询命中首个实例） | 测量节点绑实例唯一 `:id`（`$u.guid(8)` 前缀）；`#ifdef MP-ALIPAY` 用 `uni.createSelectorQuery().select('#' + id).boundingClientRect().exec()` 取宽高，其余端保留 `getBoundingClientRectAsync()`；测得 `> 0` 才回写 |
+| 30 | 类覆盖内联边框 | 内联 `border-width: 1px` 简写后再靠 class（如 `--no-border-right`）写 `border-right-width: 0` 去边 | 内联优先级高于 class，去边无效导致相邻项双线；静态 `border-width` / `border-style` 放 class（`--bordered` 声明在 `--no-border-right` 之前），内联只留动态 `border-color` |
+| 31 | Boolean 三态继承 prop | 类型收窄成 `boolean` 后省略 `withDefaults` 默认值，或访问处用 `if (props.xxx)` 真值判断 | 未传要保留第三态（继承父级 / 自动）时：类型只写 `boolean`，`withDefaults` 显式写 `xxx: undefined`（UTS 侧 `null`）作哨兵，访问处 `val != null` 判空；不传 = 继承，直接写属性 = true，`:xxx="false"` = 显式关闭（Vue 对无 `default` 的 Boolean prop 会把未传值转成 `false`） |
+| 32 | 绝对定位铺满层测量 | 测量绝对定位铺满层（`position: absolute` / `fixed` + 四边 0）的尺寸来算网格或铺展范围，`fixed` 也去测该层矩形 | 绝对层在容器内由内容撑开、在支付宝端几何接口返回值不可靠（`fixed` 常测到 0）；容器模式改测流内根节点（`#ifdef MP-ALIPAY` 页面级 `selectorQuery` 按实例唯一 id 查询），`fixed` 直接取 `uni.getWindowInfo()` 的窗口宽高；铺满层显式写 `width / height`；测得无效不覆盖已有值并有限补测（3 次 × 100ms），卸载清定时器 |
+| 33 | 微信小程序过渡动画 | 微信小程序端声明 `transition`（含 `transition: all`） | 用 `/* #ifndef MP-WEIXIN */` 包裹 `transition` 声明，H5/App 保留：鸿蒙微信真机与原生组件（input 等）共存时卡顿明显（页面能显示但约 3 秒无法滑动） |
+| 34 | 关键帧动画 `@keyframes` / `animation` | 只给小程序补动画时宏写窄成 `#ifdef MP-WEIXIN`；`animation` 时长不写单位；动画节点加 `flatten`；`animation` 与 `@keyframes` 分处不同宏域 | 小程序补动画宏用 `#ifdef MP`（写窄会让支付宝端两头落空）；`animation` 声明与 `@keyframes` 定义**同一宏域**；时长必须带单位（`300ms`）；动画节点不加 `flatten`；App 端 `@keyframes` 需 `manifest.json` 开 `vapor: true` + HBuilderX ≥ 5.31（VDOM 模式不播） |
+| 35 | hover-class 按压反馈 | `hover-class` 反馈类不带 `!important`，而根节点有内联 `background-color` | 反馈类声明必须带 `!important`（内联背景优先级高于类：H5/小程序按 CSS 级联内联必赢，App 仅 class 中 `!important` 可覆盖内联）；类放 scoped 也能生效，与作用域无关 |
+| 36 | 页面根容器底色 / 限高 | 根容器不设主题底色与限高，短页面在小程序端露系统色条带；或去改 `pages.json` / `theme.json` | 根容器写 `background-color: $u-bg-color` + `/* #ifndef APP */ min-height: 100vh; /* #endif */`（App 用 `flex: 1`；根节点是 scroll-view 时保持原 `flex: 1` 不另限高）；`pages.json` / `theme.json` 是编译期静态值只跟系统，运行期切不动，不要靠改它们修主题 |
 
 ## 症状 → 修法速查
 
@@ -122,6 +131,15 @@ flex: 1;
 | 多选项切换各格文字相互重叠/遮挡、窄屏更严重 | `ux-subsection` 等分整行且项不折行，单格宽 = 容器宽/项数 | 选项多或标签长改用 `ux-radio-group`（自动折行）+ `ux-radio size="small"`，或 `ux-tabs` 横向滚动；`ux-subsection` 只用于 2–4 个短标签 |
 | Canvas 条形码条间出现白缝、窄条被吞 | 模块边界用浮点逻辑 px，抗锯齿把 0.5px 边界渲染成灰白 | 模块边界按物理像素取整后再除回倍率（offset/unit 用物理 px），同一模块起止共用同一舍入边界；位图倍率封顶 2 |
 | 支付宝小程序 canvas 高度被撑成 dpr 倍、绘制表面被重置 | 设过位图尺寸后背衬尺寸参与布局，容器高度用百分比或 auto | 容器高度下发像素值（如 `height: 96px`），不要用百分比 |
+| H5 暗黑模式下 `ux-textarea` / 原生 `<input>` `<textarea>` 内部发白（外层容器已变暗） | 宿主元素（`uni-input` / `uni-textarea`）被 H5 运行时内置样式固定白底，只在系统 `prefers-color-scheme: dark` 下切换，不跟应用 CSS 变量主题 | 在该宿主元素所挂的类上写 `background-color: transparent;`，背景交给外层根节点用 `$u-bg-white` / `$u-bg-gray-light` 控（见红线 28） |
+| 同页多个 `ux-subsection` 时支付宝端滑条宽度/位移错位（取到了另一实例的分段宽度），其余端正常 | 小程序给 `v-for` ref 生成的 id 按 `scopeId` + 下标固定，同页实例重复；支付宝端 `getBoundingClientRectAsync` 为页面级 id 查询，命中页面首个同 id 节点 | 测量节点绑定实例唯一 `:id`，支付宝端改 `uni.createSelectorQuery().select('#' + id).boundingClientRect()`，其余端保留元素几何接口（见红线 29） |
+| 分段器选项卡（`mode="subsection"`）相邻项之间出现双线 / 粗竖线，`--no-border-right` 不生效 | 内联 `border-width: 1px` 简写优先级高于类里的 `border-right-width: 0`，去右边框被覆盖 | `border-width` / `border-style` 移入 class（`--bordered` 在 `--no-border-right` 之前），内联只留动态 `border-color`（见红线 30） |
+| 父子同名开关 prop 不继承父级、切换父级开关子项毫无反应（或未传时被当成 false） | Vue 3 对未传且无 `default` 的 Boolean prop 自动转 `false`，访问处 `val != null` 恒真，三态退化成恒 false（类型收窄时省略了 `withDefaults` 默认值） | `withDefaults` 显式写 `xxx: undefined`（UTS 侧 `null`）保留未传哨兵，类型只写 `boolean`，访问处 `val != null` 判空；验证不传 / 直接写属性 / `:xxx="false"` 三种写法（见 component-writer `spec/10-pitfalls.md`） |
+| 支付宝小程序上 `fixed` 整页水印不显示、容器水印偏移 / 有空白 / 铺不满（其它端正常） | 网格尺寸取自绝对定位铺满层：绝对层宽度由内容撑开，支付宝端 `getBoundingClientRectAsync` 对该类节点返回异常 / 0，`boxWidth / boxHeight` 为 0 时 `cells` 为空或按偏小尺寸居中 | 改测流内根节点（支付宝端页面级 `selectorQuery` 按唯一 id），`fixed` 取 `getWindowInfo()` 窗口宽高，铺满层显式宽高，无效测量不覆盖并有限补测（见红线 32） |
+| 小程序端短页面底部露出浅白 / 深色条带（内容满屏时不出现，应用主题与系统明暗不一致时复现） | 页面根容器缺主题底色或限高，露出小程序原生页面底色（`theme.json` 只跟系统走，运行期切不动） | 根容器补 `background-color: $u-bg-color` + `#ifndef APP` 的 `min-height: 100vh`；不要改 `pages.json` / `theme.json`（见红线 36） |
+| 微信小程序（鸿蒙真机明显）页面能显示但数秒无法滑动、placeholder 延迟显示，H5 / App 正常 | 微信小程序端声明了 `transition`，与原生组件（input 等）共存时卡顿 | `transition` 声明用 `/* #ifndef MP-WEIXIN */` 包裹（见红线 33） |
+| 支付宝小程序端 loading 不转、动画不播（微信正常） | 补动画宏写窄成 `#ifdef MP-WEIXIN`，脚本动画与 CSS 兜底在支付宝端双双落空 | 能力缺失是「小程序 vs App/H5」的，宏一律用 `MP`；`animation` 与 `@keyframes` 同宏域、时长带单位、节点不加 `flatten`（见红线 34） |
+| `hover-class` 点击无按压反馈（根节点有内联背景） | 反馈类未带 `!important`，被内联 `background-color` 覆盖 | 反馈类声明补 `!important`（见红线 35） |
 
 ## 平台差异提醒
 
@@ -136,5 +154,5 @@ flex: 1;
 
 1. 脚本：无 `undefined`、无真值判断、无 `Number()/String()`、定时器已清理、watch getter 有显式类型
 2. 模板：动态属性全部 `:attr`、`v-model` 形式正确、v-for 有 `:key`、子项绑定不读源数组
-3. 样式：文字属性在 `<text>`、无 vh/vw（App）、省略走双轨、用 `$u-*` 取色、custom-class 类非 scoped
-4. 三端各跑一遍目标页面：App / H5 / 小程序均无编译报错与运行报错
+3. 样式：文字属性在 `<text>`、无 vh/vw（App）、省略走双轨、用 `$u-*` 取色、custom-class 类非 scoped、`transition` / `animation` / `flatten` 按红线 33–35
+4. 三端各跑一遍目标页面：App / H5 / 小程序均无编译报错与运行报错；短页面在小程序端「系统亮暗 × 应用亮暗」四种组合下底部无条带

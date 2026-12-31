@@ -1,0 +1,64 @@
+<template>
+    <view class="bad-x-rules">
+        <!-- ① view-text-style：<view> 内直接放文本 -->
+        <view>直接文本未用 text 包裹</view>
+
+        <!-- ② view-text-style：非 <text> 节点上写文字属性 -->
+        <view style="color: #333333;">view 上写文字属性</view>
+
+        <!-- ③ tap-event：模板用了 @tap -->
+        <view class="tap-box" @tap="onTap"><text>点击</text></view>
+
+        <!-- ④ model-value-arg：v-model:model-value -->
+        <ux-input v-model:model-value="keyword" />
+
+        <!-- ⑤ v-html：uni-app x 不支持 -->
+        <view v-html="richHtml"></view>
+
+        <!-- ⑥ dynamic-component：不支持 <component :is> -->
+        <component :is="viewComp" />
+    </view>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+// ⑦ bad-ifdef-macro：旧宏 APP-PLUS
+// #ifdef APP-PLUS
+const legacyFlag = 1
+// #endif
+
+const keyword = ref('')
+const richHtml = ref('')
+const viewComp = 'view'
+
+function onTap() {
+    // ⑧ dom-api：$refs / document. / window.
+    const el = document.getElementById('x')
+    // ⑨ undefined-literal：= undefined 字面量赋值
+    let name = undefined
+    console.log(el, name, legacyFlag)
+}
+</script>
+
+<style lang="scss" scoped>
+/* ⑩ display-value：display 只允许 flex / none */
+.bad-display {
+    display: block;
+}
+
+/* ⑪ vh-unit：App 端不要用 vh 单位 */
+.bad-vh {
+    height: 100vh;
+}
+
+/* ⑫ selector-kind：只允许单个 class 或 page */
+.bad-a .bad-b {
+    margin: 0;
+}
+
+/* ⑬ deep-selector：不支持深度选择器 */
+::v-deep .inner {
+    margin: 0;
+}
+</style>

@@ -5,7 +5,7 @@
  * 组件 API 由 gen-api-cards.mjs 生成；spec / recipes 是手写内容，本脚本只做
  * 「确定性检查」，不判断内容对错：
  *   ① 链接可解析：所有 md 相对链接指向的文件必须存在
- *   ② 登记双向一致：spec / recipes 文件必须在 SKILL.md + references/README.md 登记，
+ *   ② 登记双向一致：spec / recipes / troubleshooting 文件必须在 SKILL.md + references/README.md 登记，
  *      配方还要在 recipes/README.md 登记
  *   ③ 代码围栏语言白名单：只允许 vue / ts / json / bash / scss / css / 无语言
  *   ④ 名单一致性（warn）：spec/04 组件速查表覆盖 model.json 全部组件；
@@ -30,6 +30,7 @@ const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_ROOT = path.resolve(SCRIPT_DIR, '..');
 const SPEC_DIR = path.join(SKILL_ROOT, 'references', 'spec');
 const RECIPE_DIR = path.join(SKILL_ROOT, 'references', 'recipes');
+const TROUBLE_DIR = path.join(SKILL_ROOT, 'references', 'troubleshooting');
 const API_DIR = path.join(SKILL_ROOT, 'references', 'api');
 
 const ALLOWED_FENCE = new Set(['', 'vue', 'ts', 'json', 'bash', 'sh', 'scss', 'css', 'text']);
@@ -183,7 +184,8 @@ function checkRegistration(errors) {
 
     const docs = [
         ...fs.readdirSync(SPEC_DIR).filter((n) => n.endsWith('.md')).map((n) => path.join(SPEC_DIR, n)),
-        ...fs.readdirSync(RECIPE_DIR).filter((n) => n.endsWith('.md') && n != 'README.md').map((n) => path.join(RECIPE_DIR, n))
+        ...fs.readdirSync(RECIPE_DIR).filter((n) => n.endsWith('.md') && n != 'README.md').map((n) => path.join(RECIPE_DIR, n)),
+        ...(fs.existsSync(TROUBLE_DIR) ? fs.readdirSync(TROUBLE_DIR).filter((n) => n.endsWith('.md')).map((n) => path.join(TROUBLE_DIR, n)) : [])
     ];
 
     for (const doc of docs) {
@@ -207,7 +209,7 @@ function checkRegistration(errors) {
         for (const target of targets.get(index)) {
             const rel = path.relative(SKILL_ROOT, target);
             if (rel.startsWith('..')) continue;
-            const isDocDir = target.startsWith(SPEC_DIR) || (target.startsWith(RECIPE_DIR) && path.basename(target) != 'README.md');
+            const isDocDir = target.startsWith(SPEC_DIR) || target.startsWith(TROUBLE_DIR) || (target.startsWith(RECIPE_DIR) && path.basename(target) != 'README.md');
             if (isDocDir && !fs.existsSync(target)) {
                 errors.push({ file: index, line: 0, message: `索引登记了不存在的文件：${rel.split(path.sep).join('/')}` });
             }

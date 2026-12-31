@@ -2,7 +2,7 @@
 
 # ux-guide-page API
 
-> 来源：`components/ux-guide-page`（uview-pro-x v2.1.32）
+> 来源：`components/ux-guide-page`（uview-pro-x v2.1.46）
 > API 指纹：`sha256:6faeadaf6c0288047acc31f3a5ff628d3d211130d15bc7f4c6b196a429f91bfe`
 > 再生成（组件库源码可读时）：`node scripts/gen-api-cards.mjs --lib <uview-pro-x 路径> --only guide-page`
 

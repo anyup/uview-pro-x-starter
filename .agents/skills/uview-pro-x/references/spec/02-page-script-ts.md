@@ -76,9 +76,46 @@ const list = ref<Item[]>([
 ])
 ```
 
-## 页面生命周期
+## 路由与页面生命周期
 
-页面生命周期（`onLoad` / `onShow` / `onReady` / `onHide` / `onUnload` / `onPageScroll` / `onReachBottom` / `onPullDownRefresh`）在 `<script setup>` 顶层直接调用，无需导入：
+### 页面生命周期
+
+页面生命周期（`onLoad` / `onShow` / `onReady` / `onHide` / `onUnload` / `onBackPress` / `onPageScroll` / `onReachBottom` / `onPullDownRefresh`）在 `<script setup>` 顶层直接调用，无需导入：
+
+| 生命周期 | 用途 |
+|---|---|
+| `onLoad((options) => {})` | 页面加载一次；取路由 query 参数、做登录守卫 |
+| `onShow` | 每次页面显示（从子页返回也会触发），适合回刷数据 |
+| `onReady` | 首次渲染完成（取节点尺寸等） |
+| `onHide` / `onUnload` | 页面隐藏 / 销毁；定时器、`uni.$on` 监听等在 `onUnload` 清理 |
+| `onBackPress` | 拦截物理返回键（App 端）；`return true` 表示已处理，`return false` 交回系统默认返回 |
+| `onReachBottom` | 页面触底（`pages.json` 单页 `style.onReachBottomDistance` 可调触发距离） |
+
+`onLoad` 取参（query 值来自 URL，先判空再收窄类型）：
+
+```ts
+onLoad((options) => {
+    const id = options['id'] != null ? decodeURIComponent(options['id']! as string) : ''
+    const from = options['from'] != null ? decodeURIComponent(options['from']! as string) : 'home'
+    // 用 id / from 拉详情
+})
+```
+
+`onBackPress` 返回布尔值（App 端生效，加条件编译更省心）：
+
+```ts
+// #ifdef APP
+onBackPress(() => {
+    if (popupVisible.value) {
+        popupVisible.value = false
+        return true
+    }
+    return false
+})
+// #endif
+```
+
+`onPageScroll` / `onUnload` 写法：
 
 ```ts
 onPageScroll((e) => {
@@ -99,6 +136,49 @@ onUnload(() => {
 - **小程序端必须在页面脚本里写出 `onPageScroll(...)` 这次调用**：小程序编译期靠它给页面挂滚动钩子，写在 `.ts` / hook / 组件里都不会被挂载，滚动距离会恒为 0。
 - 取滚动距离优先用 `usePageScroll()`（页面层 onPageScroll 写值 + 容器 `@scroll` 兜底），见 [recipe-page-scroll](../recipes/recipe-page-scroll.md)。
 - 定时器、`uni.$on` 监听等副作用在 `onUnload` 中清理，避免页面销毁后回调触发。
+
+### 路由跳转
+
+| API | 语义 | 注意 |
+|---|---|---|
+| `uni.navigateTo({ url })` | 保留当前页，压入新页 | 不能跳 tab 页；页面栈有上限 |
+| `uni.redirectTo({ url })` | 关闭当前页，打开新页 | **不能跳 tab 页**；受保护页跳登录页常用它，受保护页不留在栈里 |
+| `uni.reLaunch({ url })` | 关闭所有页面，打开指定页 | 目标可为任意页（含 tab 页）；冷启动兜底常用 |
+| `uni.switchTab({ url })` | 切换到 tabBar 页 | 只能跳 `pages.json` 的 `tabBar.list` 注册页，不能带 query 参数 |
+| `uni.navigateBack({ delta })` | 返回上一页 / 前 N 页 | 栈底调用会走 `fail`，需要兜底时写 `fail: () => { uni.reLaunch({ url: '...' }) }` |
+
+query 传参：URL 拼接并 `encodeURIComponent`，接收页在 `onLoad` 用 `decodeURIComponent` 还原：
+
+```ts
+// 发起页
+const id = '1001'
+uni.navigateTo({ url: '/pages/detail/index?id=' + encodeURIComponent(id) })
+```
+
+- **受保护页面（登录守卫）**：uni-app x 没有 vue-router 的全局守卫，在 `onLoad` 首行自调守卫函数；二级页未登录用 `redirectTo` 跳登录页；tab 页不能 `redirectTo` 到非 tab 页（改用 `navigateTo`，或先 `switchTab` 再跳）：
+
+```ts
+onLoad(() => {
+    if (!ensureLogin()) return
+    // 之后是受保护逻辑
+})
+```
+
+- **返回刷新 / 回传数据**：`onShow` 重新拉取，或共用 pinia store（`spec/09`），或 `uni.$emit` + `onShow` 监听（`onUnload` 里 `uni.$off`）；不依赖返回回调参数，三端一致。
+- **跨页提示 / 状态标记**不要塞进路由参数：用本地存储或 pinia，跨端一致且 `reLaunch` 后不丢。
+
+### getCurrentPages 使用限制
+
+```ts
+const pages = getCurrentPages()
+if (pages.length === 0) return ''
+const current = pages[pages.length - 1]
+const route = current.route   // 如 'pages/detail/index'
+```
+
+- 先判 `pages.length > 0` 再读末项，不要假定栈非空。
+- 只在事件 / 生命周期回调里取当前页信息；**不要放进模板表达式或 computed**（它不参与响应式依赖收集）。
+- tabBar 选中态等页面级状态可交给 `ux-tabbar` 自动适配（内部用 `getCurrentPages` 取当前路由）。
 
 ## 常见编译/运行报错 → 修法
 

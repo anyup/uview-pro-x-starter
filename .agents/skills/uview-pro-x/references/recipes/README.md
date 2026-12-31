@@ -8,6 +8,9 @@
 | 文件 | 场景 / 关键词 | 说明 |
 |---|---|---|
 | `recipe-page-scaffold.md` | 新页面、骨架、脚手架、路由注册、主题联动 | 最小业务页面：注册路由 + 根节点主题绑定 + 内容 |
+| `recipe-new-project.md` | 新建工程、从零、模板起步、manifest、pages.json、首屏 | 空白 uni-app x 工程 0→1；第二条起点指向 `cleanup-starter-x` |
+| `recipe-conditional-compile.md` | 条件编译、#ifdef、宏、APP/MP/WEB、transition、keyframes | 常用宏写法与场景配方（权威清单见 `spec/05`） |
+| `recipe-text-ellipsis.md` | 省略、截断、单行、多行、max-lines、line-clamp | 文本省略照抄（双轨正文见 `spec/03`） |
 | `recipe-page-scroll.md` | 滚动、scrollTop、返回顶部、ux-back-top、三端滚动监听 | App 用 scroll-view / H5+小程序用 onPageScroll |
 | `recipe-http-instance.md` | 接口、http、request、拦截器、token、useRequest、上传下载 | 业务请求单例 api/request.ts + 拦截器 + 页面三态 |
 
